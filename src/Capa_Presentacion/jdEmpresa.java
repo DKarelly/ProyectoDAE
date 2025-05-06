@@ -24,6 +24,7 @@ public class jdEmpresa extends javax.swing.JDialog {
     public jdEmpresa(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        listarEmpresa();
     }
 
     private void listarEmpresa() {
