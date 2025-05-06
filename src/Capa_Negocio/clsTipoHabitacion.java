@@ -113,7 +113,7 @@ public class clsTipoHabitacion {
             if (!rs.next()) {
                 return 0;
             }
-            
+
             strSQL = "select count(*) as total from habitacion where idTipoHabitacion=" + cod;
             objConectar.conectar();
             con = objConectar.getCon();

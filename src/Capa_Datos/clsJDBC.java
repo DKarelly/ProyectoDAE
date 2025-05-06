@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package Capa_Datos;
 
 import java.sql.Connection;
@@ -25,9 +22,9 @@ public class clsJDBC {
 
     public clsJDBC() {
         this.driver = "org.postgresql.Driver";
-        this.url = "jdbc:postgresql://localhost:5432/PROYECTO_DAE_G1";
+        this.url = "jdbc:postgresql://localhost:5432/bd_hotel";
         this.user = "postgres";
-        this.password = "1";
+        this.password = "1234";
         this.con = null;
         this.sent = null;
     }

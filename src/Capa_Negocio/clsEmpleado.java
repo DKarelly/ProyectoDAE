@@ -1,8 +1,3 @@
-//
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Capa_Negocio;
 
 import Capa_Datos.clsJDBC;
@@ -10,7 +5,7 @@ import java.sql.ResultSet;
 
 /**
  *
- * @author User
+ * @author Yaira / Chero
  */
 public class clsEmpleado {
 
@@ -32,6 +27,20 @@ public class clsEmpleado {
             throw new Exception("Error al iniciar sesion --> " + e.getMessage());
         }
         return "";
+    }
+
+    public int obtenerCargo(String usu) throws Exception {
+        strSQL = "select idtipoempleado from empleado where nomUser='" + usu + "'";
+        try {
+            ResultSet rs = objConectar.ConsultarBD(strSQL);
+            if (rs.next()) {
+                return rs.getInt("idtipoempleado");
+            } else {
+                throw new Exception("Usuario no encontrado.");
+            }
+        } catch (Exception e) {
+            throw new Exception("Error al buscar cargo: " + e.getMessage());
+        }
     }
 
     public Boolean validarVigencia(String usu) throws Exception {
@@ -60,6 +69,21 @@ public class clsEmpleado {
         return false;
     }
 
+    public Integer generarCodigoEmpleado() throws Exception {
+        strSQL = "select coalesce(Max(idEmpleado),0)+1 as codigo from empleado";
+
+        try {
+            rs = objConectar.ConsultarBD(strSQL);
+
+            while (rs.next()) {
+                return rs.getInt("codigo");
+            }
+        } catch (Exception e) {
+            throw new Exception("Error al generar código de empleado -->" + e.getMessage());
+        }
+        return 0;
+    }
+
     public ResultSet listarEmpleados() throws Exception {
         strSQL = "select E.*, E.nombreempleado ||' '|| E.apePaternoEmpleado ||' ' ||E.apeMaternoEmpleado as nombreCompleto , "
                 + " TP.nombreTipoEmp from empleado E inner join tipo_empleado TP on E.idTipoEmpleado=TP.idTipoEmpleado";
@@ -72,14 +96,15 @@ public class clsEmpleado {
         }
     }
 
-    public int registrarEmpleado(String idEmpleado, int idTipoEmpleado, String nombreEmpleado, String apePaternoEmpleado,
+    public int registrarEmpleado(int idEmpleado, String dniEmpleado, int idTipoEmpleado, String nombreEmpleado, String apePaternoEmpleado,
             String apeMaternoEmpleado, boolean estadoEmpleado, String contrasena, char sexoEmpleado,
             String telefonoEmpleado, String fechaRegistroEmpleado, String fechaBajaEmpleado, String fechaNacimiento,
             String direccionEmpleado, String correo, String user) throws Exception {
 
         strSQL = "INSERT INTO EMPLEADO VALUES ("
-                + "'" + idEmpleado + "', "
+                + idEmpleado + ", "
                 + idTipoEmpleado + ", "
+                + "'" + dniEmpleado + "', "
                 + "'" + nombreEmpleado + "', "
                 + "'" + apePaternoEmpleado + "', "
                 + "'" + apeMaternoEmpleado + "', "
@@ -103,8 +128,8 @@ public class clsEmpleado {
         }
     }
 
-    public ResultSet buscarEmpleado(String id) throws Exception {
-        strSQL = "select E.* , TP.nombreTipoEmp from empleado E inner join tipo_empleado TP on E.idTipoEmpleado=TP.idTipoEmpleado where E.idEmpleado='" + id + "'";
+    public ResultSet buscarEmpleado(int id) throws Exception {
+        strSQL = "select E.* , TP.nombreTipoEmp from empleado E inner join tipo_empleado TP on E.idTipoEmpleado=TP.idTipoEmpleado where E.idEmpleado=" + id;
 
         try {
             rs = objConectar.ConsultarBD(strSQL);
@@ -115,8 +140,8 @@ public class clsEmpleado {
 
     }
 
-    public int eliminarEmpleado(String id) throws Exception {
-        strSQL = "delete from empleado where idEmpleado='" + id + "'";
+    public int eliminarEmpleado(int id) throws Exception {
+        strSQL = "delete from empleado where idEmpleado=" + id;
         try {
             int rp = objConectar.ejecutarBD(strSQL);
             return rp;
@@ -125,8 +150,8 @@ public class clsEmpleado {
         }
     }
 
-    public int darBaja(String id) throws Exception {
-        strSQL = "update empleado set estadoEmpleado = false, fechaBajaEmpleado = current_date where idEmpleado = '" + id + "'";
+    public int darBaja(int id) throws Exception {
+        strSQL = "update empleado set estadoEmpleado = false, fechaBajaEmpleado = current_date where idEmpleado = " + id;
         try {
             int rp = objConectar.ejecutarBD(strSQL);
             return rp;
@@ -135,12 +160,14 @@ public class clsEmpleado {
         }
     }
 
-    public int modificarEmpleado(String idEmpleado, int idTipoEmpleado, String nombreEmpleado, String apePaternoEmpleado,
+    public int modificarEmpleado(int idEmpleado, String dniEmpleado, int idTipoEmpleado, String nombreEmpleado, String apePaternoEmpleado,
             String apeMaternoEmpleado, boolean estadoEmpleado, String contrasena, char sexoEmpleado,
             String telefonoEmpleado, String fechaRegistroEmpleado, String fechaBajaEmpleado, String fechaNacimiento,
             String direccionEmpleado, String correo, String user) throws Exception {
+
         strSQL = "UPDATE EMPLEADO SET "
                 + "idTipoEmpleado = " + idTipoEmpleado + ", "
+                + "dniEmpleado = '" + dniEmpleado + "', "
                 + "nombreEmpleado = '" + nombreEmpleado + "', "
                 + "apePaternoEmpleado = '" + apePaternoEmpleado + "', "
                 + "apeMaternoEmpleado = '" + apeMaternoEmpleado + "', "
@@ -154,13 +181,26 @@ public class clsEmpleado {
                 + "direccionEmpleado = '" + direccionEmpleado + "', "
                 + "correoEmpleado = '" + correo + "', "
                 + "nomUser = '" + user + "' "
-                + "WHERE idEmpleado = '" + idEmpleado + "'";
+                + "WHERE idEmpleado = " + idEmpleado;
 
         try {
             int resultado = objConectar.ejecutarBD(strSQL);
             return resultado;
         } catch (Exception e) {
             throw new Exception("Error al modificar el empleado --> " + e.getMessage());
+        }
+    }
+
+    public boolean dniExisteEnOtroEmpleado(String dni, int idEmpleadoActual) throws Exception {
+        String sql = "select count(*) from empleado where dniEmpleado = '" + dni + "' and idEmpleado <> " + idEmpleadoActual;
+        try {
+            ResultSet rs = objConectar.ConsultarBD(sql);
+            if (rs.next()) {
+                return rs.getInt(1) > 0;
+            }
+            return false;
+        } catch (Exception e) {
+            throw new Exception("Error al verificar duplicidad de DNI --> " + e.getMessage());
         }
     }
 
@@ -199,5 +239,4 @@ public class clsEmpleado {
 //            throw new Exception("Error al cambiar contraseña");
 //        }
 //    }
-    
 }

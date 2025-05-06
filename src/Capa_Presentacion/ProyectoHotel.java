@@ -1,5 +1,4 @@
 //
-
 package Capa_Presentacion;
 
 /**
@@ -12,12 +11,11 @@ public class ProyectoHotel {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        
-        MenuPrincipal menu = new MenuPrincipal();
-        menu.setLocationRelativeTo(null);
-        menu.setVisible(true);
-        
-        
+
+        jdIniciarSesion login = new jdIniciarSesion(null, true); // true = modal
+        login.setLocationRelativeTo(null); // Centrar
+        login.setVisible(true);
+
     }
-    
+
 }
