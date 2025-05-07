@@ -5,6 +5,8 @@ import Capa_Negocio.clsEmpleado;
 import javax.swing.JOptionPane;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  *
@@ -14,6 +16,8 @@ public class jdCambiarContra extends javax.swing.JDialog {
 
     clsEmpleado objUsuario = new clsEmpleado(); //INVOCAR A LOS METODOS
     private String usuarioActual;
+    public String captcha;
+
     private boolean mostrarClave = false;
     private char echoCharOriginal;
 
@@ -24,16 +28,29 @@ public class jdCambiarContra extends javax.swing.JDialog {
 //        cargarPregunta();
         echoCharOriginal = pswNuevaContra.getEchoChar();
     }
+    
+    
 
-//    private void cargarPregunta() {
-//        try {
-//            String pregunta = objUsuario.obtenerPregunta(usuarioActual);
-//            lblPregunta.setText(pregunta);
-//        } catch (Exception e) {
-//            JOptionPane.showMessageDialog(this, e.getMessage());
-//            this.dispose();
-//        }
-//    }
+    public String generarCaptcha() {
+        String captcha = "";
+        int num;
+
+        //Número de 5 dígitos
+        int max = 99999;
+        int min = 10000;
+        num = (int) Math.floor(Math.random() * (max - min + 1) + min);
+
+        //2 Letras entre la A y la L
+        int maxL = 76;
+        int minL = 65;
+        char L1 = (char) ((int) Math.floor(Math.random() * (maxL - minL + 1) + minL));          //'A' = 65 
+        char L2 = (char) ((int) Math.floor(Math.random() * (maxL - minL + 1) + minL));          //'L' = 76
+
+        //Concatenamos
+        captcha = (String.valueOf(num) + L1 + L2);
+
+        return captcha;
+    }
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -46,12 +63,13 @@ public class jdCambiarContra extends javax.swing.JDialog {
         btnCancelar = new javax.swing.JButton();
         btnAceptar = new javax.swing.JButton();
         jLabel4 = new javax.swing.JLabel();
-        lblPregunta = new javax.swing.JLabel();
+        lblCaptcha = new javax.swing.JLabel();
         lblUsuario = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         btnMostrar = new javax.swing.JButton();
         pswNuevaContra = new javax.swing.JPasswordField();
         txtRespuesta = new javax.swing.JTextField();
+        btnCambiar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("Cambiar contraseña");
@@ -71,7 +89,7 @@ public class jdCambiarContra extends javax.swing.JDialog {
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/cambiarContra.jpg"))); // NOI18N
 
         jLabel2.setFont(new java.awt.Font("Sitka Text", 1, 14)); // NOI18N
-        jLabel2.setText("Pregunta:");
+        jLabel2.setText("Captcha:");
 
         jLabel3.setFont(new java.awt.Font("Sitka Text", 1, 14)); // NOI18N
         jLabel3.setText("Respuesta:");
@@ -97,8 +115,8 @@ public class jdCambiarContra extends javax.swing.JDialog {
         jLabel4.setFont(new java.awt.Font("Sitka Text", 1, 14)); // NOI18N
         jLabel4.setText("Usuario:");
 
-        lblPregunta.setFont(new java.awt.Font("Sitka Text", 1, 14)); // NOI18N
-        lblPregunta.setOpaque(true);
+        lblCaptcha.setFont(new java.awt.Font("Sitka Text", 1, 14)); // NOI18N
+        lblCaptcha.setOpaque(true);
 
         lblUsuario.setFont(new java.awt.Font("Sitka Text", 1, 14)); // NOI18N
         lblUsuario.setOpaque(true);
@@ -116,6 +134,13 @@ public class jdCambiarContra extends javax.swing.JDialog {
         pswNuevaContra.setFont(new java.awt.Font("Sitka Text", 0, 14)); // NOI18N
 
         txtRespuesta.setFont(new java.awt.Font("Sitka Text", 0, 14)); // NOI18N
+
+        btnCambiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/cambiarCaptcha.jpg"))); // NOI18N
+        btnCambiar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCambiarActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -143,11 +168,13 @@ public class jdCambiarContra extends javax.swing.JDialog {
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(lblUsuario, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(lblPregunta, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblCaptcha, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(pswNuevaContra, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 151, Short.MAX_VALUE)
                             .addComponent(txtRespuesta, javax.swing.GroupLayout.Alignment.LEADING))
                         .addGap(10, 10, 10)
-                        .addComponent(btnMostrar, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(btnMostrar, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnCambiar, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
                         .addGap(20, 20, 20))))
         );
         jPanel1Layout.setVerticalGroup(
@@ -160,9 +187,11 @@ public class jdCambiarContra extends javax.swing.JDialog {
                             .addComponent(lblUsuario, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, 25, Short.MAX_VALUE))
                         .addGap(20, 20, 20)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(lblPregunta, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, 25, Short.MAX_VALUE))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(lblCaptcha, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, 25, Short.MAX_VALUE))
+                            .addComponent(btnCambiar, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(20, 20, 20)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -197,25 +226,25 @@ public class jdCambiarContra extends javax.swing.JDialog {
 
     private void btnAceptarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAceptarActionPerformed
         // BOTÓN ACEPTAR
-//        try {
-//            String respuesta = txtRespuesta.getText().trim();
-//            String nuevaClave = new String(pswNuevaContra.getPassword());
-//
-//            if (respuesta.isEmpty() || nuevaClave.isEmpty()) {
-//                JOptionPane.showMessageDialog(this, "Complete todos los campos");
-//                return;
-//            }
-//
-//            if (objUsuario.validarPreguntaRespuesta(usuarioActual, respuesta)) {
-//                objUsuario.cambiarClave(usuarioActual, nuevaClave);
-//                JOptionPane.showMessageDialog(this, "Contraseña cambiada exitosamente");
-//                this.dispose();
-//            } else {
-//                JOptionPane.showMessageDialog(this, "Respuesta de seguridad incorrecta");
-//            }
-//        } catch (Exception e) {
-//            JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-//        }
+        try {
+            String respuesta = txtRespuesta.getText().trim();
+            String nuevaClave = new String(pswNuevaContra.getPassword());
+
+            if (respuesta.isEmpty() || nuevaClave.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Complete todos los campos");
+                return;
+            }
+
+            if (txtRespuesta.getText().equals(lblCaptcha.getText())) {
+                objUsuario.cambiarClave(usuarioActual, nuevaClave);
+                JOptionPane.showMessageDialog(this, "Contraseña cambiada exitosamente");
+                this.dispose();
+            } else {
+                JOptionPane.showMessageDialog(this, "Captcha incorrecto");
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+        }
 
     }//GEN-LAST:event_btnAceptarActionPerformed
 
@@ -231,6 +260,12 @@ public class jdCambiarContra extends javax.swing.JDialog {
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         // TODO add your handling code here:
+        setLocationRelativeTo(null);
+        try {
+            lblCaptcha.setText(generarCaptcha());
+        } catch (Exception ex) {
+            Logger.getLogger(jdCambiarContra.class.getName()).log(Level.SEVERE, null, ex);
+        }
     }//GEN-LAST:event_formWindowOpened
 
     private void btnMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMostrarActionPerformed
@@ -247,9 +282,20 @@ public class jdCambiarContra extends javax.swing.JDialog {
         mostrarClave = !mostrarClave; // Cambiamos el estado
     }//GEN-LAST:event_btnMostrarActionPerformed
 
+    private void btnCambiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCambiarActionPerformed
+        // TODO add your handling code here:
+        try {
+            // TODO add your handling code here:
+            lblCaptcha.setText(generarCaptcha());
+        } catch (Exception ex) {
+            Logger.getLogger(jdCambiarContra.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }//GEN-LAST:event_btnCambiarActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAceptar;
+    private javax.swing.JButton btnCambiar;
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnMostrar;
     private javax.swing.JLabel jLabel1;
@@ -258,7 +304,7 @@ public class jdCambiarContra extends javax.swing.JDialog {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
-    public static javax.swing.JLabel lblPregunta;
+    public static javax.swing.JLabel lblCaptcha;
     public static javax.swing.JLabel lblUsuario;
     private javax.swing.JPasswordField pswNuevaContra;
     private javax.swing.JTextField txtRespuesta;

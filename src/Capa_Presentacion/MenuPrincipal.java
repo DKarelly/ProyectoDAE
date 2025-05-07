@@ -82,8 +82,9 @@ public class MenuPrincipal extends javax.swing.JFrame {
         mnuCambiarContraseña = new javax.swing.JMenuItem();
         mnuCerrarSesison = new javax.swing.JMenuItem();
         jMenu4 = new javax.swing.JMenu();
+        jMenu1 = new javax.swing.JMenu();
         mnuMantCliente = new javax.swing.JMenuItem();
-        jMenuItem1 = new javax.swing.JMenuItem();
+        mnuMantEmpresa = new javax.swing.JMenuItem();
         mnuMantEmpleado = new javax.swing.JMenuItem();
         mnuMantHabitacion = new javax.swing.JMenuItem();
         mnuMantTipoHabitacion = new javax.swing.JMenuItem();
@@ -253,7 +254,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
                 btnCerrarMenuActionPerformed(evt);
             }
         });
-        menu.add(btnCerrarMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 0, 30, 30));
+        menu.add(btnCerrarMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 0, 40, -1));
 
         panelUsuario.setBackground(new java.awt.Color(19, 43, 64));
         panelUsuario.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -292,13 +293,11 @@ public class MenuPrincipal extends javax.swing.JFrame {
                 .addComponent(menu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(panelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(panelPrincipalLayout.createSequentialGroup()
-                        .addComponent(btnAbrirMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelPrincipalLayout.createSequentialGroup()
+                        .addComponent(btnAbrirMenu)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 386, Short.MAX_VALUE)
                         .addComponent(panelUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 286, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(panelPrincipalLayout.createSequentialGroup()
-                        .addGap(0, 23, Short.MAX_VALUE)
-                        .addComponent(panelFechaHora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(panelFechaHora, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(30, 30, 30))
         );
         panelPrincipalLayout.setVerticalGroup(
@@ -306,15 +305,15 @@ public class MenuPrincipal extends javax.swing.JFrame {
             .addGroup(panelPrincipalLayout.createSequentialGroup()
                 .addComponent(lblPortada)
                 .addGap(18, 18, 18)
-                .addGroup(panelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnAbrirMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(panelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addGroup(panelPrincipalLayout.createSequentialGroup()
+                .addGroup(panelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addGroup(panelPrincipalLayout.createSequentialGroup()
+                        .addGroup(panelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(panelUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(panelFechaHora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addComponent(menu, javax.swing.GroupLayout.PREFERRED_SIZE, 470, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(30, 30, 30))
+                            .addComponent(btnAbrirMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(panelFechaHora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(menu, javax.swing.GroupLayout.PREFERRED_SIZE, 470, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         jMenu3.setText("Login");
@@ -338,6 +337,11 @@ public class MenuPrincipal extends javax.swing.JFrame {
         mnuCambiarContraseña.setFont(new java.awt.Font("Nirmala UI Semilight", 0, 14)); // NOI18N
         mnuCambiarContraseña.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/cambiar contraseña_peque.png"))); // NOI18N
         mnuCambiarContraseña.setText("Cambiar Contraseña");
+        mnuCambiarContraseña.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                mnuCambiarContraseñaActionPerformed(evt);
+            }
+        });
         jMenu3.add(mnuCambiarContraseña);
 
         mnuCerrarSesison.setFont(new java.awt.Font("Nirmala UI Semilight", 0, 14)); // NOI18N
@@ -355,23 +359,30 @@ public class MenuPrincipal extends javax.swing.JFrame {
         jMenu4.setText("Mantenimiento");
         jMenu4.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
 
+        jMenu1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/clientemenu.png"))); // NOI18N
+        jMenu1.setText("Cliente");
+
         mnuMantCliente.setFont(new java.awt.Font("Nirmala UI Semilight", 0, 14)); // NOI18N
         mnuMantCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/cliente.png"))); // NOI18N
-        mnuMantCliente.setText("Cliente");
+        mnuMantCliente.setText("Persona");
         mnuMantCliente.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 mnuMantClienteActionPerformed(evt);
             }
         });
-        jMenu4.add(mnuMantCliente);
+        jMenu1.add(mnuMantCliente);
 
-        jMenuItem1.setText("Empresa");
-        jMenuItem1.addActionListener(new java.awt.event.ActionListener() {
+        mnuMantEmpresa.setFont(new java.awt.Font("Nirmala UI Semilight", 0, 14)); // NOI18N
+        mnuMantEmpresa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/empresa.png"))); // NOI18N
+        mnuMantEmpresa.setText("Empresa");
+        mnuMantEmpresa.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jMenuItem1ActionPerformed(evt);
+                mnuMantEmpresaActionPerformed(evt);
             }
         });
-        jMenu4.add(jMenuItem1);
+        jMenu1.add(mnuMantEmpresa);
+
+        jMenu4.add(jMenu1);
 
         mnuMantEmpleado.setFont(new java.awt.Font("Nirmala UI Semilight", 0, 14)); // NOI18N
         mnuMantEmpleado.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/empleado.png"))); // NOI18N
@@ -425,7 +436,9 @@ public class MenuPrincipal extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(panelPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(panelPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, 598, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
@@ -534,12 +547,21 @@ public class MenuPrincipal extends javax.swing.JFrame {
         obj.setVisible(true);
     }//GEN-LAST:event_btnTipoHabitacionActionPerformed
 
-    private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
+    private void mnuMantEmpresaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuMantEmpresaActionPerformed
         // TODO add your handling code here:
         jdEmpresa objEmpresa = new jdEmpresa(this, true);
         objEmpresa.setVisible(true);
         objEmpresa.setLocationRelativeTo(this);
-    }//GEN-LAST:event_jMenuItem1ActionPerformed
+    }//GEN-LAST:event_mnuMantEmpresaActionPerformed
+
+    private void mnuCambiarContraseñaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuCambiarContraseñaActionPerformed
+        // TODO add your handling code here:
+        String usuario = lblUsuario.getText().trim();
+        jdCambiarContra objCambiarContra = new jdCambiarContra(null, true, usuario);
+            objCambiarContra.lblUsuario.setText(usuario);
+            objCambiarContra.setLocationRelativeTo(this);
+            objCambiarContra.setVisible(true);
+    }//GEN-LAST:event_mnuCambiarContraseñaActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAbrirMenu;
@@ -555,13 +577,13 @@ public class MenuPrincipal extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu3;
     private javax.swing.JMenu jMenu4;
     private javax.swing.JMenu jMenu5;
     private javax.swing.JMenu jMenu6;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuBar jMenuBar2;
-    private javax.swing.JMenuItem jMenuItem1;
     public static javax.swing.JLabel lblCargo;
     private javax.swing.JTextField lblFecha;
     private javax.swing.JTextField lblHora;
@@ -574,6 +596,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuItem mnuIniciarSesion;
     private javax.swing.JMenuItem mnuMantCliente;
     private javax.swing.JMenuItem mnuMantEmpleado;
+    private javax.swing.JMenuItem mnuMantEmpresa;
     private javax.swing.JMenuItem mnuMantHabitacion;
     private javax.swing.JMenuItem mnuMantServicio;
     private javax.swing.JMenuItem mnuMantTipoHabitacion;

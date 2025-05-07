@@ -98,6 +98,7 @@ public class jdIniciarSesion extends javax.swing.JDialog {
         jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/hotel.jpg"))); // NOI18N
         jLabel4.setText("jLabel4");
 
+        btnRecpContraseña.setBackground(new java.awt.Color(204, 255, 255));
         btnRecpContraseña.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
         btnRecpContraseña.setText("Recuperar contraseña");
         btnRecpContraseña.addActionListener(new java.awt.event.ActionListener() {

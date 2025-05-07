@@ -205,38 +205,12 @@ public class clsEmpleado {
     }
 
     //-------------CAMBIO DE CONTRA-------------------
-//    public boolean validarPreguntaRespuesta(String usuario, String respuesta) throws Exception {
-//        strSQL = "SELECT respuesta FROM usuario WHERE nomusuario='" + usuario + "'";
-//        try {
-//            rs = objConectar.ConsultarBD(strSQL);
-//            if (rs.next()) {
-//                return rs.getString("respuesta").equalsIgnoreCase(respuesta);
-//            }
-//            return false;
-//        } catch (Exception e) {
-//            throw new Exception("Error al validar pregunta/respuesta");
-//        }
-//    }
-//
-//    public String obtenerPregunta(String usuario) throws Exception {
-//        strSQL = "SELECT pregunta FROM usuario WHERE nomusuario='" + usuario + "'";
-//        try {
-//            rs = objConectar.ConsultarBD(strSQL);
-//            if (rs.next()) {
-//                return rs.getString("pregunta");
-//            }
-//            throw new Exception("Usuario no encontrado");
-//        } catch (Exception e) {
-//            throw new Exception("Error al obtener pregunta de seguridad");
-//        }
-//    }
-//
-//    public void cambiarClave(String usuario, String nuevaClave) throws Exception {
-//        strSQL = "UPDATE usuario SET clave='" + nuevaClave + "' WHERE nomusuario='" + usuario + "'";
-//        try {
-//            objConectar.ejecutarBD(strSQL);
-//        } catch (Exception e) {
-//            throw new Exception("Error al cambiar contraseña");
-//        }
-//    }
+    public void cambiarClave(String usuario, String nuevaClave) throws Exception {
+        strSQL = "UPDATE empleado SET contraseña='" + nuevaClave + "' WHERE nomuser='" + usuario + "'";
+        try {
+            objConectar.ejecutarBD(strSQL);
+        } catch (Exception e) {
+            throw new Exception("Error al cambiar contraseña");
+        }
+    }
 }
