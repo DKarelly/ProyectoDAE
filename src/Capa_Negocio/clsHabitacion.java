@@ -6,7 +6,9 @@
 package Capa_Negocio;
 
 import Capa_Datos.clsJDBC;
+import java.sql.Connection;
 import java.sql.ResultSet;
+import java.sql.Statement;
 
 /**
  *
@@ -17,9 +19,11 @@ public class clsHabitacion {
     clsJDBC objConectar = new clsJDBC();
     String strSQL;
     ResultSet rs = null;
+    Connection con = null;
+    Statement sent;
 
     public ResultSet listarHabitacion() throws Exception {
-        strSQL = "SELECT HA.idhabitacion, TH.nombretipohab, HA.estadohabitacion,HA.descripcionhabitacion "
+        strSQL = "SELECT HA.idhabitacion, TH.nombretipohab, HA.estadohabitacion,HA.descripcionhabitacion, HA.vigenciaTipoHab "
                 + "FROM habitacion HA "
                 + "INNER JOIN tipo_habitacion TH ON TH.idtipohabitacion = HA.idtipohabitacion";
         try {
@@ -43,8 +47,8 @@ public class clsHabitacion {
         return 0;
     }
 
-    public int registrar(Integer idHab, Integer idTip, String est, String nom) throws Exception {
-        strSQL = "INSERT INTO habitacion VALUES (" + idHab + ", " + idTip + ", '" + est + "', '" + nom + "');";
+    public int registrar(Integer idHab, Integer idTip, String est, String nom, Boolean vig) throws Exception {
+        strSQL = "INSERT INTO habitacion VALUES (" + idHab + ", " + idTip + ", '" + est + "', '" + nom + "', " + vig + ");";
         try {
             int rp = objConectar.ejecutarBD(strSQL);
             return rp;
@@ -78,11 +82,12 @@ public class clsHabitacion {
         }
     }
 
-    public int modificar(Integer idHat, Integer idTipHab, String est, String desc) throws Exception {
+    public int modificar(Integer idHat, Integer idTipHab, String est, String desc, Boolean vig) throws Exception {
         strSQL = "UPDATE habitacion SET "
                 + "idtipohabitacion= " + idTipHab + ", "
                 + "estadohabitacion = '" + est + "', "
                 + "descripcionhabitacion = '" + desc + "' "
+                + "vigenciaTipoHab= " + vig + ", "
                 + "WHERE idhabitacion = " + idHat;
         try {
             int rp = objConectar.ejecutarBD(strSQL);
@@ -92,14 +97,58 @@ public class clsHabitacion {
         }
     }
 
-    public int eliminarEmpleado(Integer id) throws Exception {
-        strSQL = "delete from habitacion where idhabitacion='" + id + "'";
+    public int eliminar(Integer cod) throws Exception {
+        Integer cant = 0;
+        int resultado = 0;
         try {
-            int rp = objConectar.ejecutarBD(strSQL);
-            return rp;
+            rs = buscarHabitacion(cod);
+            if (!rs.next()) {
+                resultado = 0;
+                return resultado;
+            }
+            
+            //CONTAR LOS PRODUCTOS Y CUENTA LAS CATEGORIAS QUE ENCUENTRA
+            strSQL = "select count (*) as total from habitacion where idhabitacion=" + cod;
+            objConectar.conectar();
+            con = objConectar.getCon();
+
+            con.setAutoCommit(false);
+            sent = con.createStatement();
+            rs = sent.executeQuery(strSQL);
+            while (rs.next()) {
+                cant = rs.getInt("total");
+
+                if (cant > 0) { //Se le da de BAJA A LOS PRODUCTOS
+                    strSQL = "update habitacion set vigenciaTipoHab=false where idhabitacion=" + cod;
+                    sent.executeUpdate(strSQL);
+
+                } else {
+                    //SI NO HAY PRODUCTOS
+                    strSQL = "delete from habitacion where idhabitacion= " + cod;
+                    sent.executeUpdate(strSQL);
+                }
+                con.commit();
+                resultado = 1;
+                return resultado;
+            }
         } catch (Exception e) {
+            //Devolver si falla
+            con.rollback();
             throw new Exception("Error al eliminar habitacion cls --> " + e.getMessage());
+        } finally {
+            objConectar.desconectar();
+        }
+        return resultado;
+    }
+    
+    public void darBaja(Integer cod) throws Exception {
+        strSQL = "update habitacion set vigenciaTipoHab=false where idhabitacion=" + cod;
+        try {
+            objConectar.ejecutarBD(strSQL);
+        } catch (Exception e) {
+            throw new Exception("Error al dar de baja la habitacion cls " + e.getMessage());
         }
     }
 
+    
 }//FIN FIN

@@ -36,21 +36,29 @@ public class jdMantHabitacion extends javax.swing.JDialog {
         txtDescripcion.setText("");
         cboEstado.setSelectedIndex(-1);
         cboTipoHabitacion.setSelectedIndex(-1);
+        chkVigencia.setSelected(false);
         txtCodigo.requestFocus();
     }
 
     private void listarHabitacion() {
         ResultSet rsHabitacion;
         String estado;
+        String vigencia;
         DefaultTableModel modelo = new DefaultTableModel();
         modelo.addColumn("Codigo");
         modelo.addColumn("Tipo de Habitacion");
         modelo.addColumn("Estado");
         modelo.addColumn("Descripcion");
+        modelo.addColumn("Vigencia");
 
         try {
             rsHabitacion = objHabitacion.listarHabitacion();
             while (rsHabitacion.next()) {
+                if (rsHabitacion.getString("vigencia").equals("t")) {
+                    vigencia = "Vigente";
+                } else {
+                    vigencia = "No Vigente";
+                }
                 if (rsHabitacion.getString("estadohabitacion").equals("O")) {
                     estado = "Ocupada";
                 } else if (rsHabitacion.getString("estadohabitacion").equals("D")) {
@@ -64,7 +72,8 @@ public class jdMantHabitacion extends javax.swing.JDialog {
                 modelo.addRow(new Object[]{rsHabitacion.getInt("idhabitacion"),
                     rsHabitacion.getString("nombretipohab"),
                     estado,
-                    rsHabitacion.getString("descripcionhabitacion")
+                    rsHabitacion.getString("descripcionhabitacion"),
+                    vigencia
                 });
             }
             tblhabitacion.setModel(modelo);
@@ -112,12 +121,15 @@ public class jdMantHabitacion extends javax.swing.JDialog {
         jLabel6 = new javax.swing.JLabel();
         cboTipoHabitacion = new javax.swing.JComboBox<>();
         cboEstado = new javax.swing.JComboBox<>();
+        jLabel7 = new javax.swing.JLabel();
+        chkVigencia = new javax.swing.JCheckBox();
         jPanel5 = new javax.swing.JPanel();
         btnNuevo = new javax.swing.JButton();
         btnModificar = new javax.swing.JButton();
         btnEliminar = new javax.swing.JButton();
         btnLimpiar = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
+        btnDarBaja = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("MANTENIMIENTO HABITACION");
@@ -141,17 +153,17 @@ public class jdMantHabitacion extends javax.swing.JDialog {
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jScrollPane1)
-                .addContainerGap())
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 654, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(19, 19, 19))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 223, Short.MAX_VALUE)
-                .addContainerGap())
+                .addGap(19, 19, 19)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 198, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(18, Short.MAX_VALUE))
         );
 
         jPanel3.setBackground(new java.awt.Color(217, 206, 193));
@@ -193,6 +205,13 @@ public class jdMantHabitacion extends javax.swing.JDialog {
             }
         });
 
+        jLabel7.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel7.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel7.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel7.setText("Vigencia:");
+
+        chkVigencia.setText("(Vigente)");
+
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
@@ -219,15 +238,22 @@ public class jdMantHabitacion extends javax.swing.JDialog {
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addGap(83, 83, 83)
-                                .addComponent(jLabel6))
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addGap(40, 40, 40)
-                                .addComponent(jLabel5)))
-                        .addGap(21, 21, 21)
+                                .addComponent(jLabel6)
+                                .addGap(21, 21, 21))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel7, javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.TRAILING))
+                                .addGap(18, 18, 18)))
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(cboEstado, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtDescripcion))
-                        .addGap(21, 21, 21))))
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(cboEstado, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(txtDescripcion))
+                                .addGap(21, 21, 21))
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addComponent(chkVigencia, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -250,7 +276,11 @@ public class jdMantHabitacion extends javax.swing.JDialog {
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5)
                     .addComponent(txtDescripcion, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(59, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel7)
+                    .addComponent(chkVigencia))
+                .addContainerGap(29, Short.MAX_VALUE))
         );
 
         jPanel5.setBackground(new java.awt.Color(217, 206, 193));
@@ -310,38 +340,49 @@ public class jdMantHabitacion extends javax.swing.JDialog {
             }
         });
 
+        btnDarBaja.setBackground(new java.awt.Color(191, 153, 107));
+        btnDarBaja.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        btnDarBaja.setForeground(new java.awt.Color(255, 255, 255));
+        btnDarBaja.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/darBaja.png"))); // NOI18N
+        btnDarBaja.setText("Dar Baja");
+        btnDarBaja.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDarBajaActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
         jPanel5Layout.setHorizontalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel5Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
+                .addContainerGap(22, Short.MAX_VALUE)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(btnEliminar, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 132, Short.MAX_VALUE)
-                    .addComponent(btnNuevo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(btnSalir, javax.swing.GroupLayout.DEFAULT_SIZE, 132, Short.MAX_VALUE)
+                    .addComponent(btnNuevo, javax.swing.GroupLayout.DEFAULT_SIZE, 132, Short.MAX_VALUE)
+                    .addComponent(btnDarBaja, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(btnModificar)
-                    .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(15, 15, 15))
-            .addGroup(jPanel5Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(btnSalir, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel5Layout.createSequentialGroup()
-                .addContainerGap(40, Short.MAX_VALUE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnNuevo)
                     .addComponent(btnModificar))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnEliminar)
-                    .addComponent(btnLimpiar))
+                    .addComponent(btnLimpiar)
+                    .addComponent(btnDarBaja))
                 .addGap(18, 18, 18)
-                .addComponent(btnSalir)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnSalir)
+                    .addComponent(btnEliminar))
                 .addGap(29, 29, 29))
         );
 
@@ -373,7 +414,7 @@ public class jdMantHabitacion extends javax.swing.JDialog {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(25, 25, 25))
         );
@@ -472,7 +513,9 @@ public class jdMantHabitacion extends javax.swing.JDialog {
                 int idTipHabi = objHabitacion.obtenerId(cboTipoHabitacion.getSelectedItem().toString());
 
                 objHabitacion.registrar(Integer.parseInt(txtCodigo.getText()),
-                        idTipHabi, est, txtDescripcion.getText());
+                        idTipHabi, est, 
+                        txtDescripcion.getText(), 
+                        this.chkVigencia.isSelected());
                 limpiarControles();
                 listarHabitacion();
             }
@@ -482,36 +525,7 @@ public class jdMantHabitacion extends javax.swing.JDialog {
     }//GEN-LAST:event_btnNuevoActionPerformed
 
     private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
-//        ResultSet rsProducto = null;
-//        try {
-//            int idTipHabi = objHabitacion.obtenerId(cboTipoHabitacion.getSelectedItem().toString());
-//
-//            rsProducto = objHabitacion.buscarHabitacion(Integer.parseInt(txtCodigo.getText()));
-//
-//            cboTipoHabitacion.setSelectedItem(rsProducto.getString("nombretipohab"));
-//
-//            String est = rsProducto.getString("estadohabitacion");
-//
-//            if ("O".equals(est)) {
-//                cboEstado.setSelectedItem("Ocupada");
-//            } else if ("D".equals(est)) {
-//                cboEstado.setSelectedItem("Disponible");
-//            } else if ("M".equals(est)) {
-//                cboEstado.setSelectedItem("Mantenimiento");
-//            } else {
-//                cboEstado.setSelectedItem("Limpieza");
-//            }
-//            rsProducto.close();
-//            objHabitacion.modificar(Integer.parseInt(txtCodigo.getText()),
-//                    idTipHabi,
-//                    est,
-//                    txtDescripcion.getText());
-//            limpiarControles();
-//            listarHabitacion();
-//        } catch (Exception e) {
-//            JOptionPane.showMessageDialog(this, "Error al modificar habitacion! " + e.getMessage());
-//        }
-//        
+
         try {
             if (txtCodigo.getText().equals("")) {
                 JOptionPane.showMessageDialog(this, "Debe ingresar un código a modificar");
@@ -537,7 +551,11 @@ public class jdMantHabitacion extends javax.swing.JDialog {
                     } else {
                         est = "L";
                     }
-                    int rp = objHabitacion.modificar(Integer.parseInt(txtCodigo.getText()), idTipHabi, est, txtDescripcion.getText());
+                    int rp = objHabitacion.modificar(Integer.parseInt(txtCodigo.getText()), 
+                            idTipHabi, 
+                            est, 
+                            txtDescripcion.getText(), 
+                            this.chkVigencia.isSelected());
                     if (rp == 1) {
                         JOptionPane.showMessageDialog(this, "Habitación modificada correctamente");
                         limpiarControles();
@@ -569,7 +587,7 @@ public class jdMantHabitacion extends javax.swing.JDialog {
                 );
 
                 if (confirmar == JOptionPane.YES_OPTION) {
-                    int rp = objHabitacion.eliminarEmpleado(Integer.parseInt(txtCodigo.getText()));
+                    int rp = objHabitacion.eliminar(Integer.parseInt(txtCodigo.getText()));
                     if (rp == 1) {
                         JOptionPane.showMessageDialog(this, "Habitacion eliminada correctamente");
                         limpiarControles();
@@ -600,9 +618,35 @@ public class jdMantHabitacion extends javax.swing.JDialog {
         // TODO add your handling code here:
     }//GEN-LAST:event_cboEstadoActionPerformed
 
+    private void btnDarBajaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDarBajaActionPerformed
+        try {
+            if (txtCodigo.getText().equals("")) {
+                JOptionPane.showMessageDialog(this, "Debe ingresar un código a dar de baja");
+            } else {
+                int confirmar = JOptionPane.showOptionDialog(null,
+                        "¿Está seguro de dar de baja a la habitacion? ",
+                        "Mensaje de Confirmación",
+                        JOptionPane.YES_NO_CANCEL_OPTION,
+                        JOptionPane.QUESTION_MESSAGE,
+                        null,
+                        new Object[]{"Sí", "No"},
+                        "Sí");
+                if (confirmar == JOptionPane.YES_OPTION) {
+                    objHabitacion.darBaja(Integer.parseInt(txtCodigo.getText()));
+                    JOptionPane.showMessageDialog(this, "Servicio dado de baja correctamente");
+                    limpiarControles();
+                    listarHabitacion();
+                }
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, e.getMessage());
+        }
+    }//GEN-LAST:event_btnDarBajaActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBuscar;
+    private javax.swing.JButton btnDarBaja;
     private javax.swing.JButton btnEliminar;
     private javax.swing.JButton btnLimpiar;
     private javax.swing.JButton btnModificar;
@@ -610,11 +654,13 @@ public class jdMantHabitacion extends javax.swing.JDialog {
     private javax.swing.JButton btnSalir;
     private javax.swing.JComboBox<String> cboEstado;
     private javax.swing.JComboBox<String> cboTipoHabitacion;
+    private javax.swing.JCheckBox chkVigencia;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
