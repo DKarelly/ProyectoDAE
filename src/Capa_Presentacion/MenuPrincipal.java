@@ -48,7 +48,6 @@ public class MenuPrincipal extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-        java.awt.GridBagConstraints gridBagConstraints;
 
         jMenuBar2 = new javax.swing.JMenuBar();
         jMenu5 = new javax.swing.JMenu();
@@ -99,7 +98,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("MENU PRINCIPAL HOTEL ROYAL MIRAGE");
         setMaximumSize(null);
-        setMinimumSize(new java.awt.Dimension(1000, 600));
+        setMinimumSize(null);
         setPreferredSize(new java.awt.Dimension(800, 800));
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowOpened(java.awt.event.WindowEvent evt) {
@@ -113,58 +112,61 @@ public class MenuPrincipal extends javax.swing.JFrame {
         lblPortada.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/IMAGEN.png"))); // NOI18N
 
         panelFechaHora.setBackground(new java.awt.Color(255, 255, 255));
-        panelFechaHora.setLayout(new java.awt.GridBagLayout());
+        panelFechaHora.setAlignmentX(0.0F);
+        panelFechaHora.setAlignmentY(0.0F);
 
         lblFecha.setEditable(false);
         lblFecha.setBackground(new java.awt.Color(255, 255, 255));
         lblFecha.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.ipadx = 92;
-        gridBagConstraints.ipady = 13;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(13, 18, 0, 0);
-        panelFechaHora.add(lblFecha, gridBagConstraints);
 
         jLabel4.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
         jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/fecha.png"))); // NOI18N
         jLabel4.setText("FECHA");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.gridheight = 3;
-        gridBagConstraints.ipady = -13;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(6, 19, 0, 0);
-        panelFechaHora.add(jLabel4, gridBagConstraints);
 
         jLabel5.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
         jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/hora.png"))); // NOI18N
         jLabel5.setText("HORA");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 2;
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.gridheight = 2;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(8, 79, 0, 0);
-        panelFechaHora.add(jLabel5, gridBagConstraints);
 
         lblHora.setEditable(false);
         lblHora.setBackground(new java.awt.Color(255, 255, 255));
         lblHora.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 3;
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.ipadx = 92;
-        gridBagConstraints.ipady = 13;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(13, 18, 0, 13);
-        panelFechaHora.add(lblHora, gridBagConstraints);
+
+        javax.swing.GroupLayout panelFechaHoraLayout = new javax.swing.GroupLayout(panelFechaHora);
+        panelFechaHora.setLayout(panelFechaHoraLayout);
+        panelFechaHoraLayout.setHorizontalGroup(
+            panelFechaHoraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelFechaHoraLayout.createSequentialGroup()
+                .addGap(35, 35, 35)
+                .addComponent(jLabel4)
+                .addGap(18, 18, 18)
+                .addComponent(lblFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(63, 63, 63)
+                .addComponent(jLabel5)
+                .addGap(18, 18, 18)
+                .addComponent(lblHora, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(21, Short.MAX_VALUE))
+        );
+        panelFechaHoraLayout.setVerticalGroup(
+            panelFechaHoraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelFechaHoraLayout.createSequentialGroup()
+                .addGap(6, 6, 6)
+                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(panelFechaHoraLayout.createSequentialGroup()
+                .addGap(13, 13, 13)
+                .addComponent(lblFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(panelFechaHoraLayout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(jLabel5))
+            .addGroup(panelFechaHoraLayout.createSequentialGroup()
+                .addGap(13, 13, 13)
+                .addComponent(lblHora, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
 
         btnAbrirMenu.setBackground(new java.awt.Color(19, 43, 64));
         btnAbrirMenu.setForeground(new java.awt.Color(255, 255, 255));
         btnAbrirMenu.setText("☰");
+        btnAbrirMenu.setMaximumSize(new java.awt.Dimension(19, 19));
+        btnAbrirMenu.setMinimumSize(new java.awt.Dimension(19, 19));
         btnAbrirMenu.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAbrirMenuActionPerformed(evt);
@@ -172,7 +174,6 @@ public class MenuPrincipal extends javax.swing.JFrame {
         });
 
         menu.setBackground(new java.awt.Color(19, 43, 64));
-        menu.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         btnTipoHabitacion.setBackground(new java.awt.Color(217, 206, 193));
         btnTipoHabitacion.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
@@ -184,7 +185,6 @@ public class MenuPrincipal extends javax.swing.JFrame {
                 btnTipoHabitacionActionPerformed(evt);
             }
         });
-        menu.add(btnTipoHabitacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 400, 220, -1));
 
         btnEmpleado.setBackground(new java.awt.Color(217, 206, 193));
         btnEmpleado.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
@@ -196,7 +196,6 @@ public class MenuPrincipal extends javax.swing.JFrame {
                 btnEmpleadoActionPerformed(evt);
             }
         });
-        menu.add(btnEmpleado, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 40, 220, -1));
 
         btnTipoEmpleado.setBackground(new java.awt.Color(217, 206, 193));
         btnTipoEmpleado.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
@@ -208,7 +207,6 @@ public class MenuPrincipal extends javax.swing.JFrame {
                 btnTipoEmpleadoActionPerformed(evt);
             }
         });
-        menu.add(btnTipoEmpleado, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 110, 220, -1));
 
         btnCliente.setBackground(new java.awt.Color(217, 206, 193));
         btnCliente.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
@@ -220,7 +218,6 @@ public class MenuPrincipal extends javax.swing.JFrame {
                 btnClienteActionPerformed(evt);
             }
         });
-        menu.add(btnCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 180, 220, -1));
 
         btnServicio.setBackground(new java.awt.Color(217, 206, 193));
         btnServicio.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
@@ -232,7 +229,6 @@ public class MenuPrincipal extends javax.swing.JFrame {
                 btnServicioActionPerformed(evt);
             }
         });
-        menu.add(btnServicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 250, 220, -1));
 
         btnHabitacion.setBackground(new java.awt.Color(217, 206, 193));
         btnHabitacion.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
@@ -244,17 +240,65 @@ public class MenuPrincipal extends javax.swing.JFrame {
                 btnHabitacionActionPerformed(evt);
             }
         });
-        menu.add(btnHabitacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 320, 220, -1));
 
         btnCerrarMenu.setBackground(new java.awt.Color(255, 0, 0));
         btnCerrarMenu.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         btnCerrarMenu.setText("X");
+        btnCerrarMenu.setBorder(null);
         btnCerrarMenu.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnCerrarMenuActionPerformed(evt);
             }
         });
-        menu.add(btnCerrarMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 0, 40, -1));
+
+        javax.swing.GroupLayout menuLayout = new javax.swing.GroupLayout(menu);
+        menu.setLayout(menuLayout);
+        menuLayout.setHorizontalGroup(
+            menuLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(menuLayout.createSequentialGroup()
+                .addGroup(menuLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(menuLayout.createSequentialGroup()
+                        .addGap(169, 169, 169)
+                        .addComponent(btnCerrarMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(menuLayout.createSequentialGroup()
+                        .addGap(29, 29, 29)
+                        .addComponent(btnEmpleado, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(menuLayout.createSequentialGroup()
+                        .addGap(29, 29, 29)
+                        .addComponent(btnTipoEmpleado, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(menuLayout.createSequentialGroup()
+                        .addGap(29, 29, 29)
+                        .addComponent(btnCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(menuLayout.createSequentialGroup()
+                        .addGap(29, 29, 29)
+                        .addComponent(btnServicio, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(menuLayout.createSequentialGroup()
+                        .addGap(29, 29, 29)
+                        .addComponent(btnHabitacion, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(menuLayout.createSequentialGroup()
+                        .addGap(29, 29, 29)
+                        .addComponent(btnTipoHabitacion, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(22, Short.MAX_VALUE))
+        );
+        menuLayout.setVerticalGroup(
+            menuLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(menuLayout.createSequentialGroup()
+                .addGap(29, 29, 29)
+                .addComponent(btnCerrarMenu)
+                .addGap(21, 21, 21)
+                .addComponent(btnEmpleado)
+                .addGap(31, 31, 31)
+                .addComponent(btnTipoEmpleado)
+                .addGap(31, 31, 31)
+                .addComponent(btnCliente)
+                .addGap(31, 31, 31)
+                .addComponent(btnServicio)
+                .addGap(31, 31, 31)
+                .addComponent(btnHabitacion)
+                .addGap(31, 31, 31)
+                .addComponent(btnTipoHabitacion)
+                .addGap(24, 24, 24))
+        );
 
         panelUsuario.setBackground(new java.awt.Color(19, 43, 64));
         panelUsuario.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -290,30 +334,35 @@ public class MenuPrincipal extends javax.swing.JFrame {
             panelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(lblPortada, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(panelPrincipalLayout.createSequentialGroup()
+                .addContainerGap()
                 .addComponent(menu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(panelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelPrincipalLayout.createSequentialGroup()
-                        .addComponent(btnAbrirMenu)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 386, Short.MAX_VALUE)
-                        .addComponent(panelUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 286, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(panelFechaHora, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(30, 30, 30))
+                .addComponent(btnAbrirMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(panelUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 286, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelPrincipalLayout.createSequentialGroup()
+                .addContainerGap(378, Short.MAX_VALUE)
+                .addComponent(panelFechaHora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
         panelPrincipalLayout.setVerticalGroup(
             panelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panelPrincipalLayout.createSequentialGroup()
                 .addComponent(lblPortada)
-                .addGap(18, 18, 18)
-                .addGroup(panelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                .addGroup(panelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(panelPrincipalLayout.createSequentialGroup()
-                        .addGroup(panelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(panelUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnAbrirMenu, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(panelFechaHora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(menu, javax.swing.GroupLayout.PREFERRED_SIZE, 470, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(53, 53, 53)
+                        .addComponent(panelUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(panelPrincipalLayout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(menu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(panelPrincipalLayout.createSequentialGroup()
+                        .addGap(39, 39, 39)
+                        .addComponent(btnAbrirMenu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(panelFechaHora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(10, 10, 10))
         );
 
         jMenu3.setText("Login");
@@ -436,9 +485,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(panelPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, 598, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+            .addComponent(panelPrincipal, javax.swing.GroupLayout.PREFERRED_SIZE, 652, Short.MAX_VALUE)
         );
 
         pack();
@@ -474,9 +521,9 @@ public class MenuPrincipal extends javax.swing.JFrame {
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         // TODO add your handling code here:
-        /*   jdIniciarSesion objLogin = new jdIniciarSesion(this, true);
+        jdIniciarSesion objLogin = new jdIniciarSesion(this, true);
         objLogin.setLocationRelativeTo(this);
-        objLogin.setVisible(true);*/
+        objLogin.setVisible(true);
     }//GEN-LAST:event_formWindowOpened
 
     private void mnuMantHabitacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuMantHabitacionActionPerformed

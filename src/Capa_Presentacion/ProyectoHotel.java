@@ -12,10 +12,9 @@ public class ProyectoHotel {
      */
     public static void main(String[] args) {
 
-        jdIniciarSesion login = new jdIniciarSesion(null, true); // true = modal
-        login.setLocationRelativeTo(null); // Centrar
-        login.setVisible(true);
-
+        MenuPrincipal objMenuPrincipal = new MenuPrincipal();
+        objMenuPrincipal.setVisible(true);
+       
     }
 
 }
