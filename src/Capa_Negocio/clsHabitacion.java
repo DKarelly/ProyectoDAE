@@ -23,9 +23,9 @@ public class clsHabitacion {
     Statement sent;
 
     public ResultSet listarHabitacion() throws Exception {
-        strSQL = "SELECT HA.idhabitacion, TH.nombretipohab, HA.estadohabitacion,HA.descripcionhabitacion, HA.vigenciaTipoHab "
-                + "FROM habitacion HA "
-                + "INNER JOIN tipo_habitacion TH ON TH.idtipohabitacion = HA.idtipohabitacion";
+        strSQL = "SELECT HA.idhabitacion, TH.nombretipohab, HA.estadohabitacion "
+               + "FROM habitacion HA "
+               + "INNER JOIN tipo_habitacion TH ON TH.idtipohabitacion = HA.idtipohabitacion";
         try {
             rs = objConectar.ConsultarBD(strSQL);
             return rs;
@@ -47,8 +47,8 @@ public class clsHabitacion {
         return 0;
     }
 
-    public int registrar(Integer idHab, Integer idTip, String est, String nom, Boolean vig) throws Exception {
-        strSQL = "INSERT INTO habitacion VALUES (" + idHab + ", " + idTip + ", '" + est + "', '" + nom + "', " + vig + ");";
+    public int registrar(Integer idHab, Integer idTip, String est) throws Exception {
+        strSQL = "INSERT INTO habitacion VALUES (" + idHab + ", " + idTip + ", '" + est + "');";
         try {
             int rp = objConectar.ejecutarBD(strSQL);
             return rp;
@@ -71,9 +71,9 @@ public class clsHabitacion {
 
     public ResultSet buscarHabitacion(Integer cod) throws Exception {
         strSQL = "select HA.* , TH.nombretipohab "
-                + "FROM habitacion HA "
-                + "INNER JOIN tipo_habitacion TH ON TH.idtipohabitacion = HA.idtipohabitacion "
-                + "WHERE HA.idhabitacion=" + cod;
+               + "FROM habitacion HA "
+               + "INNER JOIN tipo_habitacion TH ON TH.idtipohabitacion = HA.idtipohabitacion "
+               + "WHERE HA.idhabitacion=" + cod;
         try {
             rs = objConectar.ConsultarBD(strSQL);
             return rs;
@@ -82,12 +82,10 @@ public class clsHabitacion {
         }
     }
 
-    public int modificar(Integer idHat, Integer idTipHab, String est, String desc, Boolean vig) throws Exception {
+    public int modificar(Integer idHat, Integer idTipHab, String est) throws Exception {
         strSQL = "UPDATE habitacion SET "
                 + "idtipohabitacion= " + idTipHab + ", "
                 + "estadohabitacion = '" + est + "', "
-                + "descripcionhabitacion = '" + desc + "' "
-                + "vigenciaTipoHab= " + vig + ", "
                 + "WHERE idhabitacion = " + idHat;
         try {
             int rp = objConectar.ejecutarBD(strSQL);
@@ -96,7 +94,7 @@ public class clsHabitacion {
             throw new Exception("Error al modificar habitacion cls " + e.getMessage());
         }
     }
-
+/*
     public int eliminar(Integer cod) throws Exception {
         Integer cant = 0;
         int resultado = 0;
@@ -148,7 +146,7 @@ public class clsHabitacion {
         } catch (Exception e) {
             throw new Exception("Error al dar de baja la habitacion cls " + e.getMessage());
         }
-    }
+    } */
 
     
 }//FIN FIN
