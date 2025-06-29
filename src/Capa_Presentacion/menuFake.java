@@ -435,9 +435,9 @@ public class menuFake extends javax.swing.JFrame {
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         // TODO add your handling code here:
-        jdIniciarSesion objLogin = new jdIniciarSesion(this, true);
-        objLogin.setLocationRelativeTo(this);
-        objLogin.setVisible(true);
+//        jdIniciarSesion objLogin = new jdIniciarSesion(this, true);
+//        objLogin.setLocationRelativeTo(this);
+//        objLogin.setVisible(true);
     }//GEN-LAST:event_formWindowOpened
 
     private void btnEmpleadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEmpleadoActionPerformed

@@ -1,10 +1,8 @@
 //
 package Capa_Presentacion;
 
-import Capa_Negocio.clsEmpleado;
+import Capa_Negocio.clsUsuario2;
 import javax.swing.JOptionPane;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -14,10 +12,9 @@ import java.util.logging.Logger;
  */
 public class jdCambiarContra extends javax.swing.JDialog {
 
-    clsEmpleado objUsuario = new clsEmpleado(); //INVOCAR A LOS METODOS
+    clsUsuario2 objUsuario = new clsUsuario2(); //INVOCAR A LOS METODOS
     private String usuarioActual;
-    public String captcha;
-
+    private String captchaGenerado;
     private boolean mostrarClave = false;
     private char echoCharOriginal;
 
@@ -28,11 +25,8 @@ public class jdCambiarContra extends javax.swing.JDialog {
 //        cargarPregunta();
         echoCharOriginal = pswNuevaContra.getEchoChar();
     }
-    
-    
 
     public String generarCaptcha() {
-        String captcha = "";
         int num;
 
         //Número de 5 dígitos
@@ -47,9 +41,9 @@ public class jdCambiarContra extends javax.swing.JDialog {
         char L2 = (char) ((int) Math.floor(Math.random() * (maxL - minL + 1) + minL));          //'L' = 76
 
         //Concatenamos
-        captcha = (String.valueOf(num) + L1 + L2);
+        captchaGenerado = (String.valueOf(num) + L1 + L2);
 
-        return captcha;
+        return captchaGenerado;
     }
 
     @SuppressWarnings("unchecked")
@@ -227,25 +221,44 @@ public class jdCambiarContra extends javax.swing.JDialog {
     private void btnAceptarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAceptarActionPerformed
         // BOTÓN ACEPTAR
         try {
-            String respuesta = txtRespuesta.getText().trim();
+            String respuestaUsuario = txtRespuesta.getText().trim();
             String nuevaClave = new String(pswNuevaContra.getPassword());
 
-            if (respuesta.isEmpty() || nuevaClave.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Complete todos los campos");
+            // Validar campos vacíos
+            if (respuestaUsuario.isEmpty() || nuevaClave.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Complete todos los campos",
+                        "Advertencia", JOptionPane.WARNING_MESSAGE);
                 return;
             }
 
-            if (txtRespuesta.getText().equals(lblCaptcha.getText())) {
-                objUsuario.cambiarClave(usuarioActual, nuevaClave);
-                JOptionPane.showMessageDialog(this, "Contraseña cambiada exitosamente");
-                this.dispose();
-            } else {
-                JOptionPane.showMessageDialog(this, "Captcha incorrecto");
+            // Validar CAPTCHA
+            if (!respuestaUsuario.equalsIgnoreCase(captchaGenerado)) {
+                JOptionPane.showMessageDialog(this, "El código CAPTCHA es incorrecto",
+                        "Error", JOptionPane.ERROR_MESSAGE);
+                generarCaptcha(); // Generar nuevo CAPTCHA
+                txtRespuesta.setText(""); // Limpiar campo
+                return;
             }
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-        }
 
+            // Validar fortaleza de la contraseña (opcional)
+            if (nuevaClave.length() < 8) {
+                JOptionPane.showMessageDialog(this, "La contraseña debe tener al menos 8 caracteres",
+                        "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            // Cambiar contraseña usando el método seguro
+            objUsuario.cambiarClaveSegura(usuarioActual, nuevaClave);
+
+            JOptionPane.showMessageDialog(this, "Contraseña cambiada exitosamente",
+                    "Éxito", JOptionPane.INFORMATION_MESSAGE);
+
+            this.dispose();
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error al cambiar contraseña: " + e.getMessage(),
+                    "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_btnAceptarActionPerformed
 
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed

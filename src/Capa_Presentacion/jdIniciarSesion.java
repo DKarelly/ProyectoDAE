@@ -1,6 +1,7 @@
 package Capa_Presentacion;
 
 import Capa_Negocio.clsEmpleado;
+import Capa_Negocio.clsUsuario2;
 import java.awt.BorderLayout;
 import java.awt.Graphics;
 import java.awt.Image;
@@ -15,6 +16,7 @@ import javax.swing.JPanel;
 public class jdIniciarSesion extends javax.swing.JDialog {
 
     clsEmpleado objEmpleado = new clsEmpleado();
+    clsUsuario2 objUsuario = new clsUsuario2();
     Byte numIntentos = 0;
     public String nombreUsuario = "";
     public String cargo;
@@ -97,6 +99,16 @@ public class jdIniciarSesion extends javax.swing.JDialog {
                 return "Supervisor";
             default:
                 return "Desconocido";
+        }
+    }
+
+    // Método auxiliar para bloquear por intentos fallidos
+    private void bloquearPorIntentos() {
+        if (numIntentos >= 3) {
+            JOptionPane.showMessageDialog(this,
+                    "Superó los 3 intentos. El sistema se cerrará.",
+                    "Acceso bloqueado", JOptionPane.ERROR_MESSAGE);
+            System.exit(0);
         }
     }
 
@@ -267,11 +279,21 @@ public class jdIniciarSesion extends javax.swing.JDialog {
             if (usuario.isEmpty() || contrasena.isEmpty()) {
                 JOptionPane.showMessageDialog(this, "Por favor, complete ambos campos.",
                         "Campos requeridos", JOptionPane.WARNING_MESSAGE);
-                return; // Sale del método sin contar como intento fallido
+                return;
             }
 
-            // Intento de login
-            nombreUsuario = objEmpleado.login(usuario, contrasena);
+            // Verificar si el usuario existe antes de intentar login
+            if (!objUsuario.existeUsuarioSeguro(usuario)) {
+                numIntentos++;
+                JOptionPane.showMessageDialog(this,
+                        "Usuario no existe. \nIntentos restantes: " + (3 - numIntentos),
+                        "Error de autenticación", JOptionPane.ERROR_MESSAGE);
+                bloquearPorIntentos();
+                return;
+            }
+
+            // Intento de login seguro
+            nombreUsuario = objUsuario.loginSeguro(usuario, contrasena);
 
             if (nombreUsuario.isEmpty()) {
                 // Credenciales incorrectas
@@ -279,37 +301,34 @@ public class jdIniciarSesion extends javax.swing.JDialog {
                 JOptionPane.showMessageDialog(this,
                         "Acceso incorrecto. \nIntentos restantes: " + (3 - numIntentos),
                         "Error de autenticación", JOptionPane.ERROR_MESSAGE);
-
-                if (numIntentos >= 3) {
-                    JOptionPane.showMessageDialog(this,
-                            "Superó los 3 intentos. El sistema se cerrará.",
-                            "Acceso bloqueado", JOptionPane.ERROR_MESSAGE);
-                    System.exit(0);
-                }
+                bloquearPorIntentos();
             } else {
-
                 // Validar si el usuario está vigente
-                if (!objEmpleado.validarVigencia(usuario)) {
+                if (!objUsuario.validarVigenciaSegura(usuario)) {
                     JOptionPane.showMessageDialog(this, "Usuario no está vigente.",
                             "Acceso denegado", JOptionPane.ERROR_MESSAGE);
                     return;
-                } else {
-                    // Login exitoso
-                    int tipo = objEmpleado.obtenerCargo(usuario);
-                    cargo = obtenerNombreCargo(tipo);
-
-                    JOptionPane.showMessageDialog(this,
-                            "Bienvenido al sistema, " + nombreUsuario,
-                            "Bienvenido", JOptionPane.INFORMATION_MESSAGE);
-
-                    // Pasa datos al menú ya abierto
-                    menuRef.lblUsuario.setText(usuario);
-                    menuRef.lblCargo.setText(cargo);
-
-                    // Cierra solo el login
-                    this.dispose();
-
                 }
+
+                // Login exitoso
+                int tipo = objEmpleado.obtenerCargo(usuario);
+                cargo = obtenerNombreCargo(tipo);
+
+                JOptionPane.showMessageDialog(this,
+                        "Bienvenido al sistema, " + nombreUsuario,
+                        "Bienvenido", JOptionPane.INFORMATION_MESSAGE);
+
+                // Crear y mostrar el menú principal
+                menuFake menuPrincipal = new menuFake();
+                menuPrincipal.setVisible(true);
+                menuPrincipal.setLocationRelativeTo(null);
+
+                // Pasar los datos al menú principal
+                menuPrincipal.lblUsuario.setText(usuario);
+                menuPrincipal.lblCargo.setText(cargo);
+
+                // Cerrar la ventana de login
+                this.dispose();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error: " + e.getMessage(),
@@ -318,7 +337,6 @@ public class jdIniciarSesion extends javax.swing.JDialog {
     }//GEN-LAST:event_btnLoginActionPerformed
 
     private void btnRecpContraseñaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRecpContraseñaActionPerformed
-        // TODO add your handling code here:
         try {
             String usuario = txtUsuario.getText().trim();
 
@@ -329,14 +347,21 @@ public class jdIniciarSesion extends javax.swing.JDialog {
                 return;
             }
 
-            // Verificar si el usuario existe
-            if (!objEmpleado.existeUser(usuario)) {
+            // Verificar si el usuario existe (usando el método seguro)
+            if (!objUsuario.existeUsuarioSeguro(usuario)) {
                 JOptionPane.showMessageDialog(this, "El usuario no está registrado",
                         "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
-            // Si el usuario existe, abrir el diálogo de cambio de contraseña
+            // Verificar si el usuario está activo
+            if (!objUsuario.validarVigenciaSegura(usuario)) {
+                JOptionPane.showMessageDialog(this, "Este usuario está desactivado",
+                        "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            // Si el usuario existe y está activo, abrir el diálogo de cambio de contraseña
             jdCambiarContra objCambiarContra = new jdCambiarContra(null, true, usuario);
             objCambiarContra.lblUsuario.setText(usuario);
             objCambiarContra.setLocationRelativeTo(this);

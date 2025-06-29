@@ -14,11 +14,15 @@ public class ProyectoHotel {
 
 //        MenuPrincipal objMenuPrincipal = new MenuPrincipal();
 //        objMenuPrincipal.setVisible(true);
-            
-        menuFake obj = new menuFake();
-        obj.setVisible(true);
-        obj.setLocationRelativeTo(null);
-       
+
+//        menuFake obj = new menuFake();
+//        obj.setVisible(true);
+//        obj.setLocationRelativeTo(null);
+        
+        jdIniciarSesion login = new jdIniciarSesion(null, true); // true = modal
+        login.setLocationRelativeTo(null); // Centrar
+        login.setVisible(true);
+
     }
 
 }
