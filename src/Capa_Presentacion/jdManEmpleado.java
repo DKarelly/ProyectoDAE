@@ -38,30 +38,30 @@ public class jdManEmpleado extends javax.swing.JDialog {
         listarEmpleados();
         listarTipoEmpleados();
         txtCodigo.requestFocus();
-        FondoPanel fondo = new FondoPanel();  // Crear el fondo
-        pnlFondo.setLayout(new BorderLayout());  // Mantén el layout que necesites
-        pnlFondo.add(fondo, BorderLayout.CENTER);  // Agregar el panel de fondo dentro del panel diseñado
-        pnlFondo.revalidate();  // Refresca el panel
-        pnlFondo.repaint();     // Fuerza la actualización del fondo
+//        FondoPanel fondo = new FondoPanel();  // Crear el fondo
+//        pnlFondo.setLayout(new BorderLayout());  // Mantén el layout que necesites
+//        pnlFondo.add(fondo, BorderLayout.CENTER);  // Agregar el panel de fondo dentro del panel diseñado
+//        pnlFondo.revalidate();  // Refresca el panel
+//        pnlFondo.repaint();     // Fuerza la actualización del fondo
     }
     
     
-    public class FondoPanel extends JPanel {
-
-        private Image imagen;
-
-        public FondoPanel() {
-            // Ruta de la imagen (puedes ajustarla según tu directorio)
-            imagen = new ImageIcon(getClass().getResource("/RECURSOS/degradadoplomoCCC.png")).getImage();
-        }
-
-        @Override
-        protected void paintComponent(Graphics g) {
-            super.paintComponent(g);
-            // Dibujar la imagen en el panel, ajustada al tamaño del panel
-            g.drawImage(imagen, 0, 0, getWidth(), getHeight(), this);
-        }
-    }
+//    public class FondoPanel extends JPanel {
+//
+//        private Image imagen;
+//
+//        public FondoPanel() {
+//            // Ruta de la imagen (puedes ajustarla según tu directorio)
+//            imagen = new ImageIcon(getClass().getResource("/RECURSOS/degradadoplomoCCC.png")).getImage();
+//        }
+//
+//        @Override
+//        protected void paintComponent(Graphics g) {
+//            super.paintComponent(g);
+//            // Dibujar la imagen en el panel, ajustada al tamaño del panel
+//            g.drawImage(imagen, 0, 0, getWidth(), getHeight(), this);
+//        }
+//    }
 
     private void listarEmpleados() {
         ResultSet rsEmpleados = null;
@@ -110,13 +110,13 @@ public class jdManEmpleado extends javax.swing.JDialog {
                 registro.add(1, rsEmpleados.getString("dniEmpleado"));
                 registro.add(2, rsEmpleados.getString("nombreCompleto"));
                 registro.add(3, sexo);
-                registro.add(4, rsEmpleados.getString("direccionEmpleado"));
-                registro.add(5, rsEmpleados.getString("telefonoEmpleado"));
-                registro.add(6, rsEmpleados.getString("correoEmpleado"));
-                registro.add(7, rsEmpleados.getString("nombreTipoEmp"));
+                registro.add(4, rsEmpleados.getString("direccion"));
+                registro.add(5, rsEmpleados.getString("telefono"));
+                registro.add(6, rsEmpleados.getString("correo"));
+                registro.add(7, rsEmpleados.getString("tipoEmpleado"));
                 registro.add(8, rsEmpleados.getString("fechaRegistroEmpleado"));
                 registro.add(9, fechaBaja);
-                registro.add(10, rsEmpleados.getString("nomUser"));
+                registro.add(10, rsEmpleados.getString("usuarioEmpleado"));
                 registro.add(11, estado);
                 modelo.addRow(registro);
             }
@@ -169,7 +169,7 @@ public class jdManEmpleado extends javax.swing.JDialog {
         try {
             rsEmp = objTipo.listarTipoEmpleados();
             while (rsEmp.next()) {
-                modeloEmpl.addElement(rsEmp.getString("nombreTipoEmp"));
+                modeloEmpl.addElement(rsEmp.getString("rol"));
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error al listar los empleados --> " + e.getMessage());
@@ -236,6 +236,8 @@ public class jdManEmpleado extends javax.swing.JDialog {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
+        pnlFondo.setBackground(new java.awt.Color(19, 43, 64));
+
         jPanel2.setBackground(new java.awt.Color(241, 245, 247));
 
         jLabel2.setBackground(new java.awt.Color(61, 76, 84));
@@ -259,7 +261,7 @@ public class jdManEmpleado extends javax.swing.JDialog {
         jLabel5.setText("Apellido Materno:");
 
         jSeparator4.setBackground(new java.awt.Color(29, 55, 89));
-        jSeparator4.setForeground(new java.awt.Color(255, 255, 255));
+        jSeparator4.setForeground(new java.awt.Color(61, 76, 84));
         jSeparator4.setOrientation(javax.swing.SwingConstants.VERTICAL);
 
         jLabel8.setBackground(new java.awt.Color(61, 76, 84));
@@ -329,7 +331,7 @@ public class jdManEmpleado extends javax.swing.JDialog {
 
         jLabel15.setBackground(new java.awt.Color(255, 255, 255));
         jLabel15.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel15.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel15.setForeground(new java.awt.Color(61, 76, 84));
         jLabel15.setText("Estado:");
 
         chkEstado.setText("Activo");
@@ -618,7 +620,7 @@ public class jdManEmpleado extends javax.swing.JDialog {
         pnlFondoLayout.setHorizontalGroup(
             pnlFondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlFondoLayout.createSequentialGroup()
-                .addGap(28, 28, 28)
+                .addGap(24, 24, 24)
                 .addGroup(pnlFondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 510, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(pnlFondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -627,7 +629,7 @@ public class jdManEmpleado extends javax.swing.JDialog {
                             .addGap(30, 30, 30)
                             .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap(30, Short.MAX_VALUE))
+                .addContainerGap(24, Short.MAX_VALUE))
         );
         pnlFondoLayout.setVerticalGroup(
             pnlFondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -638,9 +640,9 @@ public class jdManEmpleado extends javax.swing.JDialog {
                 .addGroup(pnlFondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(30, 30, 30)
+                .addGap(18, 18, 18)
                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(12, Short.MAX_VALUE))
+                .addContainerGap(24, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -649,7 +651,7 @@ public class jdManEmpleado extends javax.swing.JDialog {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(pnlFondo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addGap(0, 10, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

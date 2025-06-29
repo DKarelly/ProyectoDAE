@@ -30,7 +30,7 @@ public class clsTipoEmpleado {
     }
 
     public Integer obtenerCodigoTipo(String nom) throws Exception {
-        strSQL = "select idTipoEmpleado from TIPO_EMPLEADO where nombreTipoEmp='" + nom + "'";
+        strSQL = "select idTipoEmpleado from TIPO_EMPLEADO where rol='" + nom + "'";
         try {
             rs = objConectar.ConsultarBD(strSQL);
             if (rs.next()) {
@@ -88,7 +88,7 @@ public class clsTipoEmpleado {
     }
 
     public int modificar(int cod, String nom) throws Exception {
-        strSQL = "update tipo_empleado set nombreTipoEmp='" + nom + "' where idTipoEmpleado=" + cod;
+        strSQL = "update tipo_empleado set rol='" + nom + "' where idTipoEmpleado=" + cod;
 
         try {
             int rp = objConectar.ejecutarBD(strSQL);
