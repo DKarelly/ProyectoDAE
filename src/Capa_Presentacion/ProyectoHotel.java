@@ -12,8 +12,12 @@ public class ProyectoHotel {
      */
     public static void main(String[] args) {
 
-        MenuPrincipal objMenuPrincipal = new MenuPrincipal();
-        objMenuPrincipal.setVisible(true);
+//        MenuPrincipal objMenuPrincipal = new MenuPrincipal();
+//        objMenuPrincipal.setVisible(true);
+            
+        menuFake obj = new menuFake();
+        obj.setVisible(true);
+        obj.setLocationRelativeTo(null);
        
     }
 

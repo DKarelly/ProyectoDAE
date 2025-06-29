@@ -6,13 +6,18 @@ package Capa_Presentacion;
 
 import Capa_Negocio.clsEmpleado;
 import Capa_Negocio.clsTipoEmpleado;
+import java.awt.BorderLayout;
+import java.awt.Graphics;
+import java.awt.Image;
 import java.sql.ResultSet;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Vector;
 import javax.swing.DefaultComboBoxModel;
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -33,6 +38,29 @@ public class jdManEmpleado extends javax.swing.JDialog {
         listarEmpleados();
         listarTipoEmpleados();
         txtCodigo.requestFocus();
+        FondoPanel fondo = new FondoPanel();  // Crear el fondo
+        pnlFondo.setLayout(new BorderLayout());  // Mantén el layout que necesites
+        pnlFondo.add(fondo, BorderLayout.CENTER);  // Agregar el panel de fondo dentro del panel diseñado
+        pnlFondo.revalidate();  // Refresca el panel
+        pnlFondo.repaint();     // Fuerza la actualización del fondo
+    }
+    
+    
+    public class FondoPanel extends JPanel {
+
+        private Image imagen;
+
+        public FondoPanel() {
+            // Ruta de la imagen (puedes ajustarla según tu directorio)
+            imagen = new ImageIcon(getClass().getResource("/RECURSOS/degradadoplomoCCC.png")).getImage();
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            super.paintComponent(g);
+            // Dibujar la imagen en el panel, ajustada al tamaño del panel
+            g.drawImage(imagen, 0, 0, getWidth(), getHeight(), this);
+        }
     }
 
     private void listarEmpleados() {
@@ -47,14 +75,13 @@ public class jdManEmpleado extends javax.swing.JDialog {
         modelo.addColumn("DNI");
         modelo.addColumn("Nombre Completo");
         modelo.addColumn("Sexo");
-        modelo.addColumn("Fecha Nac");
         modelo.addColumn("Dirección");
         modelo.addColumn("Telefono");
         modelo.addColumn("Correo");
         modelo.addColumn("Cargo");
         modelo.addColumn("Fecha Registro");
         modelo.addColumn("Fecha Baja");
-        modelo.addColumn("User");
+        modelo.addColumn("Usuario");
         modelo.addColumn("Estado");
 
         try {
@@ -83,15 +110,14 @@ public class jdManEmpleado extends javax.swing.JDialog {
                 registro.add(1, rsEmpleados.getString("dniEmpleado"));
                 registro.add(2, rsEmpleados.getString("nombreCompleto"));
                 registro.add(3, sexo);
-                registro.add(4, rsEmpleados.getString("fechaNacimiento"));
-                registro.add(5, rsEmpleados.getString("direccionEmpleado"));
-                registro.add(6, rsEmpleados.getString("telefonoEmpleado"));
-                registro.add(7, rsEmpleados.getString("correoEmpleado"));
-                registro.add(8, rsEmpleados.getString("nombreTipoEmp"));
-                registro.add(9, rsEmpleados.getString("fechaRegistroEmpleado"));
-                registro.add(10, fechaBaja);
-                registro.add(11, rsEmpleados.getString("nomUser"));
-                registro.add(12, estado);
+                registro.add(4, rsEmpleados.getString("direccionEmpleado"));
+                registro.add(5, rsEmpleados.getString("telefonoEmpleado"));
+                registro.add(6, rsEmpleados.getString("correoEmpleado"));
+                registro.add(7, rsEmpleados.getString("nombreTipoEmp"));
+                registro.add(8, rsEmpleados.getString("fechaRegistroEmpleado"));
+                registro.add(9, fechaBaja);
+                registro.add(10, rsEmpleados.getString("nomUser"));
+                registro.add(11, estado);
                 modelo.addRow(registro);
             }
             tblEmpleados.setModel(modelo);
@@ -101,15 +127,14 @@ public class jdManEmpleado extends javax.swing.JDialog {
             tblEmpleados.getColumnModel().getColumn(1).setPreferredWidth(80);   // DNI
             tblEmpleados.getColumnModel().getColumn(2).setPreferredWidth(240);  // Nombre Completo
             tblEmpleados.getColumnModel().getColumn(3).setPreferredWidth(90);   // Sexo
-            tblEmpleados.getColumnModel().getColumn(4).setPreferredWidth(100);  // Fecha Nac
-            tblEmpleados.getColumnModel().getColumn(5).setPreferredWidth(140);  // Dirección
-            tblEmpleados.getColumnModel().getColumn(6).setPreferredWidth(100);  // Teléfono
-            tblEmpleados.getColumnModel().getColumn(7).setPreferredWidth(150);  // Correo
-            tblEmpleados.getColumnModel().getColumn(8).setPreferredWidth(120);  // Cargo
-            tblEmpleados.getColumnModel().getColumn(9).setPreferredWidth(100);  // Fecha Registro
-            tblEmpleados.getColumnModel().getColumn(10).setPreferredWidth(100); // Fecha Baja
-            tblEmpleados.getColumnModel().getColumn(11).setPreferredWidth(70);  // Usuario
-            tblEmpleados.getColumnModel().getColumn(12).setPreferredWidth(60);  // Estado
+            tblEmpleados.getColumnModel().getColumn(4).setPreferredWidth(140);  // Dirección
+            tblEmpleados.getColumnModel().getColumn(5).setPreferredWidth(100);  // Teléfono
+            tblEmpleados.getColumnModel().getColumn(6).setPreferredWidth(150);  // Correo
+            tblEmpleados.getColumnModel().getColumn(7).setPreferredWidth(120);  // Cargo
+            tblEmpleados.getColumnModel().getColumn(8).setPreferredWidth(100);  // Fecha Registro
+            tblEmpleados.getColumnModel().getColumn(9).setPreferredWidth(100); // Fecha Baja
+            tblEmpleados.getColumnModel().getColumn(10).setPreferredWidth(70);  // Usuario
+            tblEmpleados.getColumnModel().getColumn(11).setPreferredWidth(60);  // Estado
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, e.getMessage());
@@ -127,7 +152,6 @@ public class jdManEmpleado extends javax.swing.JDialog {
         txtUser.setText("");
         cboSexo.setSelectedIndex(0);
         cboTipoEmpleado.setSelectedIndex(0);
-        jDateFechaNac.setDate(null);
         jDateFechaReg.setDate(null);
         jDateFechaBaja.setDate(null);
         chkEstado.setSelected(false);
@@ -162,18 +186,16 @@ public class jdManEmpleado extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
+        pnlFondo = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
         txtCodigo = new javax.swing.JTextField();
         txtNombres = new javax.swing.JTextField();
         txtApePaterno = new javax.swing.JTextField();
         txtApeMaterno = new javax.swing.JTextField();
-        jDateFechaNac = new com.toedter.calendar.JDateChooser();
         jSeparator4 = new javax.swing.JSeparator();
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
@@ -200,7 +222,6 @@ public class jdManEmpleado extends javax.swing.JDialog {
         cboSexo = new javax.swing.JComboBox<>();
         jLabel15 = new javax.swing.JLabel();
         chkEstado = new javax.swing.JCheckBox();
-        jLabel1 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblEmpleados = new javax.swing.JTable();
@@ -211,88 +232,82 @@ public class jdManEmpleado extends javax.swing.JDialog {
         btnDarBaja = new javax.swing.JButton();
         btnLimpiar = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
+        jLabel19 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        jPanel1.setBackground(new java.awt.Color(19, 43, 64));
+        jPanel2.setBackground(new java.awt.Color(241, 245, 247));
 
-        jPanel2.setBackground(new java.awt.Color(217, 206, 193));
-
-        jLabel2.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel2.setBackground(new java.awt.Color(61, 76, 84));
         jLabel2.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setForeground(new java.awt.Color(61, 76, 84));
         jLabel2.setText("Código:");
 
-        jLabel3.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel3.setBackground(new java.awt.Color(61, 76, 84));
         jLabel3.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel3.setForeground(new java.awt.Color(61, 76, 84));
         jLabel3.setText("Nombres:");
 
-        jLabel4.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel4.setBackground(new java.awt.Color(61, 76, 84));
         jLabel4.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel4.setForeground(new java.awt.Color(61, 76, 84));
         jLabel4.setText("Apellido Paterno:");
 
-        jLabel5.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel5.setBackground(new java.awt.Color(61, 76, 84));
         jLabel5.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel5.setForeground(new java.awt.Color(61, 76, 84));
         jLabel5.setText("Apellido Materno:");
-
-        jLabel7.setBackground(new java.awt.Color(255, 255, 255));
-        jLabel7.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel7.setText("Fecha Nacimiento:");
 
         jSeparator4.setBackground(new java.awt.Color(29, 55, 89));
         jSeparator4.setForeground(new java.awt.Color(255, 255, 255));
         jSeparator4.setOrientation(javax.swing.SwingConstants.VERTICAL);
 
-        jLabel8.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel8.setBackground(new java.awt.Color(61, 76, 84));
         jLabel8.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel8.setForeground(new java.awt.Color(61, 76, 84));
         jLabel8.setText("Dirección:");
 
-        jLabel9.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel9.setBackground(new java.awt.Color(61, 76, 84));
         jLabel9.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel9.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel9.setForeground(new java.awt.Color(61, 76, 84));
         jLabel9.setText("Teléfono:");
 
-        jLabel10.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel10.setBackground(new java.awt.Color(61, 76, 84));
         jLabel10.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel10.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel10.setForeground(new java.awt.Color(61, 76, 84));
         jLabel10.setText("Tipo Empleado:");
 
-        jLabel11.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel11.setBackground(new java.awt.Color(61, 76, 84));
         jLabel11.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel11.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel11.setForeground(new java.awt.Color(61, 76, 84));
         jLabel11.setText("Fecha Registro:");
 
-        jLabel12.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel12.setBackground(new java.awt.Color(61, 76, 84));
         jLabel12.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel12.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel12.setForeground(new java.awt.Color(61, 76, 84));
         jLabel12.setText("Fecha de Baja:");
 
-        jLabel13.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel13.setBackground(new java.awt.Color(61, 76, 84));
         jLabel13.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel13.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel13.setForeground(new java.awt.Color(61, 76, 84));
         jLabel13.setText("Usuario:");
 
-        jLabel14.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel14.setBackground(new java.awt.Color(61, 76, 84));
         jLabel14.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel14.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel14.setForeground(new java.awt.Color(61, 76, 84));
         jLabel14.setText("Contraseña:");
 
-        jLabel16.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel16.setBackground(new java.awt.Color(61, 76, 84));
         jLabel16.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel16.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel16.setForeground(new java.awt.Color(61, 76, 84));
         jLabel16.setText("Correo:");
 
-        jLabel17.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel17.setBackground(new java.awt.Color(61, 76, 84));
         jLabel17.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel17.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel17.setForeground(new java.awt.Color(61, 76, 84));
         jLabel17.setText("Confirmar contraseña:");
 
-        btnBuscar.setBackground(new java.awt.Color(191, 153, 107));
+        btnBuscar.setBackground(new java.awt.Color(161, 193, 210));
         btnBuscar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/buscarrrr.png"))); // NOI18N
         btnBuscar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -300,14 +315,14 @@ public class jdManEmpleado extends javax.swing.JDialog {
             }
         });
 
-        jLabel18.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel18.setBackground(new java.awt.Color(61, 76, 84));
         jLabel18.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel18.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel18.setForeground(new java.awt.Color(61, 76, 84));
         jLabel18.setText("DNI:");
 
-        jLabel6.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel6.setBackground(new java.awt.Color(61, 76, 84));
         jLabel6.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel6.setForeground(new java.awt.Color(61, 76, 84));
         jLabel6.setText("Sexo:");
 
         cboSexo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Masculino", "Femenino" }));
@@ -340,13 +355,11 @@ public class jdManEmpleado extends javax.swing.JDialog {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel5)
-                            .addComponent(jLabel7)
                             .addComponent(jLabel6)
                             .addComponent(jLabel8))
-                        .addGap(35, 35, 35)
+                        .addGap(43, 43, 43)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(txtDireccion, javax.swing.GroupLayout.PREFERRED_SIZE, 280, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jDateFechaNac, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(txtApeMaterno)
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addComponent(cboSexo, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -407,7 +420,7 @@ public class jdManEmpleado extends javax.swing.JDialog {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtDni, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel18))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 16, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 19, Short.MAX_VALUE)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtNombres, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel3))
@@ -419,25 +432,17 @@ public class jdManEmpleado extends javax.swing.JDialog {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5)
                     .addComponent(txtApeMaterno, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel7)
-                    .addComponent(jDateFechaNac, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(14, 14, 14)
-                        .addComponent(jLabel6))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE, false)
-                            .addComponent(cboSexo, javax.swing.GroupLayout.DEFAULT_SIZE, 27, Short.MAX_VALUE)
-                            .addComponent(jLabel15, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(chkEstado))))
-                .addGap(20, 20, 20)
+                .addGap(39, 39, 39)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE, false)
+                    .addComponent(cboSexo, javax.swing.GroupLayout.DEFAULT_SIZE, 27, Short.MAX_VALUE)
+                    .addComponent(jLabel15, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(chkEstado)
+                    .addComponent(jLabel6))
+                .addGap(26, 26, 26)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel8)
                     .addComponent(txtDireccion, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(0, 31, Short.MAX_VALUE))
+                .addGap(0, 34, Short.MAX_VALUE))
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(30, 30, 30)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -477,11 +482,7 @@ public class jdManEmpleado extends javax.swing.JDialog {
                 .addContainerGap(38, Short.MAX_VALUE))
         );
 
-        jLabel1.setFont(new java.awt.Font("Bauhaus 93", 1, 24)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setText("Mantenimiento - Empleado");
-
-        jPanel4.setBackground(new java.awt.Color(217, 206, 193));
+        jPanel4.setBackground(new java.awt.Color(241, 245, 247));
 
         tblEmpleados.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -507,9 +508,9 @@ public class jdManEmpleado extends javax.swing.JDialog {
                 .addContainerGap(30, Short.MAX_VALUE))
         );
 
-        jPanel3.setBackground(new java.awt.Color(217, 206, 193));
+        jPanel3.setBackground(new java.awt.Color(241, 245, 247));
 
-        btnNuevo.setBackground(new java.awt.Color(191, 153, 107));
+        btnNuevo.setBackground(new java.awt.Color(161, 193, 210));
         btnNuevo.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         btnNuevo.setForeground(new java.awt.Color(255, 255, 255));
         btnNuevo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/add.png"))); // NOI18N
@@ -520,7 +521,7 @@ public class jdManEmpleado extends javax.swing.JDialog {
             }
         });
 
-        btnModificar.setBackground(new java.awt.Color(191, 153, 107));
+        btnModificar.setBackground(new java.awt.Color(161, 193, 210));
         btnModificar.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         btnModificar.setForeground(new java.awt.Color(255, 255, 255));
         btnModificar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/modificar.png"))); // NOI18N
@@ -531,7 +532,7 @@ public class jdManEmpleado extends javax.swing.JDialog {
             }
         });
 
-        btnEliminar.setBackground(new java.awt.Color(191, 153, 107));
+        btnEliminar.setBackground(new java.awt.Color(161, 193, 210));
         btnEliminar.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
         btnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/eliminar.png"))); // NOI18N
@@ -542,7 +543,7 @@ public class jdManEmpleado extends javax.swing.JDialog {
             }
         });
 
-        btnDarBaja.setBackground(new java.awt.Color(191, 153, 107));
+        btnDarBaja.setBackground(new java.awt.Color(161, 193, 210));
         btnDarBaja.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         btnDarBaja.setForeground(new java.awt.Color(255, 255, 255));
         btnDarBaja.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/darBaja.png"))); // NOI18N
@@ -553,7 +554,7 @@ public class jdManEmpleado extends javax.swing.JDialog {
             }
         });
 
-        btnLimpiar.setBackground(new java.awt.Color(191, 153, 107));
+        btnLimpiar.setBackground(new java.awt.Color(161, 193, 210));
         btnLimpiar.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
         btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/limpiar.png"))); // NOI18N
@@ -564,7 +565,7 @@ public class jdManEmpleado extends javax.swing.JDialog {
             }
         });
 
-        btnSalir.setBackground(new java.awt.Color(191, 153, 107));
+        btnSalir.setBackground(new java.awt.Color(161, 193, 210));
         btnSalir.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         btnSalir.setForeground(new java.awt.Color(255, 255, 255));
         btnSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/close.png"))); // NOI18N
@@ -608,33 +609,38 @@ public class jdManEmpleado extends javax.swing.JDialog {
                 .addContainerGap(38, Short.MAX_VALUE))
         );
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
+        jLabel19.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 36)); // NOI18N
+        jLabel19.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel19.setText("Mantenimiento - Empleado");
+
+        javax.swing.GroupLayout pnlFondoLayout = new javax.swing.GroupLayout(pnlFondo);
+        pnlFondo.setLayout(pnlFondoLayout);
+        pnlFondoLayout.setHorizontalGroup(
+            pnlFondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlFondoLayout.createSequentialGroup()
                 .addGap(28, 28, 28)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(30, 30, 30)
-                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(pnlFondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 510, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(pnlFondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addGroup(pnlFondoLayout.createSequentialGroup()
+                            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGap(30, 30, 30)
+                            .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addContainerGap(30, Short.MAX_VALUE))
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(30, 30, 30)
-                .addComponent(jLabel1)
+        pnlFondoLayout.setVerticalGroup(
+            pnlFondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlFondoLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(pnlFondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(30, 30, 30)
                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(22, Short.MAX_VALUE))
+                .addContainerGap(12, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -642,12 +648,12 @@ public class jdManEmpleado extends javax.swing.JDialog {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnlFondo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlFondo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -673,7 +679,7 @@ public class jdManEmpleado extends javax.swing.JDialog {
                         || txtApeMaterno.getText().isEmpty() || txtTelefono.getText().isEmpty() || txtDireccion.getText().isEmpty()
                         || txtCorreo.getText().isEmpty() || txtUser.getText().isEmpty()
                         || pswContra1.getPassword().length == 0 || pswContra2.getPassword().length == 0
-                        || jDateFechaNac.getCalendar() == null || jDateFechaReg.getCalendar() == null) {
+                        || jDateFechaReg.getCalendar() == null) {
 
                     JOptionPane.showMessageDialog(this, "Por favor, completa todos los campos obligatorios.");
                     txtCodigo.requestFocus();
@@ -682,7 +688,6 @@ public class jdManEmpleado extends javax.swing.JDialog {
 
                 // Fechas actuales
                 Date hoy = new Date();
-                Date fechaNac = jDateFechaNac.getCalendar().getTime();
                 Date fechaReg = jDateFechaReg.getCalendar().getTime();
                 Date fechaBaja = null;
                 if (jDateFechaBaja.getCalendar() != null) {
@@ -717,22 +722,7 @@ public class jdManEmpleado extends javax.swing.JDialog {
                     return;
                 }
 
-                // 5. Validación edad >= 18 años
-                Calendar cal = Calendar.getInstance();
-                cal.setTime(hoy);
-                cal.add(Calendar.YEAR, -18);
-                if (fechaNac.after(cal.getTime())) {
-                    JOptionPane.showMessageDialog(this, "El empleado debe tener al menos 18 años.");
-                    jDateFechaNac.setDate(null);
-                    return;
-                }
-
-                // 6. Validar que las fechas no sean futuras
-                if (fechaNac.after(hoy)) {
-                    JOptionPane.showMessageDialog(this, "La fecha de nacimiento no puede ser mayor a la fecha actual.");
-                    jDateFechaNac.setDate(null);
-                    return;
-                }
+                
                 if (fechaReg.after(hoy)) {
                     JOptionPane.showMessageDialog(this, "La fecha de registro no puede ser mayor a la fecha actual.");
                     jDateFechaReg.setDate(null);
@@ -788,7 +778,6 @@ public class jdManEmpleado extends javax.swing.JDialog {
 
                 // Si todo está validado correctamente, registrar
                 SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-                String fechita = sdf.format(fechaNac);
                 String fecReg = sdf.format(fechaReg);
                 String fecBaj = (fechaBaja != null) ? sdf.format(fechaBaja) : null;
 
@@ -802,21 +791,20 @@ public class jdManEmpleado extends javax.swing.JDialog {
                 btnNuevo.setText("Nuevo");
                 objEmp.registrarEmpleado(
                         Integer.parseInt(txtCodigo.getText()), // idEmpleado
-                        txtDni.getText(), // dniEmpleado
                         objTipo.obtenerCodigoTipo(cboTipoEmpleado.getSelectedItem().toString()),
                         txtNombres.getText(),
                         txtApePaterno.getText(),
                         txtApeMaterno.getText(),
-                        estadoActivo,
+                        txtDni.getText(), // dniEmpleado
+                        txtUser.getText(),
                         contra2,
+                        estadoActivo,
                         sexo,
                         txtTelefono.getText(),
-                        fecReg,
-                        fecBaj,
-                        fechita,
                         txtDireccion.getText(),
                         txtCorreo.getText(),
-                        txtUser.getText()
+                        fecReg,
+                        fecBaj                                              
                 );
 
                 limpiarControles();
@@ -858,7 +846,6 @@ public class jdManEmpleado extends javax.swing.JDialog {
                         jDateFechaBaja.setDate(null);
                     }
 
-                    jDateFechaNac.setDate(rsEmpleado.getDate("fechaNacimiento"));
                     txtDireccion.setText(rsEmpleado.getString("direccionEmpleado"));
                     txtCorreo.setText(rsEmpleado.getString("correoEmpleado"));
                     txtUser.setText(rsEmpleado.getString("nomUser"));
@@ -883,38 +870,38 @@ public class jdManEmpleado extends javax.swing.JDialog {
     }//GEN-LAST:event_tblEmpleadosMouseClicked
 
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
-        // TODO add your handling code here:
-        try {
-            if (txtCodigo.getText().equals("")) {
-                JOptionPane.showMessageDialog(this, "Debe ingresar un código para eliminar!");
-            } else {
-                int confirmar = JOptionPane.showOptionDialog(
-                        null,
-                        "¿Está seguro de eliminar al empleado: " + txtNombres.getText() + "?",
-                        "Pregunta",
-                        JOptionPane.YES_NO_CANCEL_OPTION,
-                        JOptionPane.QUESTION_MESSAGE,
-                        null,
-                        new Object[]{"SI", "NO"},
-                        "SI"
-                );
-
-                if (confirmar == JOptionPane.YES_OPTION) {
-                    int rp = objEmp.eliminarEmpleado(Integer.parseInt(txtCodigo.getText()));
-                    if (rp == 1) {
-                        JOptionPane.showMessageDialog(this, "Empleado eliminado correctamente");
-                        limpiarControles();
-                        listarEmpleados();
-                    } else {
-                        JOptionPane.showMessageDialog(this, "Empleado a eliminar no existe");
-                        limpiarControles();
-                    }
-
-                }
-            }
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, e.getMessage());
-        }
+//        // TODO add your handling code here:
+//        try {
+//            if (txtCodigo.getText().equals("")) {
+//                JOptionPane.showMessageDialog(this, "Debe ingresar un código para eliminar!");
+//            } else {
+//                int confirmar = JOptionPane.showOptionDialog(
+//                        null,
+//                        "¿Está seguro de eliminar al empleado: " + txtNombres.getText() + "?",
+//                        "Pregunta",
+//                        JOptionPane.YES_NO_CANCEL_OPTION,
+//                        JOptionPane.QUESTION_MESSAGE,
+//                        null,
+//                        new Object[]{"SI", "NO"},
+//                        "SI"
+//                );
+//
+//                if (confirmar == JOptionPane.YES_OPTION) {
+//                    int rp = objEmp.eliminarEmpleado(Integer.parseInt(txtCodigo.getText()));
+//                    if (rp == 1) {
+//                        JOptionPane.showMessageDialog(this, "Empleado eliminado correctamente");
+//                        limpiarControles();
+//                        listarEmpleados();
+//                    } else {
+//                        JOptionPane.showMessageDialog(this, "Empleado a eliminar no existe");
+//                        limpiarControles();
+//                    }
+//
+//                }
+//            }
+//        } catch (Exception e) {
+//            JOptionPane.showMessageDialog(this, e.getMessage());
+//        }
     }//GEN-LAST:event_btnEliminarActionPerformed
 
     private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
@@ -971,14 +958,13 @@ public class jdManEmpleado extends javax.swing.JDialog {
                     || txtApeMaterno.getText().isEmpty() || txtTelefono.getText().isEmpty() || txtDireccion.getText().isEmpty()
                     || txtCorreo.getText().isEmpty() || txtUser.getText().isEmpty()
                     || pswContra1.getPassword().length == 0 || pswContra2.getPassword().length == 0
-                    || jDateFechaNac.getCalendar() == null || jDateFechaReg.getCalendar() == null) {
+                    || jDateFechaReg.getCalendar() == null) {
 
                 JOptionPane.showMessageDialog(this, "Por favor, completa todos los campos obligatorios.");
                 return;
             }
 
             Date hoy = new Date();
-            Date fechaNac = jDateFechaNac.getCalendar().getTime();
             Date fechaReg = jDateFechaReg.getCalendar().getTime();
             Date fechaBaja = null;
             if (jDateFechaBaja.getCalendar() != null) {
@@ -1013,22 +999,7 @@ public class jdManEmpleado extends javax.swing.JDialog {
                 return;
             }
 
-            // Validar edad >= 18 años
-            Calendar cal = Calendar.getInstance();
-            cal.setTime(hoy);
-            cal.add(Calendar.YEAR, -18);
-            if (fechaNac.after(cal.getTime())) {
-                JOptionPane.showMessageDialog(this, "El empleado debe tener al menos 18 años.");
-                jDateFechaNac.setDate(null);
-                return;
-            }
-
-            // Validar fechas no futuras
-            if (fechaNac.after(hoy)) {
-                JOptionPane.showMessageDialog(this, "La fecha de nacimiento no puede ser mayor a hoy.");
-                jDateFechaNac.setDate(null);
-                return;
-            }
+            
             if (fechaReg.after(hoy)) {
                 JOptionPane.showMessageDialog(this, "La fecha de registro no puede ser mayor a hoy.");
                 jDateFechaReg.setDate(null);
@@ -1083,7 +1054,6 @@ public class jdManEmpleado extends javax.swing.JDialog {
 
             if (confirmar == JOptionPane.YES_OPTION) {
                 SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-                String fechita = sdf.format(fechaNac);
                 String fecReg = sdf.format(fechaReg);
                 String fecBaj = (fechaBaja != null) ? sdf.format(fechaBaja) : null;
 
@@ -1102,7 +1072,6 @@ public class jdManEmpleado extends javax.swing.JDialog {
                         txtTelefono.getText(),
                         fecReg,
                         fecBaj,
-                        fechita,
                         txtDireccion.getText(),
                         txtCorreo.getText(),
                         txtUser.getText()
@@ -1139,9 +1108,7 @@ public class jdManEmpleado extends javax.swing.JDialog {
     private javax.swing.JComboBox<String> cboTipoEmpleado;
     private javax.swing.JCheckBox chkEstado;
     private com.toedter.calendar.JDateChooser jDateFechaBaja;
-    private com.toedter.calendar.JDateChooser jDateFechaNac;
     private com.toedter.calendar.JDateChooser jDateFechaReg;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
@@ -1151,20 +1118,20 @@ public class jdManEmpleado extends javax.swing.JDialog {
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
+    private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator4;
+    private javax.swing.JPanel pnlFondo;
     private javax.swing.JPasswordField pswContra1;
     private javax.swing.JPasswordField pswContra2;
     private javax.swing.JTable tblEmpleados;

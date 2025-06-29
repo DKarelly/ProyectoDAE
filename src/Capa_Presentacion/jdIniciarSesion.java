@@ -1,4 +1,3 @@
-
 package Capa_Presentacion;
 
 import Capa_Negocio.clsEmpleado;
@@ -16,6 +15,7 @@ public class jdIniciarSesion extends javax.swing.JDialog {
     public String cargo;
     public String usuario;
     public String contrasena;
+    private menuFake menuRef;
 
     /**
      * Creates new form jdIniciarSesion
@@ -23,6 +23,8 @@ public class jdIniciarSesion extends javax.swing.JDialog {
     public jdIniciarSesion(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        setTitle("Menú - Inicio de Sesión");
+        this.menuRef = (menuFake) parent;
     }
 
     public String obtenerNombreCargo(int tipo) {
@@ -221,12 +223,12 @@ public class jdIniciarSesion extends javax.swing.JDialog {
                             "Bienvenido al sistema, " + nombreUsuario,
                             "Bienvenido", JOptionPane.INFORMATION_MESSAGE);
 
-                    MenuPrincipal menu = new MenuPrincipal();
-                    menu.lblUsuario.setText(usuario);
-                    menu.lblCargo.setText(cargo);
+                    // Pasa datos al menú ya abierto
+                    menuRef.lblUsuario.setText(usuario);
+                    menuRef.lblCargo.setText(cargo);
 
-                    menu.setVisible(true);
-                    this.dispose(); // Cierra la ventana de login
+                    // Cierra solo el login
+                    this.dispose();
 
                 }
             }

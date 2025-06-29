@@ -9,6 +9,11 @@ import java.awt.Image;
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 import java.awt.BorderLayout;
+//import java.awt.event.ActionEvent;
+//import java.awt.event.ActionListener;
+//import java.time.LocalDateTime;
+//import java.time.format.DateTimeFormatter;
+//import javax.swing.Timer;
 
 /**
  *
@@ -48,6 +53,22 @@ public class menuFake extends javax.swing.JFrame {
             g.drawImage(imagen, 0, 0, getWidth(), getHeight(), this);
         }
     }
+    
+//    public void iniciarReloj() {
+//        // Formato de hora (12 horas con AM/PM) y formato de fecha
+//        DateTimeFormatter formatoHora = DateTimeFormatter.ofPattern("hh:mm a");
+//        DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+//
+//        Timer timer = new Timer(1000, new ActionListener() {
+//            public void actionPerformed(ActionEvent e) {
+//                LocalDateTime ahora = LocalDateTime.now();
+//                lblHora.setText(ahora.format(formatoHora));
+//                lblFecha.setText(ahora.format(formatoFecha));
+//            }
+//        });
+//
+//        timer.start();
+//    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -63,14 +84,14 @@ public class menuFake extends javax.swing.JFrame {
         jPanel2 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
+        lblCargo = new javax.swing.JLabel();
         lblUsuario = new javax.swing.JLabel();
-        btnNuevo = new javax.swing.JButton();
-        btnNuevo1 = new javax.swing.JButton();
-        btnNuevo3 = new javax.swing.JButton();
-        btnNuevo4 = new javax.swing.JButton();
-        btnNuevo5 = new javax.swing.JButton();
-        btnNuevo6 = new javax.swing.JButton();
+        btnTipoHabitacion = new javax.swing.JButton();
+        btnEmpleado = new javax.swing.JButton();
+        btnCliente = new javax.swing.JButton();
+        btnServicio = new javax.swing.JButton();
+        btnHabitacion = new javax.swing.JButton();
+        btnTipoEmpleado = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         pnlFondo = new javax.swing.JPanel();
@@ -92,6 +113,11 @@ public class menuFake extends javax.swing.JFrame {
         jMenu5 = new javax.swing.JMenu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowOpened(java.awt.event.WindowEvent evt) {
+                formWindowOpened(evt);
+            }
+        });
 
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -115,53 +141,83 @@ public class menuFake extends javax.swing.JFrame {
         jLabel2.setText("Cargo:");
         jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 240, -1, -1));
 
-        jLabel5.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 270, 220, 30));
+        lblCargo.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jPanel2.add(lblCargo, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 270, 220, 30));
 
         lblUsuario.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         jPanel2.add(lblUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 200, 220, 30));
 
-        btnNuevo.setBackground(new java.awt.Color(161, 193, 210));
-        btnNuevo.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        btnNuevo.setForeground(new java.awt.Color(255, 255, 255));
-        btnNuevo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/tipo_hab.png"))); // NOI18N
-        btnNuevo.setText("Tipo Habitación");
-        jPanel2.add(btnNuevo, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 620, 220, -1));
+        btnTipoHabitacion.setBackground(new java.awt.Color(161, 193, 210));
+        btnTipoHabitacion.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        btnTipoHabitacion.setForeground(new java.awt.Color(255, 255, 255));
+        btnTipoHabitacion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/tipo_hab.png"))); // NOI18N
+        btnTipoHabitacion.setText("Tipo Habitación");
+        btnTipoHabitacion.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnTipoHabitacionActionPerformed(evt);
+            }
+        });
+        jPanel2.add(btnTipoHabitacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 620, 220, -1));
 
-        btnNuevo1.setBackground(new java.awt.Color(161, 193, 210));
-        btnNuevo1.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        btnNuevo1.setForeground(new java.awt.Color(255, 255, 255));
-        btnNuevo1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/tipo_emp.png"))); // NOI18N
-        btnNuevo1.setText("Empleado");
-        jPanel2.add(btnNuevo1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 330, 220, -1));
+        btnEmpleado.setBackground(new java.awt.Color(161, 193, 210));
+        btnEmpleado.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        btnEmpleado.setForeground(new java.awt.Color(255, 255, 255));
+        btnEmpleado.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/tipo_emp.png"))); // NOI18N
+        btnEmpleado.setText("Empleado");
+        btnEmpleado.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEmpleadoActionPerformed(evt);
+            }
+        });
+        jPanel2.add(btnEmpleado, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 330, 220, -1));
 
-        btnNuevo3.setBackground(new java.awt.Color(161, 193, 210));
-        btnNuevo3.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        btnNuevo3.setForeground(new java.awt.Color(255, 255, 255));
-        btnNuevo3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/client.png"))); // NOI18N
-        btnNuevo3.setText("Cliente");
-        jPanel2.add(btnNuevo3, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 450, 220, -1));
+        btnCliente.setBackground(new java.awt.Color(161, 193, 210));
+        btnCliente.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        btnCliente.setForeground(new java.awt.Color(255, 255, 255));
+        btnCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/client.png"))); // NOI18N
+        btnCliente.setText("Cliente");
+        btnCliente.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnClienteActionPerformed(evt);
+            }
+        });
+        jPanel2.add(btnCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 450, 220, -1));
 
-        btnNuevo4.setBackground(new java.awt.Color(161, 193, 210));
-        btnNuevo4.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        btnNuevo4.setForeground(new java.awt.Color(255, 255, 255));
-        btnNuevo4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/servicio.png"))); // NOI18N
-        btnNuevo4.setText("Servicio");
-        jPanel2.add(btnNuevo4, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 510, 220, -1));
+        btnServicio.setBackground(new java.awt.Color(161, 193, 210));
+        btnServicio.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        btnServicio.setForeground(new java.awt.Color(255, 255, 255));
+        btnServicio.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/servicio.png"))); // NOI18N
+        btnServicio.setText("Servicio");
+        btnServicio.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnServicioActionPerformed(evt);
+            }
+        });
+        jPanel2.add(btnServicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 510, 220, -1));
 
-        btnNuevo5.setBackground(new java.awt.Color(161, 193, 210));
-        btnNuevo5.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        btnNuevo5.setForeground(new java.awt.Color(255, 255, 255));
-        btnNuevo5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/hab.png"))); // NOI18N
-        btnNuevo5.setText("Habitación");
-        jPanel2.add(btnNuevo5, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 570, 220, -1));
+        btnHabitacion.setBackground(new java.awt.Color(161, 193, 210));
+        btnHabitacion.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        btnHabitacion.setForeground(new java.awt.Color(255, 255, 255));
+        btnHabitacion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/hab.png"))); // NOI18N
+        btnHabitacion.setText("Habitación");
+        btnHabitacion.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnHabitacionActionPerformed(evt);
+            }
+        });
+        jPanel2.add(btnHabitacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 570, 220, -1));
 
-        btnNuevo6.setBackground(new java.awt.Color(161, 193, 210));
-        btnNuevo6.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        btnNuevo6.setForeground(new java.awt.Color(255, 255, 255));
-        btnNuevo6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/empleados.png"))); // NOI18N
-        btnNuevo6.setText("Tipo Empleado");
-        jPanel2.add(btnNuevo6, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 390, 220, -1));
+        btnTipoEmpleado.setBackground(new java.awt.Color(161, 193, 210));
+        btnTipoEmpleado.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        btnTipoEmpleado.setForeground(new java.awt.Color(255, 255, 255));
+        btnTipoEmpleado.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/empleados.png"))); // NOI18N
+        btnTipoEmpleado.setText("Tipo Empleado");
+        btnTipoEmpleado.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnTipoEmpleadoActionPerformed(evt);
+            }
+        });
+        jPanel2.add(btnTipoEmpleado, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 390, 220, -1));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/empleadoICON.png"))); // NOI18N
         jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 10, -1, 140));
@@ -377,19 +433,68 @@ public class menuFake extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_mnuCerrarSesisonActionPerformed
 
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
+        // TODO add your handling code here:
+        jdIniciarSesion objLogin = new jdIniciarSesion(this, true);
+        objLogin.setLocationRelativeTo(this);
+        objLogin.setVisible(true);
+    }//GEN-LAST:event_formWindowOpened
+
+    private void btnEmpleadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEmpleadoActionPerformed
+        // TODO add your handling code here:
+        jdManTipoHab obj = new jdManTipoHab(this, true);
+        obj.setLocationRelativeTo(this);
+        obj.setVisible(true);
+    }//GEN-LAST:event_btnEmpleadoActionPerformed
+
+    private void btnTipoEmpleadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTipoEmpleadoActionPerformed
+        // TODO add your handling code here:
+        jdManTipoEmpleado obj = new jdManTipoEmpleado(this, true);
+        obj.setLocationRelativeTo(this);
+        obj.setVisible(true);
+    }//GEN-LAST:event_btnTipoEmpleadoActionPerformed
+
+    private void btnClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClienteActionPerformed
+        // TODO add your handling code here:
+        jdManCliente obj = new jdManCliente(this, true);
+        obj.setLocationRelativeTo(this);
+        obj.setVisible(true);
+    }//GEN-LAST:event_btnClienteActionPerformed
+
+    private void btnServicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnServicioActionPerformed
+        // TODO add your handling code here:
+        jdManServicio obj = new jdManServicio(this, true);
+        obj.setLocationRelativeTo(this);
+        obj.setVisible(true);
+    }//GEN-LAST:event_btnServicioActionPerformed
+
+    private void btnHabitacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHabitacionActionPerformed
+        // TODO add your handling code here:
+        jdMantHabitacion obj = new jdMantHabitacion(this, true);
+        obj.setLocationRelativeTo(this);
+        obj.setVisible(true);
+    }//GEN-LAST:event_btnHabitacionActionPerformed
+
+    private void btnTipoHabitacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTipoHabitacionActionPerformed
+        // TODO add your handling code here:
+        jdManTipoHab obj = new jdManTipoHab(this, true);
+        obj.setLocationRelativeTo(this);
+        obj.setVisible(true);
+        
+    }//GEN-LAST:event_btnTipoHabitacionActionPerformed
+
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnNuevo;
-    private javax.swing.JButton btnNuevo1;
-    private javax.swing.JButton btnNuevo3;
-    private javax.swing.JButton btnNuevo4;
-    private javax.swing.JButton btnNuevo5;
-    private javax.swing.JButton btnNuevo6;
+    private javax.swing.JButton btnCliente;
+    private javax.swing.JButton btnEmpleado;
+    private javax.swing.JButton btnHabitacion;
+    private javax.swing.JButton btnServicio;
+    private javax.swing.JButton btnTipoEmpleado;
+    private javax.swing.JButton btnTipoHabitacion;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JMenu jMenu1;
@@ -400,7 +505,8 @@ public class menuFake extends javax.swing.JFrame {
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JLabel lblUsuario;
+    javax.swing.JLabel lblCargo;
+    javax.swing.JLabel lblUsuario;
     private javax.swing.JMenuItem mnuCambiarContraseña;
     private javax.swing.JMenuItem mnuCambiarUsuario;
     private javax.swing.JMenuItem mnuCerrarSesison;

@@ -14,23 +14,23 @@ public class clsEmpleado {
     ResultSet rs = null;
 
     public String login(String usu, String con) throws Exception {
+        strSQL = "SELECT nombreempleado || ' ' || apepaternoempleado || ' ' || apematernoempleado AS nombres "
+                + "FROM empleado "
+                + "WHERE usuarioEmpleado = '" + usu + "' AND contraseña = '" + con + "'";
 
-        strSQL = "select nombreempleado ||' '|| apepaternoempleado ||' '|| apematernoempleado as nombres "
-                + " from empleado where nomUser = '"
-                + usu + "' and contraseña = '" + con + "'";
         try {
             rs = objConectar.ConsultarBD(strSQL);
-            while (rs.next()) {
+            if (rs.next()) {
                 return rs.getString("nombres");
             }
         } catch (Exception e) {
-            throw new Exception("Error al iniciar sesion --> " + e.getMessage());
+            throw new Exception("Error al iniciar sesión --> " + e.getMessage());
         }
         return "";
     }
 
     public int obtenerCargo(String usu) throws Exception {
-        strSQL = "select idtipoempleado from empleado where nomUser='" + usu + "'";
+        strSQL = "SELECT idtipoempleado FROM empleado WHERE usuarioEmpleado = '" + usu + "'";
         try {
             ResultSet rs = objConectar.ConsultarBD(strSQL);
             if (rs.next()) {
@@ -44,7 +44,7 @@ public class clsEmpleado {
     }
 
     public Boolean validarVigencia(String usu) throws Exception {
-        strSQL = "select estadoempleado from empleado where nomUser='" + usu + "'";
+        strSQL = "select estadoempleado from empleado where usuarioEmpleado='" + usu + "'";
         try {
             rs = objConectar.ConsultarBD(strSQL);
             while (rs.next()) {
@@ -57,7 +57,7 @@ public class clsEmpleado {
     }
 
     public Boolean existeUser(String usu) throws Exception {
-        strSQL = "select count(*) as cantidad from empleado where nomUser = '" + usu + "'";
+        strSQL = "SELECT COUNT(*) AS cantidad FROM empleado WHERE usuarioEmpleado = '" + usu + "'";
         try {
             rs = objConectar.ConsultarBD(strSQL);
             if (rs.next()) {
@@ -85,51 +85,57 @@ public class clsEmpleado {
     }
 
     public ResultSet listarEmpleados() throws Exception {
-        strSQL = "select E.*, E.nombreempleado ||' '|| E.apePaternoEmpleado ||' ' ||E.apeMaternoEmpleado as nombreCompleto , "
-                + " TP.nombreTipoEmp from empleado E inner join tipo_empleado TP on E.idTipoEmpleado=TP.idTipoEmpleado";
+        strSQL = "SELECT E.*, "
+                + "E.nombreEmpleado || ' ' || E.apePaternoEmpleado || ' ' || E.apeMaternoEmpleado AS nombreCompleto, "
+                + "TP.rol AS tipoEmpleado "
+                + "FROM empleado E "
+                + "INNER JOIN tipo_empleado TP ON E.idTipoEmpleado = TP.idTipoEmpleado";
 
         try {
             rs = objConectar.ConsultarBD(strSQL);
             return rs;
         } catch (Exception e) {
-            throw new Exception("Error al listar los empleados -->" + e.getMessage());
+            throw new Exception("Error al listar los empleados --> " + e.getMessage());
         }
     }
 
-    public int registrarEmpleado(int idEmpleado, String dniEmpleado, int idTipoEmpleado, String nombreEmpleado, String apePaternoEmpleado,
-            String apeMaternoEmpleado, boolean estadoEmpleado, String contrasena, char sexoEmpleado,
-            String telefonoEmpleado, String fechaRegistroEmpleado, String fechaBajaEmpleado, String fechaNacimiento,
-            String direccionEmpleado, String correo, String user) throws Exception {
+    public int registrarEmpleado(int idEmpleado, int idTipoEmpleado, String nombreEmpleado, String apePaternoEmpleado,
+            String apeMaternoEmpleado, String dniEmpleado, String usuarioEmpleado, String contrasena,
+            boolean estadoEmpleado, char sexoEmpleado, String telefono, String direccion,
+            String correo, String fechaRegistroEmpleado, String fechaBajaEmpleado) throws Exception {
 
-        strSQL = "INSERT INTO EMPLEADO VALUES ("
+        strSQL = "INSERT INTO EMPLEADO (idEmpleado, idTipoEmpleado, nombreEmpleado, apePaternoEmpleado, apeMaternoEmpleado, "
+                + "dniEmpleado, usuarioEmpleado, contraseña, estadoEmpleado, sexoEmpleado, telefono, direccion, "
+                + "correo, fechaRegistroEmpleado, fechaBajaEmpleado) VALUES ("
                 + idEmpleado + ", "
                 + idTipoEmpleado + ", "
-                + "'" + dniEmpleado + "', "
                 + "'" + nombreEmpleado + "', "
                 + "'" + apePaternoEmpleado + "', "
                 + "'" + apeMaternoEmpleado + "', "
-                + estadoEmpleado + ", "
+                + "'" + dniEmpleado + "', "
+                + "'" + usuarioEmpleado + "', "
                 + "'" + contrasena + "', "
+                + estadoEmpleado + ", "
                 + "'" + sexoEmpleado + "', "
-                + "'" + telefonoEmpleado + "', "
-                + "'" + fechaRegistroEmpleado + "', "
-                + (fechaBajaEmpleado != null && !fechaBajaEmpleado.equals("") ? "'" + fechaBajaEmpleado + "'" : "NULL") + ", "
-                + "'" + fechaNacimiento + "', "
-                + "'" + direccionEmpleado + "', "
+                + "'" + telefono + "', "
+                + "'" + direccion + "', "
                 + "'" + correo + "', "
-                + "'" + user + "'"
+                + "'" + fechaRegistroEmpleado + "', "
+                + (fechaBajaEmpleado != null && !fechaBajaEmpleado.isEmpty() ? "'" + fechaBajaEmpleado + "'" : "NULL")
                 + ")";
 
         try {
-            int resultado = objConectar.ejecutarBD(strSQL);
-            return resultado;
+            return objConectar.ejecutarBD(strSQL);
         } catch (Exception e) {
             throw new Exception("Error al insertar el empleado --> " + e.getMessage());
         }
     }
 
     public ResultSet buscarEmpleado(int id) throws Exception {
-        strSQL = "select E.* , TP.nombreTipoEmp from empleado E inner join tipo_empleado TP on E.idTipoEmpleado=TP.idTipoEmpleado where E.idEmpleado=" + id;
+        strSQL = "SELECT E.*, TP.rol AS nombreTipoEmp "
+                + "FROM empleado E "
+                + "INNER JOIN tipo_empleado TP ON E.idTipoEmpleado = TP.idTipoEmpleado "
+                + "WHERE E.idEmpleado = " + id;
 
         try {
             rs = objConectar.ConsultarBD(strSQL);
@@ -137,19 +143,17 @@ public class clsEmpleado {
         } catch (Exception e) {
             throw new Exception("Error al buscar el empleado --> " + e.getMessage());
         }
-
     }
 
-    public int eliminarEmpleado(int id) throws Exception {
-        strSQL = "delete from empleado where idEmpleado=" + id;
-        try {
-            int rp = objConectar.ejecutarBD(strSQL);
-            return rp;
-        } catch (Exception e) {
-            throw new Exception("Error al eliminar el empleado -->" + e.getMessage());
-        }
-    }
-
+//    public int eliminarEmpleado(int id) throws Exception {
+//        strSQL = "delete from empleado where idEmpleado=" + id;
+//        try {
+//            int rp = objConectar.ejecutarBD(strSQL);
+//            return rp;
+//        } catch (Exception e) {
+//            throw new Exception("Error al eliminar el empleado -->" + e.getMessage());
+//        }
+//    }
     public int darBaja(int id) throws Exception {
         strSQL = "update empleado set estadoEmpleado = false, fechaBajaEmpleado = current_date where idEmpleado = " + id;
         try {
@@ -162,8 +166,8 @@ public class clsEmpleado {
 
     public int modificarEmpleado(int idEmpleado, String dniEmpleado, int idTipoEmpleado, String nombreEmpleado, String apePaternoEmpleado,
             String apeMaternoEmpleado, boolean estadoEmpleado, String contrasena, char sexoEmpleado,
-            String telefonoEmpleado, String fechaRegistroEmpleado, String fechaBajaEmpleado, String fechaNacimiento,
-            String direccionEmpleado, String correo, String user) throws Exception {
+            String telefono, String fechaRegistroEmpleado, String fechaBajaEmpleado,
+            String direccion, String correo, String user) throws Exception {
 
         strSQL = "UPDATE EMPLEADO SET "
                 + "idTipoEmpleado = " + idTipoEmpleado + ", "
@@ -174,29 +178,27 @@ public class clsEmpleado {
                 + "estadoEmpleado = " + estadoEmpleado + ", "
                 + "contraseña = '" + contrasena + "', "
                 + "sexoEmpleado = '" + sexoEmpleado + "', "
-                + "telefonoEmpleado = '" + telefonoEmpleado + "', "
+                + "telefono = '" + telefono + "', "
                 + "fechaRegistroEmpleado = '" + fechaRegistroEmpleado + "', "
-                + "fechaBajaEmpleado = " + (fechaBajaEmpleado != null ? "'" + fechaBajaEmpleado + "'" : "NULL") + ", "
-                + "fechaNacimiento = '" + fechaNacimiento + "', "
-                + "direccionEmpleado = '" + direccionEmpleado + "', "
-                + "correoEmpleado = '" + correo + "', "
-                + "nomUser = '" + user + "' "
+                + "fechaBajaEmpleado = " + (fechaBajaEmpleado != null && !fechaBajaEmpleado.isEmpty() ? "'" + fechaBajaEmpleado + "'" : "NULL") + ", "
+                + "direccion = '" + direccion + "', "
+                + "correo = '" + correo + "', "
+                + "usuarioEmpleado = '" + user + "' "
                 + "WHERE idEmpleado = " + idEmpleado;
 
         try {
-            int resultado = objConectar.ejecutarBD(strSQL);
-            return resultado;
+            return objConectar.ejecutarBD(strSQL);
         } catch (Exception e) {
             throw new Exception("Error al modificar el empleado --> " + e.getMessage());
         }
     }
 
     public boolean dniExisteEnOtroEmpleado(String dni, int idEmpleadoActual) throws Exception {
-        String sql = "select count(*) from empleado where dniEmpleado = '" + dni + "' and idEmpleado <> " + idEmpleadoActual;
+        String sql = "SELECT COUNT(*) AS cantidad FROM empleado WHERE dniEmpleado = '" + dni + "' AND idEmpleado <> " + idEmpleadoActual;
         try {
             ResultSet rs = objConectar.ConsultarBD(sql);
             if (rs.next()) {
-                return rs.getInt(1) > 0;
+                return rs.getInt("cantidad") > 0;
             }
             return false;
         } catch (Exception e) {
@@ -206,11 +208,12 @@ public class clsEmpleado {
 
     //-------------CAMBIO DE CONTRA-------------------
     public void cambiarClave(String usuario, String nuevaClave) throws Exception {
-        strSQL = "UPDATE empleado SET contraseña='" + nuevaClave + "' WHERE nomuser='" + usuario + "'";
+        strSQL = "UPDATE empleado SET contraseña='" + nuevaClave + "' WHERE usuarioEmpleado='" + usuario + "'";
         try {
             objConectar.ejecutarBD(strSQL);
         } catch (Exception e) {
             throw new Exception("Error al cambiar contraseña");
         }
     }
+
 }
