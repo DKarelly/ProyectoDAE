@@ -110,6 +110,7 @@ public class menuFake extends javax.swing.JFrame {
         mnuMantTipoHabitacion = new javax.swing.JMenuItem();
         mnuMantServicio = new javax.swing.JMenuItem();
         jMenu4 = new javax.swing.JMenu();
+        mnuReserva = new javax.swing.JMenuItem();
         jMenu5 = new javax.swing.JMenu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -354,6 +355,15 @@ public class menuFake extends javax.swing.JFrame {
         jMenuBar1.add(jMenu2);
 
         jMenu4.setText("Transacciones");
+
+        mnuReserva.setText("Reserva");
+        mnuReserva.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                mnuReservaActionPerformed(evt);
+            }
+        });
+        jMenu4.add(mnuReserva);
+
         jMenuBar1.add(jMenu4);
 
         jMenu5.setText("Reportes");
@@ -483,6 +493,12 @@ public class menuFake extends javax.swing.JFrame {
         
     }//GEN-LAST:event_btnTipoHabitacionActionPerformed
 
+    private void mnuReservaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuReservaActionPerformed
+        jdTransReserva objr = new jdTransReserva(this, true);
+        objr.setLocationRelativeTo(this);
+        objr.setVisible(true);
+    }//GEN-LAST:event_mnuReservaActionPerformed
+
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -505,8 +521,8 @@ public class menuFake extends javax.swing.JFrame {
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    javax.swing.JLabel lblCargo;
-    javax.swing.JLabel lblUsuario;
+    public static javax.swing.JLabel lblCargo;
+    public static javax.swing.JLabel lblUsuario;
     private javax.swing.JMenuItem mnuCambiarContraseña;
     private javax.swing.JMenuItem mnuCambiarUsuario;
     private javax.swing.JMenuItem mnuCerrarSesison;
@@ -517,6 +533,7 @@ public class menuFake extends javax.swing.JFrame {
     private javax.swing.JMenuItem mnuMantHabitacion;
     private javax.swing.JMenuItem mnuMantServicio;
     private javax.swing.JMenuItem mnuMantTipoHabitacion;
+    private javax.swing.JMenuItem mnuReserva;
     private javax.swing.JPanel pnlFondo;
     // End of variables declaration//GEN-END:variables
 }

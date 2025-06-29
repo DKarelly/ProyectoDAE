@@ -193,10 +193,11 @@ public class jdTransReserva extends javax.swing.JDialog {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(18, 18, 18)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(btnBuscarReserva)
-                    .addComponent(txtNumReserva, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnBuscarReserva, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel2)
+                        .addComponent(txtNumReserva, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(8, 8, 8)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
@@ -518,10 +519,6 @@ public class jdTransReserva extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnDarBajaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDarBajaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnDarBajaActionPerformed
-
     private void btnNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoActionPerformed
         try {
             if (btnNuevo.getText().equals("Nuevo")) {
@@ -531,18 +528,22 @@ public class jdTransReserva extends javax.swing.JDialog {
                 txtDNICliente.requestFocus();
             } else {
                 btnNuevo.setText("Nuevo");
-                objReserva.registrar(Integer.parseInt(txtNumReserva.getText()), 
-                        Integer.parseInt(txtCodCliente.getText()), Integer.parseInt(txtCodEmpleado.getText()), 
-                        chkEstado.isSelected(), jdcfecha.getDateFormatString(), cboMedio.getSelectedItem().toString());
-                        
+                objReserva.registrar(Integer.parseInt(txtNumReserva.getText()),
+                    Integer.parseInt(txtCodCliente.getText()), Integer.parseInt(txtCodEmpleado.getText()),
+                    chkEstado.isSelected(), jdcfecha.getDateFormatString(), cboMedio.getSelectedItem().toString());
+
                 limpiarControles();
                 listarReserva();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error al registrar reserva: " + e.getMessage(),
-                    "Error", JOptionPane.ERROR_MESSAGE);
+                "Error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnNuevoActionPerformed
+
+    private void btnDarBajaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDarBajaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnDarBajaActionPerformed
 
  
 
