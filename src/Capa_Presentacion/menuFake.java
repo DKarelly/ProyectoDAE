@@ -297,10 +297,10 @@ public class menuFake extends javax.swing.JFrame {
 
         jMenuBar1.add(jMenu2);
 
-        jMenu4.setText("jMenu4");
+        jMenu4.setText("Transacciones");
         jMenuBar1.add(jMenu4);
 
-        jMenu5.setText("jMenu5");
+        jMenu5.setText("Reportes");
         jMenuBar1.add(jMenu5);
 
         setJMenuBar(jMenuBar1);
@@ -374,7 +374,7 @@ public class menuFake extends javax.swing.JFrame {
     }//GEN-LAST:event_mnuCambiarContraseñaActionPerformed
 
     private void mnuCerrarSesisonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuCerrarSesisonActionPerformed
-        System.exit(0);
+        this.dispose();
     }//GEN-LAST:event_mnuCerrarSesisonActionPerformed
 
     
