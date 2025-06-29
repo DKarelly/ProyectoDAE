@@ -7,9 +7,14 @@ package Capa_Presentacion;
 
 import Capa_Negocio.clsHabitacion;
 import Capa_Negocio.clsTipoHabitacion;
+import java.awt.BorderLayout;
+import java.awt.Graphics;
+import java.awt.Image;
 import java.sql.ResultSet;
 import javax.swing.DefaultComboBoxModel;
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -29,8 +34,29 @@ public class jdMantHabitacion extends javax.swing.JDialog {
         initComponents();
         listarHabitacion();
         listarTipHabitacion();
+        FondoPanel fondo = new FondoPanel();  // Crear el fondo
+        jPanel1.setLayout(new BorderLayout());  // Mantén el layout que necesites
+        jPanel1.add(fondo, BorderLayout.CENTER);  // Agregar el panel de fondo dentro del panel diseñado
+        jPanel1.revalidate();  // Refresca el panel
+        jPanel1.repaint();     // Fuerza la actualización del fondo
     }
+    
+    public class FondoPanel extends JPanel {
 
+        private Image imagen;
+
+        public FondoPanel() {
+            // Ruta de la imagen (puedes ajustarla según tu directorio)
+            imagen = new ImageIcon(getClass().getResource("/RECURSOS/degradadoplomoCCC.png")).getImage();
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            super.paintComponent(g);
+            // Dibujar la imagen en el panel, ajustada al tamaño del panel
+            g.drawImage(imagen, 0, 0, getWidth(), getHeight(), this);
+        }
+    }
     private void limpiarControles() {
         txtCodigo.setText("");
         cboEstado.setSelectedIndex(-1);
@@ -117,13 +143,11 @@ public class jdMantHabitacion extends javax.swing.JDialog {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("MANTENIMIENTO HABITACION");
 
-        jPanel1.setBackground(new java.awt.Color(19, 43, 64));
-
-        jLabel1.setFont(new java.awt.Font("Bauhaus 93", 1, 24)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(191, 153, 107));
+        jLabel1.setFont(new java.awt.Font("Bauhaus 93", 1, 36)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Mantenimiento Habitación");
 
-        jPanel2.setBackground(new java.awt.Color(217, 206, 193));
+        jPanel2.setBackground(new java.awt.Color(241, 245, 247));
 
         tblhabitacion.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -149,14 +173,14 @@ public class jdMantHabitacion extends javax.swing.JDialog {
                 .addContainerGap(18, Short.MAX_VALUE))
         );
 
-        jPanel3.setBackground(new java.awt.Color(217, 206, 193));
+        jPanel3.setBackground(new java.awt.Color(241, 245, 247));
 
         jLabel2.setBackground(new java.awt.Color(255, 255, 255));
         jLabel2.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setForeground(new java.awt.Color(61, 76, 84));
         jLabel2.setText("Código:");
 
-        btnBuscar.setBackground(new java.awt.Color(191, 153, 107));
+        btnBuscar.setBackground(new java.awt.Color(161, 193, 210));
         btnBuscar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/buscarrrr.png"))); // NOI18N
         btnBuscar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -166,12 +190,12 @@ public class jdMantHabitacion extends javax.swing.JDialog {
 
         jLabel3.setBackground(new java.awt.Color(255, 255, 255));
         jLabel3.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel3.setForeground(new java.awt.Color(61, 76, 84));
         jLabel3.setText("Tipo de habitación:");
 
         jLabel6.setBackground(new java.awt.Color(255, 255, 255));
         jLabel6.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel6.setForeground(new java.awt.Color(61, 76, 84));
         jLabel6.setText("Estado:");
 
         cboTipoHabitacion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
@@ -232,9 +256,9 @@ public class jdMantHabitacion extends javax.swing.JDialog {
                 .addContainerGap(27, Short.MAX_VALUE))
         );
 
-        jPanel5.setBackground(new java.awt.Color(217, 206, 193));
+        jPanel5.setBackground(new java.awt.Color(241, 245, 247));
 
-        btnNuevo.setBackground(new java.awt.Color(191, 153, 107));
+        btnNuevo.setBackground(new java.awt.Color(161, 193, 210));
         btnNuevo.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         btnNuevo.setForeground(new java.awt.Color(255, 255, 255));
         btnNuevo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/add.png"))); // NOI18N
@@ -245,7 +269,7 @@ public class jdMantHabitacion extends javax.swing.JDialog {
             }
         });
 
-        btnModificar.setBackground(new java.awt.Color(191, 153, 107));
+        btnModificar.setBackground(new java.awt.Color(161, 193, 210));
         btnModificar.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         btnModificar.setForeground(new java.awt.Color(255, 255, 255));
         btnModificar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/modificar.png"))); // NOI18N
@@ -256,7 +280,7 @@ public class jdMantHabitacion extends javax.swing.JDialog {
             }
         });
 
-        btnLimpiar.setBackground(new java.awt.Color(191, 153, 107));
+        btnLimpiar.setBackground(new java.awt.Color(161, 193, 210));
         btnLimpiar.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
         btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/limpiar.png"))); // NOI18N
@@ -267,7 +291,7 @@ public class jdMantHabitacion extends javax.swing.JDialog {
             }
         });
 
-        btnSalir.setBackground(new java.awt.Color(191, 153, 107));
+        btnSalir.setBackground(new java.awt.Color(161, 193, 210));
         btnSalir.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         btnSalir.setForeground(new java.awt.Color(255, 255, 255));
         btnSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/close.png"))); // NOI18N
@@ -297,8 +321,8 @@ public class jdMantHabitacion extends javax.swing.JDialog {
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel5Layout.createSequentialGroup()
-                .addGap(21, 21, 21)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnNuevo)
                     .addComponent(btnModificar))
@@ -306,7 +330,7 @@ public class jdMantHabitacion extends javax.swing.JDialog {
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnLimpiar)
                     .addComponent(btnSalir))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(32, 32, 32))
         );
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -317,7 +341,7 @@ public class jdMantHabitacion extends javax.swing.JDialog {
                 .addGap(27, 27, 27)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 372, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 460, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)

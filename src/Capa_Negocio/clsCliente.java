@@ -92,4 +92,14 @@ public class clsCliente {
         }
     }
 
+    public ResultSet buscarClienteXDNI(String dnic) throws Exception {
+        strSQL = "SELECT * FROM CLIENTE WHERE dni = " + dnic;
+        try {
+            rs = objConectar.ConsultarBD(strSQL);
+            return rs;
+        } catch (Exception e) {
+            throw new Exception("Error al buscar cliente --> " + e.getMessage());
+        }
+    }
+    
 }

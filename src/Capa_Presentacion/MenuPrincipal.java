@@ -520,10 +520,10 @@ public class MenuPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_mnuMantEmpleadoActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        // TODO add your handling code here:
+      /*  // TODO add your handling code here:
         jdIniciarSesion objLogin = new jdIniciarSesion(this, true);
         objLogin.setLocationRelativeTo(this);
-        objLogin.setVisible(true);
+        objLogin.setVisible(true);*/
     }//GEN-LAST:event_formWindowOpened
 
     private void mnuMantHabitacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuMantHabitacionActionPerformed
