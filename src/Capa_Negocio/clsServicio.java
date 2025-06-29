@@ -45,17 +45,15 @@ public class clsServicio {
         return 0;
     }
 
-    // insertar una marca
-    public void registrarServicio(int cod, String nom, boolean est, String des) throws Exception {
-        strSQL = "insert into servicio values (" + cod + ", '" + nom + "', " + est + ", '" + des + "')";
-        /* El codigo es numero va sin comillas
-            nom va con comillas
-         */
+    // insertar un servicio
+    public void registrarServicio(int cod, String nom, boolean est, String des, double precio) throws Exception {
+        // Armamos el SQL incluyendo todos los campos obligatorios
+        strSQL = "INSERT INTO servicio VALUES (" + cod + ", '" + nom + "', " + est + ", '" + des + "', " + precio + ")";
+
         try {
             objConectar.ejecutarBD(strSQL);
         } catch (Exception e) {
-            throw new Exception("Error al registrar la marca -- > " + e.getMessage());
-
+            throw new Exception("Error al registrar el servicio --> " + e.getMessage());
         }
     }
 
@@ -71,15 +69,14 @@ public class clsServicio {
 
     }
 
-    public void eliminarServicio(Integer cod) throws Exception {
-        strSQL = "delete from servicio where idservicio=" + cod;
-        try {
-            objConectar.ejecutarBD(strSQL);
-        } catch (Exception e) {
-            throw new Exception("Error al eliminar servicio");
-        }
-    }
-
+//    public void eliminarServicio(Integer cod) throws Exception {
+//        strSQL = "delete from servicio where idservicio=" + cod;
+//        try {
+//            objConectar.ejecutarBD(strSQL);
+//        } catch (Exception e) {
+//            throw new Exception("Error al eliminar servicio");
+//        }
+//    }
     public void darBajaServicio(Integer cod) throws Exception {
         strSQL = "update servicio set estado=false where idservicio=" + cod;
         try {
@@ -89,16 +86,18 @@ public class clsServicio {
         }
     }
 
-    public void modificarServicio(int cod, String nom, boolean est, String des) throws Exception {
-        strSQL = "update servicio set "
-                + "nombreservicio ='" + nom + "', "
-                + "estado= " + est + ","
-                + "descripción ='" + des + "'"
-                + " where idservicio=" + cod;
+    public void modificarServicio(int cod, String nom, boolean est, String des, double precio) throws Exception {
+        strSQL = "UPDATE servicio SET "
+                + "nombreservicio = '" + nom + "', "
+                + "estado = " + est + ", "
+                + "descripción = '" + des + "', "
+                + "precioPorServicio = " + precio + " "
+                + "WHERE idservicio = " + cod;
+
         try {
             objConectar.ejecutarBD(strSQL);
         } catch (Exception e) {
-            throw new Exception("Error al modificar el servicio");
+            throw new Exception("Error al modificar el servicio --> " + e.getMessage());
         }
     }
 
