@@ -1,6 +1,7 @@
 
 package Capa_Presentacion;
 
+import Capa_Negocio.clsCliente;
 import Capa_Negocio.clsEmpleado;
 import Capa_Negocio.clsReserva;
 import java.awt.BorderLayout;
@@ -15,6 +16,7 @@ import javax.swing.table.DefaultTableModel;
 public class jdTransReserva extends javax.swing.JDialog {
     clsEmpleado objEmpleado = new clsEmpleado();
     clsReserva objReserva = new clsReserva();
+    clsCliente objCliente = new clsCliente();
     
     public jdTransReserva(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
@@ -151,6 +153,11 @@ public class jdTransReserva extends javax.swing.JDialog {
 
         btnBuscarReserva.setBackground(new java.awt.Color(161, 193, 210));
         btnBuscarReserva.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/buscarrrr.png"))); // NOI18N
+        btnBuscarReserva.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarReservaActionPerformed(evt);
+            }
+        });
 
         jLabel4.setText("Estado:");
 
@@ -246,12 +253,22 @@ public class jdTransReserva extends javax.swing.JDialog {
         btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
         btnLimpiar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/limpiar.png"))); // NOI18N
         btnLimpiar.setText("Limpiar");
+        btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarActionPerformed(evt);
+            }
+        });
 
         btnSalir.setBackground(new java.awt.Color(161, 193, 210));
         btnSalir.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         btnSalir.setForeground(new java.awt.Color(255, 255, 255));
         btnSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/close.png"))); // NOI18N
         btnSalir.setText("Salir");
+        btnSalir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSalirActionPerformed(evt);
+            }
+        });
 
         btnDarBaja.setBackground(new java.awt.Color(161, 193, 210));
         btnDarBaja.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
@@ -318,6 +335,11 @@ public class jdTransReserva extends javax.swing.JDialog {
 
         btnBuscarCliente.setBackground(new java.awt.Color(161, 193, 210));
         btnBuscarCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/buscarrrr.png"))); // NOI18N
+        btnBuscarCliente.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarClienteActionPerformed(evt);
+            }
+        });
 
         txtApPateCliente.setEditable(false);
 
@@ -544,6 +566,72 @@ public class jdTransReserva extends javax.swing.JDialog {
     private void btnDarBajaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDarBajaActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnDarBajaActionPerformed
+
+    private void btnBuscarReservaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarReservaActionPerformed
+        ResultSet rsRev = null;
+        try {
+            if (txtNumReserva.getText().equals("")) {
+                JOptionPane.showMessageDialog(this, "Debe ingresar un numero de reserva para buscar");
+            } else {
+                rsRev = objReserva.buscarReserva(Integer.parseInt(txtNumReserva.getText()));
+                if (rsRev.next()) {
+                    chkEstado.setSelected(rsRev.getBoolean("estado"));
+                    java.sql.Date fecha = rsRev.getDate("fecharegistro");  // Nombre exacto del campo DATE
+                    jdcfecha.setDate(fecha);
+                    txtCodCliente.setText(rsRev.getString("idCliente"));
+                    txtDNICliente.setText(rsRev.getString("dni"));
+                    txtNombreCliente.setText(rsRev.getString("nombrecliente"));
+                    txtApPateCliente.setText(rsRev.getString("apepaterno"));
+                    txtApMateCliente.setText(rsRev.getString("apematerno"));
+                    cboMedio.setSelectedItem(rsRev.getString("medioreserva"));
+                    txtCodEmpleado.setText(rsRev.getString("idEmpleado"));
+                    txtNombreEmpleado.setText(rsRev.getString("nombreempleado"));
+                } else {
+                    JOptionPane.showMessageDialog(this, "Código no existe!");
+                    limpiarControles();
+                }
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error al buscar reserva: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnBuscarReservaActionPerformed
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        limpiarControles();
+    }//GEN-LAST:event_btnLimpiarActionPerformed
+
+    private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnSalirActionPerformed
+
+    private void btnBuscarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarClienteActionPerformed
+        ResultSet rsCli = null;
+        try {
+            if (txtDNICliente.getText().equals("")) {
+                JOptionPane.showMessageDialog(this, "Debe ingresar un dni para buscar");
+            } else {
+                rsCli = objCliente.buscarClienteXDNI(txtDNICliente.getText());
+                if (rsCli.next()) {
+                    txtNombreCliente.setText(rsCli.getString("nombrecliente"));
+                    txtApPateCliente.setText(rsCli.getString("apepaterno"));
+                    txtApPateCliente.setText(rsCli.getString("apematerno"));
+                } else {
+
+                    //Abre el mantenimiento nuevo para CLIENTE
+                    if (JOptionPane.showConfirmDialog(this, "Cliente no existe ¿Desea registrarlo?",
+                            "Alerta!", JOptionPane.YES_NO_OPTION) == 0) {
+                        jdManCliente objManCliente = new jdManCliente(null, true);
+                        objManCliente.setLocationRelativeTo(this);
+                        objManCliente.setVisible(true);
+                    } else {
+
+                    }
+                }
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error al buscar Cliente: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnBuscarClienteActionPerformed
 
  
 
