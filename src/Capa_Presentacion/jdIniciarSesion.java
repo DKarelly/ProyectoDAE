@@ -313,7 +313,13 @@ public class jdIniciarSesion extends javax.swing.JDialog {
                 // Login exitoso
                 int tipo = objEmpleado.obtenerCargo(usuario);
                 cargo = obtenerNombreCargo(tipo);
-
+                
+                String nomEmpleado = objEmpleado.obtenerNombreUsuario(usuario);
+                clsEmpleado.nombreEmpleadoActivo = nomEmpleado;
+                
+                String idEmpleado = objEmpleado.obtenerID(usuario);
+                clsEmpleado.idEmpleadoActivo = idEmpleado;
+                
                 JOptionPane.showMessageDialog(this,
                         "Bienvenido al sistema, " + nombreUsuario,
                         "Bienvenido", JOptionPane.INFORMATION_MESSAGE);

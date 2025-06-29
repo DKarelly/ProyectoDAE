@@ -22,6 +22,13 @@ public class jdTransReserva extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         listarReserva();
+        
+        String nombreEmp = clsEmpleado.nombreEmpleadoActivo;
+        txtNombreEmpleado.setText(nombreEmp);
+        
+        String id = clsEmpleado.idEmpleadoActivo;
+        txtCodEmpleado.setText(id);
+        
         FondoPanel fondo = new FondoPanel();  // Crear el fondo
         jPanel1.setLayout(new BorderLayout());  // Mantén el layout que necesites
         jPanel1.add(fondo, BorderLayout.CENTER);  // Agregar el panel de fondo dentro del panel diseñado
@@ -418,9 +425,13 @@ public class jdTransReserva extends javax.swing.JDialog {
         jLabel11.setForeground(new java.awt.Color(255, 255, 255));
         jLabel11.setText("Empleado");
 
+        txtNombreEmpleado.setEditable(false);
+
         jLabel13.setText("Nombre:");
 
         jLabel14.setText("Codigo: ");
+
+        txtCodEmpleado.setEditable(false);
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);

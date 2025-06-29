@@ -13,6 +13,39 @@ public class clsEmpleado {
     String strSQL;
     ResultSet rs = null;
 
+    
+    public static String nombreEmpleadoActivo;
+    
+    public static String idEmpleadoActivo;
+    
+    public String obtenerNombreUsuario(String usu) throws Exception{
+        strSQL = "SELECT nombreempleado || ' ' || apepaternoempleado || ' ' || apematernoempleado AS nombres FROM empleado WHERE usuarioEmpleado = '" + usu + "'";
+        try {
+            ResultSet rs = objConectar.ConsultarBD(strSQL);
+            if (rs.next()) {
+                return rs.getString("nombres");
+            } else {
+                throw new Exception("Usuario no encontrado.");
+            }
+        } catch (Exception e) {
+            throw new Exception("Error al buscar cargo: " + e.getMessage());
+        }
+    }
+    
+    public String obtenerID(String usu) throws Exception{
+        strSQL = "SELECT idempleado FROM empleado WHERE usuarioEmpleado = '" + usu + "'";
+        try {
+            ResultSet rs = objConectar.ConsultarBD(strSQL);
+            if (rs.next()) {
+                return rs.getString("idempleado");
+            } else {
+                throw new Exception("Usuario no encontrado.");
+            }
+        } catch (Exception e) {
+            throw new Exception("Error al buscar cargo: " + e.getMessage());
+        }
+    }
+
     public String login(String usu, String con) throws Exception {
         strSQL = "SELECT nombreempleado || ' ' || apepaternoempleado || ' ' || apematernoempleado AS nombres "
                 + "FROM empleado "
@@ -215,5 +248,5 @@ public class clsEmpleado {
             throw new Exception("Error al cambiar contraseña");
         }
     }
-
+    
 }

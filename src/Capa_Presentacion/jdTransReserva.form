@@ -622,6 +622,9 @@
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtNombreEmpleado">
+              <Properties>
+                <Property name="editable" type="boolean" value="false"/>
+              </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="jLabel13">
               <Properties>
@@ -634,6 +637,9 @@
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtCodEmpleado">
+              <Properties>
+                <Property name="editable" type="boolean" value="false"/>
+              </Properties>
             </Component>
           </SubComponents>
         </Container>
