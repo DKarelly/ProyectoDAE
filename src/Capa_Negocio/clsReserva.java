@@ -8,83 +8,131 @@ import Capa_Datos.clsJDBC;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import javax.swing.JTable;
 
 /**
  *
- * @author 
+ * @author
  */
 public class clsReserva {
+
     clsJDBC objConectar = new clsJDBC();
     String strSQL;
     ResultSet rs = null;
     Connection con = null;
     Statement sent;
-    
-    public Integer generarCodigoReserva() throws Exception {
-        strSQL = "SELECT COALESCE (max (idreserva) , 0) +1 AS codigo FROM reserva;";
+
+    // Generar ID automático si no usas SERIAL directamente desde BD (opcional)
+    public int generarCorrelativo() throws Exception {
+        strSQL = "SELECT COALESCE(MAX(idReserva), 0) + 1 AS codigo FROM RESERVA";
         try {
             rs = objConectar.ConsultarBD(strSQL);
-            while (rs.next()) {
+            if (rs.next()) {
                 return rs.getInt("codigo");
             }
         } catch (Exception e) {
-
-            throw new Exception("Error al generar codigo de reserva CLS -> " + e.getMessage());
+            throw new Exception("Error generando ID de reserva: " + e.getMessage());
         }
         return 0;
     }
-    
-    public ResultSet buscarReserva(Integer reser) throws Exception {
-        strSQL = "SELECT RE.*, CLI.dni, CLI.nombrecliente, CLI.apepaterno, CLI.apematerno, EMP.nombreempleado "
-               + "FROM RESERVA RE "
-               + "INNER JOIN CLIENTE CLI ON CLI.idcliente = RE.idcliente "
-               + "INNER JOIN EMPLEADO EMP ON EMP.idempleado = RE.idempleado "
-               + "WHERE idreserva = " + reser;
-        try {
-            rs = objConectar.ConsultarBD(strSQL);
-            return rs;
-        } catch (Exception e) {
-            throw new Exception("Error al buscar reserva cls -> " + e.getMessage());
-        }
-    }
-    
-    public ResultSet listarReserva() throws Exception {
-        strSQL = "SELECT RE.*, CLI.dni, CLI.nombrecliente, CLI.apepaterno, CLI.apematerno, EMP.nombreempleado "
-               + "FROM RESERVA RE "
-               + "INNER JOIN CLIENTE CLI ON CLI.idcliente = RE.idcliente "
-               + "INNER JOIN EMPLEADO EMP ON EMP.idempleado = RE.idempleado ";
-        try {
-            rs = objConectar.ConsultarBD(strSQL);
-            return rs;
-        } catch (Exception e) {
-            throw new Exception("Error al listar reservas cls -> " + e.getMessage());
-        }
-    }
-/* INSERT INTO public.reserva(
-	idreserva, idcliente, idempleado, estado, fecharegistro, horaregistro, medioreserva)
-	VALUES (?, ?, ?, ?, ?, ?, ?);     */
-    public void registrar(int cod, int idcli, int idem, boolean est, String fec, String med) throws Exception {
 
+    // Insertar la reserva general
+    public void registrarReserva(int idCliente, int idEmpleado, String medioReserva) throws Exception {
         try {
             objConectar.conectar();
             con = objConectar.getCon();
-            con.setAutoCommit(false); //BEGIN -> Inicio de la transaccion
+            con.setAutoCommit(false); // Iniciar transacción
             sent = con.createStatement();
-            //QUE GUARDE EL USUARIO QUE SE ESTA CONECTANDO
-            //REGISTRAR UNA VENTA
-            strSQL = "INSERT INTO reserva VALUES (" + cod + ", " + idcli + ", " + idem + ", " 
-                    + est + ", '" + fec + "', CURRENT_TIME, '" + med + "' ) ; ";
-            sent.executeUpdate(strSQL);
 
-            con.commit(); //COMIT -> si la transaccion es correcta
+            // Obtener fecha y hora actual
+            LocalDate fecha = LocalDate.now();
+            LocalTime hora = LocalTime.now();
+
+            // Insertar la reserva
+            strSQL = "INSERT INTO RESERVA (idCliente, idEmpleado, estado, fechaRegistro, horaRegistro, medioReserva) "
+                    + "VALUES (" + idCliente + ", " + idEmpleado + ", true, '" + fecha + "', '" + hora + "', '" + medioReserva + "')";
+            sent.executeUpdate(strSQL, Statement.RETURN_GENERATED_KEYS);
+
+            // Obtener el idReserva generado (para usar en detalle)
+            rs = sent.getGeneratedKeys();
+            int idReservaGenerado = -1;
+            if (rs.next()) {
+                idReservaGenerado = rs.getInt(1);
+            }
+
+            // Aquí iría el siguiente paso: insertar habitaciones (detalle reserva)
+            // Eso lo haremos en el siguiente método separado.
+            con.commit(); // Confirmar todo
         } catch (Exception e) {
-            con.rollback();; //Para los errores en alguna de las instrucciones
-            throw new Exception("Error al registrar una venta cls -> " + e.getMessage());
+            con.rollback();
+            throw new Exception("Error al registrar reserva: " + e.getMessage());
         } finally {
-
+            objConectar.desconectar();
         }
     }
-    
-    
+
+    public void registrarDetalleReserva(int idReserva, JTable tablaHabitaciones) throws Exception {
+        try {
+            objConectar.conectar();
+            con = objConectar.getCon();
+            con.setAutoCommit(false);
+            sent = con.createStatement();
+
+            int filas = tablaHabitaciones.getRowCount();
+
+            for (int i = 0; i < filas; i++) {
+                int idHabitacion = Integer.parseInt(tablaHabitaciones.getValueAt(i, 0).toString());
+                String fecha = tablaHabitaciones.getValueAt(i, 2).toString(); // Formato: yyyy-MM-dd
+                String hora = tablaHabitaciones.getValueAt(i, 3).toString();  // Formato: HH:mm
+
+                // Obtener el precio desde la base de datos usando el tipo de habitación
+                int idTipoHabitacion = obtenerTipoHabitacion(idHabitacion);
+                double precio = obtenerPrecioTipoHabitacion(idTipoHabitacion);
+
+                strSQL = "INSERT INTO DETALLE_RESERVA (idHabitacion, idReserva, fechaReserva, horaReserva, precioPorReserva) "
+                        + "VALUES (" + idHabitacion + ", " + idReserva + ", '" + fecha + "', '" + hora + "', " + precio + ")";
+                sent.executeUpdate(strSQL);
+            }
+
+            con.commit();
+        } catch (Exception e) {
+            con.rollback();
+            throw new Exception("Error al registrar el detalle de la reserva: " + e.getMessage());
+        } finally {
+            objConectar.desconectar();
+        }
+    }
+
+    public int obtenerTipoHabitacion(int idHabitacion) throws Exception {
+        strSQL = "SELECT idTipoHabitacion FROM HABITACION WHERE idHabitacion = " + idHabitacion;
+        rs = objConectar.ConsultarBD(strSQL);
+        if (rs.next()) {
+            return rs.getInt("idTipoHabitacion");
+        } else {
+            throw new Exception("No se encontró la habitación con ID " + idHabitacion);
+        }
+    }
+
+    public double obtenerPrecioTipoHabitacion(int idTipoHab) throws Exception {
+        strSQL = "SELECT precioTipoHab FROM TIPO_HABITACION WHERE idTipoHabitacion = " + idTipoHab;
+        rs = objConectar.ConsultarBD(strSQL);
+        if (rs.next()) {
+            return rs.getDouble("precioTipoHab");
+        } else {
+            throw new Exception("No se encontró el tipo de habitación con ID " + idTipoHab);
+        }
+    }
+
+    public int obtenerUltimoIdReserva() throws Exception {
+        strSQL = "SELECT MAX(idReserva) AS ultimo FROM RESERVA";
+        rs = objConectar.ConsultarBD(strSQL);
+        if (rs.next()) {
+            return rs.getInt("ultimo");
+        } else {
+            throw new Exception("No se pudo obtener el ID de la última reserva");
+        }
+    }
+
 }

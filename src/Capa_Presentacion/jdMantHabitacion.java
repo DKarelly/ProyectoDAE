@@ -200,7 +200,7 @@ public class jdMantHabitacion extends javax.swing.JDialog {
 
         cboTipoHabitacion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        cboEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Ocupada", "Disponible", "Mantenimiento", "Liempieza" }));
+        cboEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Ocupada", "Disponible", "Mantenimiento", "Limpieza" }));
         cboEstado.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cboEstadoActionPerformed(evt);

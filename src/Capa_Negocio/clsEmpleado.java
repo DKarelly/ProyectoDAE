@@ -272,4 +272,18 @@ public class clsEmpleado {
         }
     }
 
+    public ResultSet buscarEmpleadoReserva(int id) throws Exception {
+        strSQL = "SELECT E.nombreEmpleado || ' ' || E.apePaternoEmpleado || ' ' || E.apeMaternoEmpleado as nombreCompleto, TP.rol AS rol "
+                + "FROM empleado E "
+                + "INNER JOIN tipo_empleado TP ON E.idTipoEmpleado = TP.idTipoEmpleado "
+                + "WHERE E.idEmpleado = " + id;
+
+        try {
+            rs = objConectar.ConsultarBD(strSQL);
+            return rs;
+        } catch (Exception e) {
+            throw new Exception("Error al buscar el empleado --> " + e.getMessage());
+        }
+    }
+
 }

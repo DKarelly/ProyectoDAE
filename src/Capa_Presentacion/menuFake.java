@@ -35,8 +35,7 @@ public class menuFake extends javax.swing.JFrame {
         setTitle("Sistema Hotel - Royal Mirage");
         this.setIconImage(getIconImage());
     }
-    
-    
+
     public class FondoPanel extends JPanel {
 
         private Image imagen;
@@ -53,7 +52,7 @@ public class menuFake extends javax.swing.JFrame {
             g.drawImage(imagen, 0, 0, getWidth(), getHeight(), this);
         }
     }
-    
+
 //    public void iniciarReloj() {
 //        // Formato de hora (12 horas con AM/PM) y formato de fecha
 //        DateTimeFormatter formatoHora = DateTimeFormatter.ofPattern("hh:mm a");
@@ -69,7 +68,6 @@ public class menuFake extends javax.swing.JFrame {
 //
 //        timer.start();
 //    }
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -428,7 +426,7 @@ public class menuFake extends javax.swing.JFrame {
 
     private void btnEmpleadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEmpleadoActionPerformed
         // TODO add your handling code here:
-        jdManTipoHab obj = new jdManTipoHab(this, true);
+        jdManEmpleado obj = new jdManEmpleado(this, true);
         obj.setLocationRelativeTo(this);
         obj.setVisible(true);
     }//GEN-LAST:event_btnEmpleadoActionPerformed
@@ -466,7 +464,7 @@ public class menuFake extends javax.swing.JFrame {
         jdManTipoHab obj = new jdManTipoHab(this, true);
         obj.setLocationRelativeTo(this);
         obj.setVisible(true);
-        
+
     }//GEN-LAST:event_btnTipoHabitacionActionPerformed
 
     private void mnuReservaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuReservaActionPerformed
@@ -475,7 +473,6 @@ public class menuFake extends javax.swing.JFrame {
         objr.setVisible(true);
     }//GEN-LAST:event_mnuReservaActionPerformed
 
-    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCliente;

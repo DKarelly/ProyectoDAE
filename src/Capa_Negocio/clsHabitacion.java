@@ -24,8 +24,8 @@ public class clsHabitacion {
 
     public ResultSet listarHabitacion() throws Exception {
         strSQL = "SELECT HA.idhabitacion, TH.nombretipohab, HA.estadohabitacion "
-               + "FROM habitacion HA "
-               + "INNER JOIN tipo_habitacion TH ON TH.idtipohabitacion = HA.idtipohabitacion";
+                + "FROM habitacion HA "
+                + "INNER JOIN tipo_habitacion TH ON TH.idtipohabitacion = HA.idtipohabitacion";
         try {
             rs = objConectar.ConsultarBD(strSQL);
             return rs;
@@ -62,7 +62,9 @@ public class clsHabitacion {
         strSQL = "SELECT idtipohabitacion FROM tipo_habitacion WHERE nombretipohab='" + valor + "'";
         try {
             rs = objConectar.ConsultarBD(strSQL);
-            if (rs.next()) return rs.getInt("idtipohabitacion");
+            if (rs.next()) {
+                return rs.getInt("idtipohabitacion");
+            }
         } catch (Exception e) {
             throw new Exception("Error al obtener el ID del tipo de habitacion cls: " + e.getMessage());
         }
@@ -71,9 +73,9 @@ public class clsHabitacion {
 
     public ResultSet buscarHabitacion(Integer cod) throws Exception {
         strSQL = "select HA.* , TH.nombretipohab "
-               + "FROM habitacion HA "
-               + "INNER JOIN tipo_habitacion TH ON TH.idtipohabitacion = HA.idtipohabitacion "
-               + "WHERE HA.idhabitacion=" + cod;
+                + "FROM habitacion HA "
+                + "INNER JOIN tipo_habitacion TH ON TH.idtipohabitacion = HA.idtipohabitacion "
+                + "WHERE HA.idhabitacion=" + cod;
         try {
             rs = objConectar.ConsultarBD(strSQL);
             return rs;
@@ -94,7 +96,39 @@ public class clsHabitacion {
             throw new Exception("Error al modificar habitacion cls " + e.getMessage());
         }
     }
-/*
+
+    public ResultSet listarHabitacion2() throws Exception {
+        strSQL = "SELECT HA.idHabitacion, "
+                + "TH.nombreTipoHab, "
+                + "TH.descripcionTipoHab, "
+                + "TH.precioTipoHab, "
+                + "HA.estadoHabitacion "
+                + "FROM HABITACION HA "
+                + "INNER JOIN TIPO_HABITACION TH ON HA.idTipoHabitacion = TH.idTipoHabitacion";
+
+        try {
+            rs = objConectar.ConsultarBD(strSQL); // ← asegúrate que el método se llama "consultar", no "ConsultarBD"
+            return rs;
+        } catch (Exception e) {
+            throw new Exception("Error al listar las habitaciones -> " + e.getMessage());
+        }
+    }
+
+    public ResultSet filtrarHabitacionesPorNombre(String texto) throws Exception {
+        strSQL = "SELECT HA.idHabitacion, TH.nombreTipoHab, TH.descripcionTipoHab, TH.precioTipoHab, HA.estadoHabitacion "
+                + "FROM HABITACION HA "
+                + "INNER JOIN TIPO_HABITACION TH ON HA.idTipoHabitacion = TH.idTipoHabitacion "
+                + "WHERE LOWER(TH.nombreTipoHab) LIKE LOWER('%" + texto + "%')";
+
+        try {
+            return objConectar.ConsultarBD(strSQL); // cambia por consultar() si ese es tu método real
+        } catch (Exception e) {
+            throw new Exception("Error al filtrar habitaciones: " + e.getMessage());
+        }
+    }
+
+
+    /*
     public int eliminar(Integer cod) throws Exception {
         Integer cant = 0;
         int resultado = 0;
@@ -147,6 +181,4 @@ public class clsHabitacion {
             throw new Exception("Error al dar de baja la habitacion cls " + e.getMessage());
         }
     } */
-
-    
 }//FIN FIN
