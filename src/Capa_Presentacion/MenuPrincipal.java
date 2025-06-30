@@ -81,9 +81,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
         mnuCambiarContraseña = new javax.swing.JMenuItem();
         mnuCerrarSesison = new javax.swing.JMenuItem();
         jMenu4 = new javax.swing.JMenu();
-        jMenu1 = new javax.swing.JMenu();
         mnuMantCliente = new javax.swing.JMenuItem();
-        mnuMantEmpresa = new javax.swing.JMenuItem();
         mnuMantEmpleado = new javax.swing.JMenuItem();
         mnuMantHabitacion = new javax.swing.JMenuItem();
         mnuMantTipoHabitacion = new javax.swing.JMenuItem();
@@ -408,30 +406,15 @@ public class MenuPrincipal extends javax.swing.JFrame {
         jMenu4.setText("Mantenimiento");
         jMenu4.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
 
-        jMenu1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/clientemenu.png"))); // NOI18N
-        jMenu1.setText("Cliente");
-
         mnuMantCliente.setFont(new java.awt.Font("Nirmala UI Semilight", 0, 14)); // NOI18N
         mnuMantCliente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/cliente.png"))); // NOI18N
-        mnuMantCliente.setText("Persona");
+        mnuMantCliente.setText("Cliente");
         mnuMantCliente.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 mnuMantClienteActionPerformed(evt);
             }
         });
-        jMenu1.add(mnuMantCliente);
-
-        mnuMantEmpresa.setFont(new java.awt.Font("Nirmala UI Semilight", 0, 14)); // NOI18N
-        mnuMantEmpresa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/empresa.png"))); // NOI18N
-        mnuMantEmpresa.setText("Empresa");
-        mnuMantEmpresa.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                mnuMantEmpresaActionPerformed(evt);
-            }
-        });
-        jMenu1.add(mnuMantEmpresa);
-
-        jMenu4.add(jMenu1);
+        jMenu4.add(mnuMantCliente);
 
         mnuMantEmpleado.setFont(new java.awt.Font("Nirmala UI Semilight", 0, 14)); // NOI18N
         mnuMantEmpleado.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/empleado.png"))); // NOI18N
@@ -594,13 +577,6 @@ public class MenuPrincipal extends javax.swing.JFrame {
         obj.setVisible(true);
     }//GEN-LAST:event_btnTipoHabitacionActionPerformed
 
-    private void mnuMantEmpresaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuMantEmpresaActionPerformed
-        // TODO add your handling code here:
-        jdEmpresa objEmpresa = new jdEmpresa(this, true);
-        objEmpresa.setVisible(true);
-        objEmpresa.setLocationRelativeTo(this);
-    }//GEN-LAST:event_mnuMantEmpresaActionPerformed
-
     private void mnuCambiarContraseñaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuCambiarContraseñaActionPerformed
         // TODO add your handling code here:
         String usuario = lblUsuario.getText().trim();
@@ -624,7 +600,6 @@ public class MenuPrincipal extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
-    private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu3;
     private javax.swing.JMenu jMenu4;
     private javax.swing.JMenu jMenu5;
@@ -643,7 +618,6 @@ public class MenuPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuItem mnuIniciarSesion;
     private javax.swing.JMenuItem mnuMantCliente;
     private javax.swing.JMenuItem mnuMantEmpleado;
-    private javax.swing.JMenuItem mnuMantEmpresa;
     private javax.swing.JMenuItem mnuMantHabitacion;
     private javax.swing.JMenuItem mnuMantServicio;
     private javax.swing.JMenuItem mnuMantTipoHabitacion;
