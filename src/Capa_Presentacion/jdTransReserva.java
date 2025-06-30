@@ -1,4 +1,3 @@
-
 package Capa_Presentacion;
 
 import Capa_Negocio.clsCliente;
@@ -14,28 +13,29 @@ import javax.swing.JPanel;
 import javax.swing.table.DefaultTableModel;
 
 public class jdTransReserva extends javax.swing.JDialog {
+
     clsEmpleado objEmpleado = new clsEmpleado();
     clsReserva objReserva = new clsReserva();
     clsCliente objCliente = new clsCliente();
-    
+
     public jdTransReserva(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
         listarReserva();
-        
+
         String nombreEmp = clsEmpleado.nombreEmpleadoActivo;
         txtNombreEmpleado.setText(nombreEmp);
-        
-        String id = clsEmpleado.idEmpleadoActivo;
-        txtCodEmpleado.setText(id);
-        
+
+        int id = clsEmpleado.idEmpleadoActivo;
+        txtCodEmpleado.setText(String.valueOf(id));
+
         FondoPanel fondo = new FondoPanel();  // Crear el fondo
         jPanel1.setLayout(new BorderLayout());  // Mantén el layout que necesites
         jPanel1.add(fondo, BorderLayout.CENTER);  // Agregar el panel de fondo dentro del panel diseñado
         jPanel1.revalidate();  // Refresca el panel
         jPanel1.repaint();     // Fuerza la actualización del fondo
     }
-    
+
     public class FondoPanel extends JPanel {
 
         private Image imagen;
@@ -53,7 +53,7 @@ public class jdTransReserva extends javax.swing.JDialog {
         }
     }
 
-    public void limpiarControles(){
+    public void limpiarControles() {
         txtNombreEmpleado.setText("");
         txtApMateCliente.setText("");
         txtApPateCliente.setText("");
@@ -73,7 +73,7 @@ public class jdTransReserva extends javax.swing.JDialog {
         modelo.addColumn("Nombre Cliente");
         modelo.addColumn("Nombre Empleado");
         modelo.addColumn("Estado");
-        modelo.addColumn("Fecha"); 
+        modelo.addColumn("Fecha");
         modelo.addColumn("Hora");
         modelo.addColumn("Medio Reserva");
 
@@ -90,12 +90,12 @@ public class jdTransReserva extends javax.swing.JDialog {
                 modelo.addRow(new Object[]{
                     rsRev.getInt("idreserva"),
                     rsRev.getString("dni"),
-                    rsRev.getString("nombrecliente"), 
+                    rsRev.getString("nombrecliente"),
                     rsRev.getString("nombreempleado"),
                     estado,
                     rsRev.getString("fecharegistro"),
                     rsRev.getString("horaregistro"),
-                    rsRev.getString("medioreserva") 
+                    rsRev.getString("medioreserva")
                 });
             }
             tabla.setModel(modelo);
@@ -103,6 +103,7 @@ public class jdTransReserva extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(this, "Error al listar reserva. jd -> " + e.getMessage());
         }
     }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -562,15 +563,15 @@ public class jdTransReserva extends javax.swing.JDialog {
             } else {
                 btnNuevo.setText("Nuevo");
                 objReserva.registrar(Integer.parseInt(txtNumReserva.getText()),
-                    Integer.parseInt(txtCodCliente.getText()), Integer.parseInt(txtCodEmpleado.getText()),
-                    chkEstado.isSelected(), jdcfecha.getDateFormatString(), cboMedio.getSelectedItem().toString());
+                        Integer.parseInt(txtCodCliente.getText()), Integer.parseInt(txtCodEmpleado.getText()),
+                        chkEstado.isSelected(), jdcfecha.getDateFormatString(), cboMedio.getSelectedItem().toString());
 
                 limpiarControles();
                 listarReserva();
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error al registrar reserva: " + e.getMessage(),
-                "Error", JOptionPane.ERROR_MESSAGE);
+                    "Error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnNuevoActionPerformed
 
@@ -644,7 +645,6 @@ public class jdTransReserva extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_btnBuscarClienteActionPerformed
 
- 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBuscarCliente;

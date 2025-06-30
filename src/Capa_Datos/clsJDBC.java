@@ -1,4 +1,3 @@
-
 package Capa_Datos;
 
 import java.sql.Connection;
@@ -7,12 +6,12 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.ResultSet;
 
-
 /**
  *
  * @author User
  */
 public class clsJDBC {
+
     private String driver;
     private String url;
     private String user;
@@ -22,64 +21,62 @@ public class clsJDBC {
 
     public clsJDBC() {
         this.driver = "org.postgresql.Driver";
-        this.url = "jdbc:postgresql://localhost:5432/BD_DAE_PROYECTO";
+        this.url = "jdbc:postgresql://localhost:5432/bd_hotel";
         this.user = "postgres";
-        this.password = "1"; //no
+        this.password = "1234"; //no
         this.con = null;
         this.sent = null;
     }
-    
+
     //Operador conectar
-    public void conectar() throws Exception{
+    public void conectar() throws Exception {
         try {
             Class.forName(driver);
             con = DriverManager.getConnection(url, user, password);
         } catch (ClassNotFoundException | SQLException ex) {
             throw new Exception("Error al conectar a la BD");
-        } 
+        }
     }
-    
+
     //Operador desconectar
-    public void desconectar() throws Exception{
+    public void desconectar() throws Exception {
         try {
             con.close();
         } catch (SQLException ex) {
             throw new Exception("Error al desconectar la BD");
         }
     }
-    
-    public ResultSet ConsultarBD(String strSQL) throws Exception{
-        ResultSet rs=null;
+
+    public ResultSet ConsultarBD(String strSQL) throws Exception {
+        ResultSet rs = null;
         try {
             conectar();
-            sent=con.createStatement();
+            sent = con.createStatement();
             rs = sent.executeQuery(strSQL);
             return rs;
 
         } catch (Exception e) {
-            throw new Exception("Error al ejecutar consulta: "+ e.getMessage());
-            
+            throw new Exception("Error al ejecutar consulta: " + e.getMessage());
+
         } finally {
             if (con != null) {
                 desconectar();
             }
-            
+
         }
     }
-    
-    
-    
+
     //CODIGO ADICIONAL
     // insert, update, delete
-    public int ejecutarBD (String strSQL) throws Exception {
+    public int ejecutarBD(String strSQL) throws Exception {
         try {
             conectar();
-            sent = con. createStatement() ;
+            sent = con.createStatement();
             int rp = sent.executeUpdate(strSQL);
             return rp;
         } catch (Exception e) {
-            throw new Exception ("Error al ejecutar Update -- > " + e.getMessage());
-            
+            throw new Exception("Error al ejecutar Update -- > " + e.getMessage());
+
         } finally {
             if (con != null) {
                 desconectar();
@@ -90,7 +87,5 @@ public class clsJDBC {
     public Connection getCon() {
         return con;
     }
-    
 
-    
 }

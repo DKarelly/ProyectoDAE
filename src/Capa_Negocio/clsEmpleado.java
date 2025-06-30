@@ -1,6 +1,8 @@
 package Capa_Negocio;
 
 import Capa_Datos.clsJDBC;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
 /**
@@ -13,12 +15,13 @@ public class clsEmpleado {
     String strSQL;
     ResultSet rs = null;
 
-    
+    Connection micon = null;
+    PreparedStatement ps;
+
     public static String nombreEmpleadoActivo;
-    
-    public static String idEmpleadoActivo;
-    
-    public String obtenerNombreUsuario(String usu) throws Exception{
+    public static int idEmpleadoActivo;
+
+    public String obtenerNombreUsuario(String usu) throws Exception {
         strSQL = "SELECT nombreempleado || ' ' || apepaternoempleado || ' ' || apematernoempleado AS nombres FROM empleado WHERE usuarioEmpleado = '" + usu + "'";
         try {
             ResultSet rs = objConectar.ConsultarBD(strSQL);
@@ -31,13 +34,13 @@ public class clsEmpleado {
             throw new Exception("Error al buscar cargo: " + e.getMessage());
         }
     }
-    
-    public String obtenerID(String usu) throws Exception{
+
+    public int obtenerID(String usu) throws Exception {
         strSQL = "SELECT idempleado FROM empleado WHERE usuarioEmpleado = '" + usu + "'";
         try {
             ResultSet rs = objConectar.ConsultarBD(strSQL);
             if (rs.next()) {
-                return rs.getString("idempleado");
+                return rs.getInt("idempleado");
             } else {
                 throw new Exception("Usuario no encontrado.");
             }
@@ -74,6 +77,26 @@ public class clsEmpleado {
         } catch (Exception e) {
             throw new Exception("Error al buscar cargo: " + e.getMessage());
         }
+    }
+
+    public ResultSet listarRol(int idEmpleado) throws Exception {
+        strSQL = "SELECT TE.rol "
+                + "FROM empleado E "
+                + "INNER JOIN tipo_empleado TE ON E.idtipoempleado = TE.idtipoempleado "
+                + "WHERE E.idempleado = ?";
+
+        try {
+            // Usando PreparedStatement para evitar SQL injection
+            objConectar.conectar();
+            micon = objConectar.getCon();
+            ps = micon.prepareStatement(strSQL);
+            ps.setInt(1, idEmpleado);
+
+            return ps.executeQuery();
+        } catch (Exception e) {
+            throw new Exception("Error al obtener el rol del empleado: " + e.getMessage());
+        }
+        // Nota: La conexión se debe cerrar en el método que consume el ResultSet
     }
 
     public Boolean validarVigencia(String usu) throws Exception {
@@ -248,5 +271,5 @@ public class clsEmpleado {
             throw new Exception("Error al cambiar contraseña");
         }
     }
-    
+
 }

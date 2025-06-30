@@ -8,6 +8,7 @@ import java.awt.Image;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import java.sql.ResultSet;
 
 /**
  *
@@ -89,17 +90,18 @@ public class jdIniciarSesion extends javax.swing.JDialog {
         }
     }
 
-    public String obtenerNombreCargo(int tipo) {
-        switch (tipo) {
-            case 1:
-                return "Administrador";
-            case 2:
-                return "Recepcionista";
-            case 3:
-                return "Supervisor";
-            default:
-                return "Desconocido";
+
+    private String obtenerRol(int idEmpleado) {
+        ResultSet rs = null;
+        try {
+            rs = objEmpleado.listarRol(idEmpleado);
+            if (rs.next()) {
+                return rs.getString("rol");
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error al obtener rol: " + e.getMessage());
         }
+        return "";
     }
 
     // Método auxiliar para bloquear por intentos fallidos
@@ -311,15 +313,15 @@ public class jdIniciarSesion extends javax.swing.JDialog {
                 }
 
                 // Login exitoso
-                int tipo = objEmpleado.obtenerCargo(usuario);
-                cargo = obtenerNombreCargo(tipo);
-                
+//                int tipo = objEmpleado.obtenerCargo(usuario);
+//                cargo = obtenerNombreCargo(tipo);
+                int idEmpleado = objEmpleado.obtenerID(usuario);
+                cargo = obtenerRol(idEmpleado);
+
                 String nomEmpleado = objEmpleado.obtenerNombreUsuario(usuario);
                 clsEmpleado.nombreEmpleadoActivo = nomEmpleado;
-                
-                String idEmpleado = objEmpleado.obtenerID(usuario);
                 clsEmpleado.idEmpleadoActivo = idEmpleado;
-                
+
                 JOptionPane.showMessageDialog(this,
                         "Bienvenido al sistema, " + nombreUsuario,
                         "Bienvenido", JOptionPane.INFORMATION_MESSAGE);
@@ -330,7 +332,7 @@ public class jdIniciarSesion extends javax.swing.JDialog {
                 menuPrincipal.setLocationRelativeTo(null);
 
                 // Pasar los datos al menú principal
-                menuPrincipal.lblUsuario.setText(usuario);
+                menuPrincipal.lblUsuario.setText(nomEmpleado);
                 menuPrincipal.lblCargo.setText(cargo);
 
                 // Cerrar la ventana de login
