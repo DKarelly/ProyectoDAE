@@ -148,7 +148,7 @@ public class jdIniciarSesion extends javax.swing.JDialog {
         jLabel3.setBackground(new java.awt.Color(255, 255, 255));
         jLabel3.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel3.setText("Constraseña:");
+        jLabel3.setText("Contraseña:");
 
         txtUsuario.setFont(new java.awt.Font("Sitka Text", 0, 14)); // NOI18N
 

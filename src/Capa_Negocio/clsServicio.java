@@ -113,4 +113,23 @@ public class clsServicio {
         }
         return 0;
     }
+    
+    public ResultSet filtrarServicios(String nombre) throws Exception {
+        strSQL = "SELECT "
+                + "idServicio, "
+                + "nombreServicio, "
+                + "descripción, "
+                + "precioPorServicio, "
+                + "estado "
+                + "FROM SERVICIO "
+                + "WHERE nombreServicio ILIKE '%" + nombre + "%' "
+                + "ORDER BY nombreServicio ASC";
+
+        try {
+            rs = objConectar.ConsultarBD(strSQL);
+            return rs;
+        } catch (Exception e) {
+            throw new Exception("Error al filtrar servicios --> " + e.getMessage());
+        }
+    }
 }

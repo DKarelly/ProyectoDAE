@@ -135,4 +135,31 @@ public class clsReserva {
         }
     }
 
+    public ResultSet filtrarChecksIn(String dni) throws Exception {
+        // IMPORTANTE: escapamos comillas simples para evitar errores básicos
+        dni = dni.replace("'", "''");
+
+        strSQL = "SELECT "
+                + "ci.idcheckin, "
+                + "cl.dni, "
+                + "cl.nombrecliente || ' ' || cl.apepaterno || ' ' || cl.apematerno AS nombre_completo, "
+                + "ha.idhabitacion, "
+                + "th.nombretipohab, "
+                + "ci.fechallegada, "
+                + "ci.horallegada "
+                + "FROM \"CHECK-IN\" ci "
+                + "JOIN reserva r ON ci.idreserva = r.idreserva "
+                + "JOIN cliente cl ON r.idcliente = cl.idcliente "
+                + "JOIN habitacion ha ON ci.idhabitacion = ha.idhabitacion "
+                + "JOIN tipo_habitacion th ON ha.idtipohabitacion = th.idtipohabitacion "
+                + "WHERE cl.dni ILIKE '%" + dni + "%' "
+                + "ORDER BY ci.fechallegada DESC, ci.horallegada DESC";
+
+        try {
+            rs = objConectar.ConsultarBD(strSQL);
+            return rs;
+        } catch (Exception e) {
+            throw new Exception("Error al filtrar checks-in --> " + e.getMessage());
+        }
+    }
 }
