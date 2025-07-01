@@ -135,6 +135,86 @@ public class clsReserva {
         }
     }
 
+    public ResultSet listarReservas() throws Exception {
+        strSQL = "SELECT "
+                + "r.idReserva, "
+                + "c.nombreCliente || ' ' || c.apePaterno || ' ' || c.apeMaterno AS Cliente, "
+                + "d.fechaReserva, "
+                + "d.horaReserva, "
+                + "d.precioPorReserva "
+                + "FROM DETALLE_RESERVA d "
+                + "JOIN RESERVA r ON d.idReserva = r.idReserva "
+                + "JOIN CLIENTE c ON r.idCliente = c.idCliente "
+                + "ORDER BY d.fechaReserva, d.horaReserva";
+
+        try {
+            rs = objConectar.ConsultarBD(strSQL);
+            return rs;
+        } catch (Exception e) {
+            throw new Exception("Error al listar reservas --> " + e.getMessage());
+        }
+    }
+
+    public int obtenerIdHabitacionPorReserva(int idReserva) throws Exception {
+        strSQL = "SELECT idHabitacion FROM DETALLE_RESERVA WHERE idReserva = " + idReserva;
+        rs = objConectar.ConsultarBD(strSQL);
+        if (rs.next()) {
+            return rs.getInt("idHabitacion");
+        } else {
+            throw new Exception("No se encontró la habitación asociada a la reserva con ID " + idReserva);
+        }
+    }
+
+    public void registrarCheckIn(int idEmpleado, int idHabitacion, int idReserva, java.sql.Date fechaLlegada, java.sql.Time horaLlegada) throws Exception {
+        try {
+            objConectar.conectar();
+            con = objConectar.getCon();
+            con.setAutoCommit(false);
+            sent = con.createStatement();
+
+            strSQL = "INSERT INTO \"CHECK-IN\" (idEmpleado, idHabitacion, idReserva, fechaLlegada, horaLlegada) "
+                    + "VALUES (" + idEmpleado + ", " + idHabitacion + ", " + idReserva + ", '" + fechaLlegada + "', '" + horaLlegada + "')";
+
+            sent.executeUpdate(strSQL);
+            con.commit();
+        } catch (Exception e) {
+            con.rollback();
+            throw new Exception("Error al registrar el Check-In: " + e.getMessage());
+        } finally {
+            objConectar.desconectar();
+        }
+    }
+
+    public int obtenerIdCheckInPorReserva(int idReserva) throws Exception {
+        strSQL = "SELECT idCheckIn FROM \"CHECK-IN\" WHERE idReserva = " + idReserva;
+        rs = objConectar.ConsultarBD(strSQL);
+        if (rs.next()) {
+            return rs.getInt("idCheckIn");
+        } else {
+            throw new Exception("No se encontró Check-In asociado a la reserva con ID " + idReserva);
+        }
+    }
+
+    public void registrarCheckOut(int idCheckIn, int idEmpleado, java.sql.Date fechaSalida, java.sql.Time horaSalida) throws Exception {
+        try {
+            objConectar.conectar();
+            con = objConectar.getCon();
+            con.setAutoCommit(false);
+            sent = con.createStatement();
+
+            strSQL = "INSERT INTO \"CHECK-OUT\" (idCheckIn, idEmpleado, fechaSalida, horaSalida) "
+                    + "VALUES (" + idCheckIn + ", " + idEmpleado + ", '" + fechaSalida + "', '" + horaSalida + "')";
+
+            sent.executeUpdate(strSQL);
+            con.commit();
+        } catch (Exception e) {
+            con.rollback();
+            throw new Exception("Error al registrar el Check-Out: " + e.getMessage());
+        } finally {
+            objConectar.desconectar();
+        }
+    }
+
     public ResultSet filtrarChecksIn(String dni) throws Exception {
         // IMPORTANTE: escapamos comillas simples para evitar errores básicos
         dni = dni.replace("'", "''");
@@ -162,4 +242,5 @@ public class clsReserva {
             throw new Exception("Error al filtrar checks-in --> " + e.getMessage());
         }
     }
+
 }
