@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="RptN_Titulos" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ab951a85-ab48-4633-b970-9f19c56bfa0f">
+	<property name="ireport.zoom" value="1.610510000000001"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="FECHA_INICIO" class="java.sql.Timestamp">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="FECHA_FIN" class="java.sql.Timestamp">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT
+    s.nombreservicio AS "Nombre del Servicio",
+    SUM(dc.costototalservicio) AS "Ingresos Generados",
+    SUM(dc.cantidad) AS "Cantidad de Unidades Vendidas",
+    MIN(cv.fechahoracomprobante) AS "Primera Fecha de Venta",
+    MAX(cv.fechahoracomprobante) AS "Última Fecha de Venta"
+FROM
+    public.servicio s
+JOIN
+    public.detalle_consumo dc ON s.idservicio = dc.idservicio
+JOIN
+    public."CHECK-IN" ci ON dc.idcheckin = ci.idcheckin
+JOIN
+    public."CHECK-OUT" co ON ci.idcheckin = co.idcheckin
+JOIN
+    public.comprobante_venta cv ON co.idcheckout = cv.idcheckout
+WHERE
+    cv.fechahoracomprobante >= $P{FECHA_INICIO}::timestamp
+    AND cv.fechahoracomprobante < ($P{FECHA_FIN}::timestamp + INTERVAL '1 day')
+GROUP BY
+    s.nombreservicio
+ORDER BY
+    "Ingresos Generados" DESC;]]>
+	</queryString>
+	<field name="Nombre del Servicio" class="java.lang.String"/>
+	<field name="Ingresos Generados" class="java.math.BigDecimal"/>
+	<field name="Cantidad de Unidades Vendidas" class="java.lang.Long"/>
+	<field name="Primera Fecha de Venta" class="java.sql.Timestamp"/>
+	<field name="Última Fecha de Venta" class="java.sql.Timestamp"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="86" splitType="Stretch">
+			<textField>
+				<reportElement x="32" y="43" width="256" height="33" uuid="cab01bd4-6092-4b1b-9d90-214f9deb049a"/>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="20" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Detalles de servicios"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="0" width="556" height="32" uuid="8591c117-625e-4fe0-a6a2-3991bab007fd"/>
+				<textElement>
+					<font fontName="Impact" size="20" isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[Reporte Informe Detallado de Ingresos por Servicios Vendidos]]></text>
+			</staticText>
+			<line>
+				<reportElement x="1" y="28" width="554" height="1" uuid="f9ebbca7-c8d6-4d2b-9f4e-2cc940f66721"/>
+			</line>
+			<textField>
+				<reportElement x="311" y="45" width="100" height="20" uuid="0fd0b873-45ad-4210-825a-5aaa4f9c8c1e"/>
+				<textFieldExpression><![CDATA[$P{FECHA_INICIO}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="441" y="45" width="100" height="20" uuid="72eb1136-675d-482f-9a64-4e7d7ddcc774"/>
+				<textFieldExpression><![CDATA[$P{FECHA_FIN}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="78" width="556" height="1" uuid="e3e5eab6-cf1a-41ad-b5e0-9bc425341eb0"/>
+			</line>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="18" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="54" splitType="Stretch">
+			<staticText>
+				<reportElement x="1" y="11" width="111" height="31" uuid="677deaf6-dc29-4de9-8002-f5f421974e63"/>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nombre del servicio]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="124" y="21" width="124" height="21" uuid="8dc7dc50-9428-40a3-87ce-762afe518405"/>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Ingresos generados]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="260" y="21" width="65" height="21" uuid="831149a6-4b96-42a1-84f3-f0764eb50852"/>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cantidad]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="342" y="21" width="88" height="21" uuid="a6e614ff-acc3-4042-8217-e0421201858a"/>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Primera venta]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="441" y="21" width="88" height="21" uuid="5dd2c3b8-847c-45b6-befc-8d890e1f1e6b"/>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Ultima venta venta]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="33" splitType="Stretch">
+			<textField>
+				<reportElement x="1" y="0" width="111" height="20" uuid="c54fef0e-dc22-4081-91f0-3ae8db043980"/>
+				<textFieldExpression><![CDATA[$F{Nombre del Servicio}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="124" y="0" width="90" height="20" uuid="50c30671-42a9-4862-a47e-84b1a1ad7f5f"/>
+				<textFieldExpression><![CDATA[$F{Ingresos Generados}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="260" y="0" width="65" height="20" uuid="9cb1b02b-0627-4b36-9920-8d8a5f7674a4"/>
+				<textFieldExpression><![CDATA[$F{Cantidad de Unidades Vendidas}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="342" y="0" width="88" height="20" uuid="167a8a66-7dea-4851-a6c7-c4b09a432b74"/>
+				<textFieldExpression><![CDATA[$F{Primera Fecha de Venta}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="441" y="0" width="88" height="20" uuid="d81cbf11-b9c0-4d5e-baa3-d64ec4865937"/>
+				<textFieldExpression><![CDATA[$F{Última Fecha de Venta}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="7" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="23" splitType="Stretch">
+			<textField>
+				<reportElement x="1" y="0" width="90" height="20" uuid="9bbecebf-debe-46cb-b765-8f70bed97048"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="441" y="0" width="88" height="20" uuid="60b44b59-311c-4fa5-9fdf-be307a9f9ea1"/>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER} + " de " + $V{PAGE_COUNT}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="4" splitType="Stretch"/>
+	</summary>
+</jasperReport>
