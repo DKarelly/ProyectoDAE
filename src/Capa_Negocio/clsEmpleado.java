@@ -20,6 +20,8 @@ public class clsEmpleado {
 
     public static String nombreEmpleadoActivo;
     public static int idEmpleadoActivo;
+    public static String usuarioEmpleadoActivo;
+    public static String cargoEmpleadoActivo;
 
     public String obtenerNombreUsuario(String usu) throws Exception {
         strSQL = "SELECT nombreempleado || ' ' || apepaternoempleado || ' ' || apematernoempleado AS nombres FROM empleado WHERE usuarioEmpleado = '" + usu + "'";

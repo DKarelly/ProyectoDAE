@@ -90,7 +90,6 @@ public class jdIniciarSesion extends javax.swing.JDialog {
         }
     }
 
-
     private String obtenerRol(int idEmpleado) {
         ResultSet rs = null;
         try {
@@ -313,14 +312,15 @@ public class jdIniciarSesion extends javax.swing.JDialog {
                 }
 
                 // Login exitoso
-//                int tipo = objEmpleado.obtenerCargo(usuario);
-//                cargo = obtenerNombreCargo(tipo);
+//              
                 int idEmpleado = objEmpleado.obtenerID(usuario);
                 cargo = obtenerRol(idEmpleado);
-
                 String nomEmpleado = objEmpleado.obtenerNombreUsuario(usuario);
-                clsEmpleado.nombreEmpleadoActivo = nomEmpleado;
-                clsEmpleado.idEmpleadoActivo = idEmpleado;
+
+                clsEmpleado.nombreEmpleadoActivo = nomEmpleado; //Nombre empleado
+                clsEmpleado.idEmpleadoActivo = idEmpleado; //id empleado
+                clsEmpleado.usuarioEmpleadoActivo = usuario; //nombre usuario
+                clsEmpleado.cargoEmpleadoActivo = cargo; //nombre cargo 
 
                 JOptionPane.showMessageDialog(this,
                         "Bienvenido al sistema, " + nombreUsuario,
