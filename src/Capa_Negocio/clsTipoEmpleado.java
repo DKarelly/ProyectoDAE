@@ -1,8 +1,3 @@
-//
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Capa_Negocio;
 
 import Capa_Datos.clsJDBC;
@@ -19,7 +14,7 @@ public class clsTipoEmpleado {
     ResultSet rs = null;
 
     public ResultSet listarTipoEmpleados() throws Exception {
-        strSQL = "select * from tipo_empleado";
+        strSQL = "select * from tipo_empleado order by idtipoempleado";
 
         try {
             rs = objConectar.ConsultarBD(strSQL);
@@ -30,7 +25,7 @@ public class clsTipoEmpleado {
     }
 
     public Integer obtenerCodigoTipo(String nom) throws Exception {
-        strSQL = "select idTipoEmpleado from TIPO_EMPLEADO where nombreTipoEmp='" + nom + "'";
+        strSQL = "select idTipoEmpleado from TIPO_EMPLEADO where rol='" + nom + "'";
         try {
             rs = objConectar.ConsultarBD(strSQL);
             if (rs.next()) {
@@ -59,7 +54,6 @@ public class clsTipoEmpleado {
 
     public void registrar(int cod, String nom) throws Exception {
         strSQL = "insert into tipo_empleado values(" + cod + ", '" + nom + "')";
-
         try {
             objConectar.ejecutarBD(strSQL);
         } catch (Exception e) {
@@ -88,7 +82,7 @@ public class clsTipoEmpleado {
     }
 
     public int modificar(int cod, String nom) throws Exception {
-        strSQL = "update tipo_empleado set nombreTipoEmp='" + nom + "' where idTipoEmpleado=" + cod;
+        strSQL = "update tipo_empleado set rol='" + nom + "' where idTipoEmpleado=" + cod;
 
         try {
             int rp = objConectar.ejecutarBD(strSQL);
