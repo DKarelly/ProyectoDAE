@@ -117,9 +117,13 @@ public class menuPrincipal extends javax.swing.JFrame {
         jMenu6 = new javax.swing.JMenu();
         jMenuItem3 = new javax.swing.JMenuItem();
         jMenuItem5 = new javax.swing.JMenuItem();
+        jMenuItem4 = new javax.swing.JMenuItem();
         jMenu7 = new javax.swing.JMenu();
         jMenu8 = new javax.swing.JMenu();
         jMenu9 = new javax.swing.JMenu();
+        jMenuItem7 = new javax.swing.JMenuItem();
+        jMenuItem8 = new javax.swing.JMenuItem();
+        jMenuItem9 = new javax.swing.JMenuItem();
         jMenu10 = new javax.swing.JMenu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -422,7 +426,8 @@ public class menuPrincipal extends javax.swing.JFrame {
 
         jMenu6.setText("KARELLY");
 
-        jMenuItem3.setText("Reporte 4");
+        jMenuItem3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/repor1.png"))); // NOI18N
+        jMenuItem3.setText("Reporte de Productividad");
         jMenuItem3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItem3ActionPerformed(evt);
@@ -430,8 +435,23 @@ public class menuPrincipal extends javax.swing.JFrame {
         });
         jMenu6.add(jMenuItem3);
 
-        jMenuItem5.setText("Reporte 5");
+        jMenuItem5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/repor2.png"))); // NOI18N
+        jMenuItem5.setText("Reporte de Clientes Recurrentes");
+        jMenuItem5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItem5ActionPerformed(evt);
+            }
+        });
         jMenu6.add(jMenuItem5);
+
+        jMenuItem4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/repor3.png"))); // NOI18N
+        jMenuItem4.setText("Reporte de Consumo Promedio por Cliente");
+        jMenuItem4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItem4ActionPerformed(evt);
+            }
+        });
+        jMenu6.add(jMenuItem4);
 
         jMenu5.add(jMenu6);
 
@@ -442,6 +462,26 @@ public class menuPrincipal extends javax.swing.JFrame {
         jMenu5.add(jMenu8);
 
         jMenu9.setText("LUIS");
+
+        jMenuItem7.setText("Reporte Análisis de Reservas por Canal");
+        jMenuItem7.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItem7ActionPerformed(evt);
+            }
+        });
+        jMenu9.add(jMenuItem7);
+
+        jMenuItem8.setText("Reporte de Ocupación por fecha y hora");
+        jMenuItem8.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItem8ActionPerformed(evt);
+            }
+        });
+        jMenu9.add(jMenuItem8);
+
+        jMenuItem9.setText("jMenuItem9");
+        jMenu9.add(jMenuItem9);
+
         jMenu5.add(jMenu9);
 
         jMenu10.setText("MAURICIO");
@@ -601,7 +641,7 @@ public class menuPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_jMenuItem1ActionPerformed
 
     private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
-        rptReporteMauricio obj = new rptReporteMauricio(this, true);
+        jdRepProductividad obj = new jdRepProductividad(this, true);
         obj.setLocationRelativeTo(this);
         obj.setVisible(true);
     }//GEN-LAST:event_jMenuItem3ActionPerformed
@@ -620,6 +660,30 @@ public class menuPrincipal extends javax.swing.JFrame {
         objIniciar.setLocationRelativeTo(this);
         objIniciar.setVisible(true);
     }//GEN-LAST:event_mnuCambiarUsuarioActionPerformed
+
+    private void jMenuItem5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem5ActionPerformed
+        jdRepClientesRecurrentes obj = new jdRepClientesRecurrentes(this, true);
+        obj.setLocationRelativeTo(this);
+        obj.setVisible(true);
+    }//GEN-LAST:event_jMenuItem5ActionPerformed
+
+    private void jMenuItem4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem4ActionPerformed
+        jdRepConsumoPromedioCliente obj = new jdRepConsumoPromedioCliente(this, true);
+        obj.setLocationRelativeTo(this);
+        obj.setVisible(true);
+    }//GEN-LAST:event_jMenuItem4ActionPerformed
+
+    private void jMenuItem7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem7ActionPerformed
+        jdReporteAnalisisReservaPorCanas obj = new jdReporteAnalisisReservaPorCanas(this, true);
+        obj.setLocationRelativeTo(this);
+        obj.setVisible(true);
+    }//GEN-LAST:event_jMenuItem7ActionPerformed
+
+    private void jMenuItem8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem8ActionPerformed
+        jdRepOcupaciones obj = new jdRepOcupaciones(this, true);
+        obj.setLocationRelativeTo(this);
+        obj.setVisible(true);
+    }//GEN-LAST:event_jMenuItem8ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -649,8 +713,12 @@ public class menuPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JMenuItem jMenuItem3;
+    private javax.swing.JMenuItem jMenuItem4;
     private javax.swing.JMenuItem jMenuItem5;
     private javax.swing.JMenuItem jMenuItem6;
+    private javax.swing.JMenuItem jMenuItem7;
+    private javax.swing.JMenuItem jMenuItem8;
+    private javax.swing.JMenuItem jMenuItem9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     public static javax.swing.JLabel lblCargo;
