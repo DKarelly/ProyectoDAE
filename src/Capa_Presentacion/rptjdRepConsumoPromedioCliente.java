@@ -16,12 +16,12 @@ import net.sf.jasperreports.swing.JRViewer;
  *
  * @author Karelly Garcia
  */
-public class jdRepConsumoPromedioCliente extends javax.swing.JDialog {
+public class rptjdRepConsumoPromedioCliente extends javax.swing.JDialog {
 
     /**
      * Creates new form jdRepConsumoPromedioCliente
      */
-    public jdRepConsumoPromedioCliente(java.awt.Frame parent, boolean modal) {
+    public rptjdRepConsumoPromedioCliente(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
         this.vistaReporte.setVisible(false);

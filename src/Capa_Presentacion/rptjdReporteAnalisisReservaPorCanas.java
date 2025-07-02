@@ -16,12 +16,12 @@ import net.sf.jasperreports.swing.JRViewer;
  *
  * @author Karelly Garcia
  */
-public class jdReporteAnalisisReservaPorCanas extends javax.swing.JDialog {
+public class rptjdReporteAnalisisReservaPorCanas extends javax.swing.JDialog {
 
     /**
      * Creates new form jdReporteAnalisisReservaPorCanas
      */
-    public jdReporteAnalisisReservaPorCanas(java.awt.Frame parent, boolean modal) {
+    public rptjdReporteAnalisisReservaPorCanas(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
         this.vistaReporte.setVisible(false);
