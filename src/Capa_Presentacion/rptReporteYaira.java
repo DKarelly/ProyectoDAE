@@ -9,7 +9,6 @@ import java.awt.BorderLayout;
 import java.awt.Container;
 import java.awt.Graphics;
 import java.awt.Image;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import javax.swing.ImageIcon;
@@ -21,12 +20,12 @@ import net.sf.jasperreports.swing.JRViewer;
  *
  * @author LOQ
  */
-public class ReporteYaira2 extends javax.swing.JDialog {
+public class rptReporteYaira extends javax.swing.JDialog {
 
     /**
      * Creates new form ReporteYaira
      */
-    public ReporteYaira2(java.awt.Frame parent, boolean modal) {
+    public rptReporteYaira(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
         FondoPanel fondo = new FondoPanel();  // Crear el fondo
@@ -35,7 +34,6 @@ public class ReporteYaira2 extends javax.swing.JDialog {
         pnlFondo.revalidate();  // Refresca el panel
         pnlFondo.repaint();     // Fuerza la actualización del fondo
         this.vistaReporte.setVisible(false);
-        txtNroDoc.requestFocus();
     }
 
     public class FondoPanel extends JPanel {
@@ -68,25 +66,23 @@ public class ReporteYaira2 extends javax.swing.JDialog {
         jLabel9 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
+        jMes = new com.toedter.calendar.JMonthChooser();
         jLabel2 = new javax.swing.JLabel();
+        jAño = new com.toedter.calendar.JYearChooser();
         btnVerReporte = new javax.swing.JButton();
-        txtNroDoc = new javax.swing.JTextField();
-        jdcInicio = new com.toedter.calendar.JDateChooser();
-        jLabel3 = new javax.swing.JLabel();
-        jdcFin = new com.toedter.calendar.JDateChooser();
         vistaReporte = new javax.swing.JDesktopPane();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel9.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 36)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel9.setText("Reporte 3");
+        jLabel9.setText("Reporte 2");
 
         jPanel1.setBackground(new java.awt.Color(241, 245, 247));
 
-        jLabel1.setText("N° documento:");
+        jLabel1.setText("Mes:");
 
-        jLabel2.setText("Fecha de inicio:");
+        jLabel2.setText("Año:");
 
         btnVerReporte.setBackground(new java.awt.Color(161, 193, 210));
         btnVerReporte.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
@@ -98,59 +94,35 @@ public class ReporteYaira2 extends javax.swing.JDialog {
             }
         });
 
-        jLabel3.setText("Fecha de fin:");
-
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(44, 44, 44)
-                .addComponent(jLabel1)
+                .addGap(46, 46, 46)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(txtNroDoc, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(30, 30, 30)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel2)
-                        .addGap(18, 18, 18))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel3)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jdcInicio, javax.swing.GroupLayout.DEFAULT_SIZE, 126, Short.MAX_VALUE)
-                    .addComponent(jdcFin, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(30, 30, 30)
+                .addComponent(jMes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(54, 54, 54)
+                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jAño, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(56, 56, 56)
                 .addComponent(btnVerReporte)
-                .addGap(32, 32, 32))
+                .addContainerGap(73, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jdcInicio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(1, 1, 1)
+                .addGap(17, 17, 17)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(btnVerReporte)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(jAño, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jMes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel1)
                         .addComponent(jLabel2)))
-                .addGap(14, 14, 14)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel3)
-                        .addGap(0, 7, Short.MAX_VALUE))
-                    .addComponent(jdcFin, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap())
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(btnVerReporte)
-                        .addGap(23, 23, 23))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel1)
-                            .addComponent(txtNroDoc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(25, 25, 25))))
+                .addContainerGap(15, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout vistaReporteLayout = new javax.swing.GroupLayout(vistaReporte);
@@ -174,7 +146,7 @@ public class ReporteYaira2 extends javax.swing.JDialog {
                     .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 510, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(vistaReporte))
-                .addContainerGap(20, Short.MAX_VALUE))
+                .addContainerGap(21, Short.MAX_VALUE))
         );
         pnlFondoLayout.setVerticalGroup(
             pnlFondoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -185,7 +157,7 @@ public class ReporteYaira2 extends javax.swing.JDialog {
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(vistaReporte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(17, Short.MAX_VALUE))
+                .addContainerGap(20, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -209,38 +181,20 @@ public class ReporteYaira2 extends javax.swing.JDialog {
             Container contenedor = this.vistaReporte;
             contenedor.setLayout(new BorderLayout());
 
-            // Obtener documento ingresado (DNI o RUC)
-            String documento = txtNroDoc.getText().trim(); // Asumiendo que tienes un JTextField llamado txtDocumento
-
-            if (documento.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Debe ingresar el DNI o RUC del cliente.");
-                return;
-            }
-
-            // Obtener fechas del JDateChooser
-            Date fechaInicio = jdcInicio.getDate();  // Asumiendo que tienes un JDateChooser llamado jdcInicio
-            Date fechaFin = jdcFin.getDate();        // Y otro llamado jdcFin
-
-            if (fechaInicio == null || fechaFin == null) {
-                JOptionPane.showMessageDialog(this, "Debe seleccionar el rango de fechas.");
-                return;
-            }
-
-            // Convertir a java.sql.Date
-            java.sql.Date fechaIniSql = new java.sql.Date(fechaInicio.getTime());
-            java.sql.Date fechaFinSql = new java.sql.Date(fechaFin.getTime());
+            // Obtener el mes (¡recordar que JMonthChooser va de 0 a 11!)
+            int mes = jMes.getMonth() + 1;
+            int anio = jAño.getYear();
 
             // Crear mapa de parámetros
             Map<String, Object> parametros = new HashMap<>();
-            parametros.put("parDocumento", documento);
-            parametros.put("parFechaInicio", fechaIniSql);
-            parametros.put("parFechaFin", fechaFinSql);
+            parametros.put("parMes", mes);
+            parametros.put("parAño", anio);
 
             // Cargar el reporte
-            JRViewer objReporte = new clsReporte().reporteInterno("reporteYaira2.jasper", parametros);
+            JRViewer objReporte = new clsReporte().reporteInterno("reporteYaira.jasper", parametros);
 
             // Mostrar el reporte
-            contenedor.removeAll();
+            contenedor.removeAll(); // limpia panel
             contenedor.add(objReporte, BorderLayout.CENTER);
             contenedor.revalidate();
             contenedor.repaint();
@@ -259,15 +213,13 @@ public class ReporteYaira2 extends javax.swing.JDialog {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnVerReporte;
+    private com.toedter.calendar.JYearChooser jAño;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel9;
+    private com.toedter.calendar.JMonthChooser jMes;
     private javax.swing.JPanel jPanel1;
-    private com.toedter.calendar.JDateChooser jdcFin;
-    private com.toedter.calendar.JDateChooser jdcInicio;
     private javax.swing.JPanel pnlFondo;
-    private javax.swing.JTextField txtNroDoc;
     private javax.swing.JDesktopPane vistaReporte;
     // End of variables declaration//GEN-END:variables
 }

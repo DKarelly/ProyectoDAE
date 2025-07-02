@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
- */
+
 package Capa_Presentacion;
 
 import Capa_Negocio.clsCliente;
@@ -18,15 +15,12 @@ import javax.swing.table.DefaultTableModel;
  *
  * @author LOQ
  */
-public class jdAñadirCliente2 extends javax.swing.JDialog {
+public class jdAñadirCliente1 extends javax.swing.JDialog {
 
-    /**
-     * Creates new form jdAñadirCliente
-     */
     clsCliente objCliente = new clsCliente();
-    private jdCheckin_out formularioPrincipal;
+    private jdCheck_in_out formularioPrincipal;
 
-    public jdAñadirCliente2(java.awt.Frame parent, boolean modal) {
+    public jdAñadirCliente1(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
         FondoPanel fondo = new FondoPanel();  // Crear el fondo
@@ -42,7 +36,7 @@ public class jdAñadirCliente2 extends javax.swing.JDialog {
 
     }
 
-    public void setFormularioPrincipal(jdCheckin_out form) {
+     public void setFormularioPrincipal(jdCheck_in_out form) {
         this.formularioPrincipal = form;
     }
 
@@ -80,7 +74,7 @@ public class jdAñadirCliente2 extends javax.swing.JDialog {
         boolean esNatural = rbNatural.isSelected();
 
         try {
-            rs = objCliente.filtrarClientes2(filtroNombre, filtroNroDoc, esNatural);
+            rs = objCliente.filtrarClientes(filtroNombre, filtroNroDoc, esNatural);
 
             while (rs.next()) {
                 String tipoPersona = esNatural ? "Natural" : "Jurídica";

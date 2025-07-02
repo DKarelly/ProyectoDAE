@@ -333,6 +333,11 @@ public class jdManServicio extends javax.swing.JDialog {
 
         jPanel2.setBackground(new java.awt.Color(241, 245, 247));
 
+        tblServicio.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblServicioMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(tblServicio);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -508,6 +513,12 @@ public class jdManServicio extends javax.swing.JDialog {
         // TODO add your handling code here:
         dispose();
     }//GEN-LAST:event_btnSalirActionPerformed
+
+    private void tblServicioMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblServicioMouseClicked
+        // TODO add your handling code here:
+        txtCodigo.setText(String.valueOf(tblServicio.getValueAt(tblServicio.getSelectedRow(), 0)));
+        btnBuscarActionPerformed(null);
+    }//GEN-LAST:event_tblServicioMouseClicked
 
     /**
      * @param args the command line arguments

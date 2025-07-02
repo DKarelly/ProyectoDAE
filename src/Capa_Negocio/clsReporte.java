@@ -19,7 +19,8 @@ public class clsReporte {
             clsJDBC objConexion = new clsJDBC();
             objConexion.conectar();
             JasperPrint reporte
-                    = JasperFillManager.fillReport(this.RUTA_REPORTES + archivoReporte, parametros,
+                    = JasperFillManager.fillReport(this.RUTA_REPORTES + archivoReporte,
+                            parametros,
                             objConexion.getCon()
                     );
             JRViewer visor = new JRViewer(reporte);
@@ -27,7 +28,23 @@ public class clsReporte {
         } catch (JRException e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
             System.out.println(e.getMessage());
+        }
+        return null;
+    }
 
+    public JasperPrint reporteExterno(String archivoReporte, Map<String, Object> parametros) throws Exception {
+        try {
+            clsJDBC objConexion = new clsJDBC();
+            objConexion.conectar();
+            JasperPrint reporte
+                    = JasperFillManager.fillReport(this.RUTA_REPORTES + archivoReporte,
+                            parametros,
+                            objConexion.getCon()
+                    );
+            return reporte;
+        } catch (JRException e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
+            System.out.println(e.getMessage());
         }
         return null;
     }

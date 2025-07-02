@@ -23,7 +23,7 @@ public class jdIniciarSesion extends javax.swing.JDialog {
     public String cargo;
     public String usuario;
     public String contrasena;
-    private menuFake menuRef;
+    private menuPrincipal menuRef;
 
     /**
      * Creates new form jdIniciarSesion
@@ -32,7 +32,7 @@ public class jdIniciarSesion extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         setTitle("Menú - Inicio de Sesión");
-        this.menuRef = (menuFake) parent;
+        this.menuRef = (menuPrincipal) parent;
         FondoPanel fondo = new FondoPanel();  // Crear el fondo
         pnlFondo.setLayout(new BorderLayout());  // Mantén el layout que necesites
         pnlFondo.add(fondo, BorderLayout.CENTER);  // Agregar el panel de fondo dentro del panel diseñado
@@ -268,7 +268,7 @@ public class jdIniciarSesion extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
-        System.exit(0);
+        dispose();
     }//GEN-LAST:event_btnCancelarActionPerformed
 
     private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
@@ -327,7 +327,7 @@ public class jdIniciarSesion extends javax.swing.JDialog {
                         "Bienvenido", JOptionPane.INFORMATION_MESSAGE);
 
                 // Crear y mostrar el menú principal
-                menuFake menuPrincipal = new menuFake();
+                menuPrincipal menuPrincipal = new menuPrincipal();
                 menuPrincipal.setVisible(true);
                 menuPrincipal.setLocationRelativeTo(null);
 

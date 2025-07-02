@@ -19,12 +19,12 @@ import net.sf.jasperreports.swing.JRViewer;
  *
  * @author Leonardo Guzmán
  */
-public class ReporteJasson extends javax.swing.JDialog {
+public class rptReporteJasson extends javax.swing.JDialog {
 
     /**
      * Creates new form RptN_Titulos
      */
-    public ReporteJasson(java.awt.Frame parent, boolean modal) {
+    public rptReporteJasson(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
     }

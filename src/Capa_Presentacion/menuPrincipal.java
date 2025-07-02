@@ -19,12 +19,12 @@ import java.awt.BorderLayout;
  *
  * @author LOQ
  */
-public class menuFake extends javax.swing.JFrame {
+public class menuPrincipal extends javax.swing.JFrame {
 
     /**
      * Creates new form menuFake2
      */
-    public menuFake() {
+    public menuPrincipal() {
         initComponents();
         setExtendedState(MAXIMIZED_BOTH);
         FondoPanel fondo = new FondoPanel();  // Crear el fondo
@@ -110,11 +110,17 @@ public class menuFake extends javax.swing.JFrame {
         jMenuItem6 = new javax.swing.JMenuItem();
         jMenuConsumo = new javax.swing.JMenuItem();
         jMenu5 = new javax.swing.JMenu();
+        jMenu3 = new javax.swing.JMenu();
         jMenuItem1 = new javax.swing.JMenuItem();
         jMenuItem2 = new javax.swing.JMenuItem();
         reporte4 = new javax.swing.JMenuItem();
+        jMenu6 = new javax.swing.JMenu();
         jMenuItem3 = new javax.swing.JMenuItem();
         jMenuItem5 = new javax.swing.JMenuItem();
+        jMenu7 = new javax.swing.JMenu();
+        jMenu8 = new javax.swing.JMenu();
+        jMenu9 = new javax.swing.JMenu();
+        jMenu10 = new javax.swing.JMenu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         addWindowListener(new java.awt.event.WindowAdapter() {
@@ -264,6 +270,11 @@ public class menuFake extends javax.swing.JFrame {
         mnuCambiarUsuario.setFont(new java.awt.Font("Nirmala UI Semilight", 0, 14)); // NOI18N
         mnuCambiarUsuario.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/cambiar_peque.png"))); // NOI18N
         mnuCambiarUsuario.setText("Cambiar Usuario");
+        mnuCambiarUsuario.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                mnuCambiarUsuarioActionPerformed(evt);
+            }
+        });
         jMenu1.add(mnuCambiarUsuario);
 
         mnuCambiarContraseña.setFont(new java.awt.Font("Nirmala UI Semilight", 0, 14)); // NOI18N
@@ -344,6 +355,7 @@ public class menuFake extends javax.swing.JFrame {
 
         jMenu4.setText("Transacciones");
 
+        mnuReserva.setFont(new java.awt.Font("Nirmala UI Semilight", 0, 14)); // NOI18N
         mnuReserva.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/reserva.png"))); // NOI18N
         mnuReserva.setText("Reserva");
         mnuReserva.addActionListener(new java.awt.event.ActionListener() {
@@ -353,6 +365,7 @@ public class menuFake extends javax.swing.JFrame {
         });
         jMenu4.add(mnuReserva);
 
+        jMenuItem6.setFont(new java.awt.Font("Nirmala UI Semilight", 0, 14)); // NOI18N
         jMenuItem6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/evaluacion.png"))); // NOI18N
         jMenuItem6.setText("Check in - Check out");
         jMenuItem6.addActionListener(new java.awt.event.ActionListener() {
@@ -362,6 +375,7 @@ public class menuFake extends javax.swing.JFrame {
         });
         jMenu4.add(jMenuItem6);
 
+        jMenuConsumo.setFont(new java.awt.Font("Nirmala UI Semilight", 0, 14)); // NOI18N
         jMenuConsumo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/consumismo.png"))); // NOI18N
         jMenuConsumo.setText("Consumo");
         jMenuConsumo.addActionListener(new java.awt.event.ActionListener() {
@@ -375,6 +389,8 @@ public class menuFake extends javax.swing.JFrame {
 
         jMenu5.setText("Reportes");
 
+        jMenu3.setText("YAIRA");
+
         jMenuItem1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/historial-de-transacciones.png"))); // NOI18N
         jMenuItem1.setText("Reporte 1");
         jMenuItem1.addActionListener(new java.awt.event.ActionListener() {
@@ -382,7 +398,7 @@ public class menuFake extends javax.swing.JFrame {
                 jMenuItem1ActionPerformed(evt);
             }
         });
-        jMenu5.add(jMenuItem1);
+        jMenu3.add(jMenuItem1);
 
         jMenuItem2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/arte-digital.png"))); // NOI18N
         jMenuItem2.setText("Reporte 2");
@@ -391,7 +407,7 @@ public class menuFake extends javax.swing.JFrame {
                 jMenuItem2ActionPerformed(evt);
             }
         });
-        jMenu5.add(jMenuItem2);
+        jMenu3.add(jMenuItem2);
 
         reporte4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/check_14412118.png"))); // NOI18N
         reporte4.setText("Reporte 3");
@@ -400,7 +416,11 @@ public class menuFake extends javax.swing.JFrame {
                 reporte4ActionPerformed(evt);
             }
         });
-        jMenu5.add(reporte4);
+        jMenu3.add(reporte4);
+
+        jMenu5.add(jMenu3);
+
+        jMenu6.setText("KARELLY");
 
         jMenuItem3.setText("Reporte 4");
         jMenuItem3.addActionListener(new java.awt.event.ActionListener() {
@@ -408,10 +428,24 @@ public class menuFake extends javax.swing.JFrame {
                 jMenuItem3ActionPerformed(evt);
             }
         });
-        jMenu5.add(jMenuItem3);
+        jMenu6.add(jMenuItem3);
 
         jMenuItem5.setText("Reporte 5");
-        jMenu5.add(jMenuItem5);
+        jMenu6.add(jMenuItem5);
+
+        jMenu5.add(jMenu6);
+
+        jMenu7.setText("JASSON");
+        jMenu5.add(jMenu7);
+
+        jMenu8.setText("GABRIEL");
+        jMenu5.add(jMenu8);
+
+        jMenu9.setText("LUIS");
+        jMenu5.add(jMenu9);
+
+        jMenu10.setText("MAURICIO");
+        jMenu5.add(jMenu10);
 
         jMenuBar1.add(jMenu5);
 
@@ -547,37 +581,45 @@ public class menuFake extends javax.swing.JFrame {
 
     private void jMenuItem2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem2ActionPerformed
         // TODO add your handling code here:
-       ReporteYaira obj = new ReporteYaira(this, true);
+       rptReporteYaira obj = new rptReporteYaira(this, true);
        obj.setLocationRelativeTo(this);
         obj.setVisible(true);
     }//GEN-LAST:event_jMenuItem2ActionPerformed
 
     private void jMenuItem6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem6ActionPerformed
         // TODO add your handling code here:
-        jdCheckin_out obj = new jdCheckin_out(this, true);
+        jdCheck_in_out obj = new jdCheck_in_out(this, true);
         obj.setLocationRelativeTo(this);
         obj.setVisible(true);
     }//GEN-LAST:event_jMenuItem6ActionPerformed
 
     private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
         // TODO add your handling code here:
-        ReporteGabo obj = new ReporteGabo(this, true);
+        rptReporteGabo obj = new rptReporteGabo(this, true);
         obj.setLocationRelativeTo(this);
         obj.setVisible(true);
     }//GEN-LAST:event_jMenuItem1ActionPerformed
 
     private void jMenuItem3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem3ActionPerformed
-        ReporteMauricio obj = new ReporteMauricio(this, true);
+        rptReporteMauricio obj = new rptReporteMauricio(this, true);
         obj.setLocationRelativeTo(this);
         obj.setVisible(true);
     }//GEN-LAST:event_jMenuItem3ActionPerformed
 
     private void reporte4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_reporte4ActionPerformed
         // TODO add your handling code here:
-        ReporteYaira2 obj = new ReporteYaira2(this, true);
+        rptReporteYaira2 obj = new rptReporteYaira2(this, true);
        obj.setLocationRelativeTo(this);
         obj.setVisible(true);
     }//GEN-LAST:event_reporte4ActionPerformed
+
+    private void mnuCambiarUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mnuCambiarUsuarioActionPerformed
+        // TODO add your handling code here:
+        dispose();
+        jdIniciarSesion objIniciar = new jdIniciarSesion(this, true);
+        objIniciar.setLocationRelativeTo(this);
+        objIniciar.setVisible(true);
+    }//GEN-LAST:event_mnuCambiarUsuarioActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -593,9 +635,15 @@ public class menuFake extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenu jMenu10;
     private javax.swing.JMenu jMenu2;
+    private javax.swing.JMenu jMenu3;
     private javax.swing.JMenu jMenu4;
     private javax.swing.JMenu jMenu5;
+    private javax.swing.JMenu jMenu6;
+    private javax.swing.JMenu jMenu7;
+    private javax.swing.JMenu jMenu8;
+    private javax.swing.JMenu jMenu9;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuConsumo;
     private javax.swing.JMenuItem jMenuItem1;

@@ -27,17 +27,17 @@ import javax.swing.table.DefaultTableModel;
  *
  * @author LOQ
  */
-public class jdCheckin_out extends javax.swing.JDialog {
+public class jdCheck_in_out extends javax.swing.JDialog {
 
     /**
-     * Creates new form jdCheckin_out
+     * Creates new form jdCheck_in_out
      */
     clsReserva objReserva = new clsReserva();
     clsEmpleado objEmpleado = new clsEmpleado();
     SpinnerNumberModel modeloHora = new SpinnerNumberModel(12, 0, 23, 1);
     clsHabitacion objHab = new clsHabitacion();
 
-    public jdCheckin_out(java.awt.Frame parent, boolean modal) {
+    public jdCheck_in_out(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
         // Agregar listener a la tabla
@@ -467,6 +467,9 @@ public class jdCheckin_out extends javax.swing.JDialog {
 
         jPanel4.setBackground(new java.awt.Color(241, 245, 247));
 
+        jLabel2.setBackground(new java.awt.Color(61, 76, 84));
+        jLabel2.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(61, 76, 84));
         jLabel2.setText("ID Reserva:");
 
         lblIDReserva.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
@@ -598,7 +601,7 @@ public class jdCheckin_out extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void bElegirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bElegirActionPerformed
-        jdAñadirCliente2 ventana = new jdAñadirCliente2(null, true);
+        jdAñadirCliente1 ventana = new jdAñadirCliente1(null, true);
         ventana.setFormularioPrincipal(this);
         ventana.setLocationRelativeTo(this);
         ventana.setVisible(true);
