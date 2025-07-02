@@ -23,7 +23,7 @@ public class clsJDBC {
         this.driver = "org.postgresql.Driver";
         this.url = "jdbc:postgresql://localhost:5432/bd_hotel";
         this.user = "postgres";
-        this.password = "1234"; //no
+        this.password = "160920"; //no
         this.con = null;
         this.sent = null;
     }

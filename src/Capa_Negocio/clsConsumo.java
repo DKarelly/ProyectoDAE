@@ -16,7 +16,7 @@ public class clsConsumo {
     Connection con = null;
     Statement sent;
 
-    public void registrarDetalleConsumo(int idCheckIn, int idEmpleado, Double total, JTable tablaServicios) throws Exception {
+    public void registrarDetalleConsumo(int idCheckIn, int idEmpleado, JTable tablaServicios) throws Exception {
         try {
             objConectar.conectar();
             con = objConectar.getCon();
@@ -27,6 +27,7 @@ public class clsConsumo {
 
             for (int i = 0; i < filas; i++) {
                 int idServicio = Integer.parseInt(tablaServicios.getValueAt(i, 0).toString());
+                Double total = Double.parseDouble(tablaServicios.getValueAt(i, 5).toString());
                 int cantidad = Integer.parseInt(tablaServicios.getValueAt(i, 3).toString());
 
                 strSQL = "INSERT INTO DETALLE_CONSUMO (idEmpleado, idServicio, idCheckIn, cantidad, costoTotalServicio) "

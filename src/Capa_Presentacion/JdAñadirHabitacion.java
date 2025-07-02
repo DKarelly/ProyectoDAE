@@ -13,6 +13,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.table.DefaultTableModel;
 import java.sql.ResultSet;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  *
@@ -82,7 +84,7 @@ public class JdAñadirHabitacion extends javax.swing.JDialog {
                 } else if (estadoLetra.equalsIgnoreCase("L")) {
                     estado = "Limpieza";
                 } else {
-                    estado = "Desconocido";
+                    estado = "Reservada";
                 }
 
                 modelo.addRow(new Object[]{
@@ -287,7 +289,11 @@ public class JdAñadirHabitacion extends javax.swing.JDialog {
             );
 
             if (confirmacion == JOptionPane.YES_OPTION) {
-                formularioPrincipal.agregarHabitacionATabla(id, tipo, precio);
+                try {
+                    formularioPrincipal.agregarHabitacionATabla(id, tipo, precio);
+                } catch (Exception ex) {
+                    Logger.getLogger(JdAñadirHabitacion.class.getName()).log(Level.SEVERE, null, ex);
+                }
                 this.dispose(); // cerrar ventana después de agregar
             }
         }

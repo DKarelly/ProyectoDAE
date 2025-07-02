@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="REPORTE_DIARIO_OPERACIONES" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="e582cb76-ede8-41e9-bc26-c672bd7949e6">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="nombre_cliente" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT
+  c.idcliente,
+  CASE
+    WHEN c.nombrecliente IS NOT NULL THEN
+      c.nombrecliente || ' ' || c.apepaterno || ' ' || c.apematerno
+    ELSE
+      c.nombreempresa
+  END AS nombre_cliente,
+  r.idreserva,
+  r.fecharegistro,
+  dr.idhabitacion,
+  th.nombretipohab,
+  dr.fechareserva,
+  dr.precioporreserva,
+  ci.idcheckin,
+  ci.fechallegada,
+  co.idcheckout,
+  co.fechasalida,
+  s.nombreservicio,
+  dc.cantidad,
+  dc.costototalservicio,
+  cv.costoTotal AS total_facturado,
+  cv.igv,
+  cv.fechahoracomprobante,
+  cv.descripcion AS descripcion_comprobante
+FROM cliente c
+JOIN reserva r ON r.idcliente = c.idcliente
+JOIN detalle_reserva dr ON dr.idreserva = r.idreserva
+JOIN habitacion h ON h.idhabitacion = dr.idhabitacion
+JOIN tipo_habitacion th ON th.idtipohabitacion = h.idtipohabitacion
+LEFT JOIN "CHECK-IN" ci ON ci.idreserva = r.idreserva AND ci.idhabitacion = dr.idhabitacion
+LEFT JOIN "CHECK-OUT" co ON co.idcheckin = ci.idcheckin
+LEFT JOIN detalle_consumo dc ON dc.idcheckin = ci.idcheckin
+LEFT JOIN servicio s ON s.idservicio = dc.idservicio
+LEFT JOIN comprobante_venta cv ON cv.idcheckout = co.idcheckout AND cv.idcliente = c.idcliente
+WHERE
+  (
+    CASE
+      WHEN c.nombrecliente IS NOT NULL THEN
+        c.nombrecliente || ' ' || c.apepaterno || ' ' || c.apematerno
+      ELSE
+        c.nombreempresa
+    END
+  ) ILIKE $P{nombre_cliente}
+ORDER BY r.fecharegistro DESC, dr.fechareserva;
+]]>
+	</queryString>
+	<field name="idcliente" class="java.lang.Integer"/>
+	<field name="nombre_cliente" class="java.lang.String"/>
+	<field name="idreserva" class="java.lang.Integer"/>
+	<field name="fecharegistro" class="java.sql.Date"/>
+	<field name="idhabitacion" class="java.lang.Integer"/>
+	<field name="nombretipohab" class="java.lang.String"/>
+	<field name="fechareserva" class="java.sql.Date"/>
+	<field name="precioporreserva" class="java.math.BigDecimal"/>
+	<field name="idcheckin" class="java.lang.Integer"/>
+	<field name="fechallegada" class="java.sql.Date"/>
+	<field name="idcheckout" class="java.lang.Integer"/>
+	<field name="fechasalida" class="java.sql.Date"/>
+	<field name="nombreservicio" class="java.lang.String"/>
+	<field name="cantidad" class="java.lang.Integer"/>
+	<field name="costototalservicio" class="java.math.BigDecimal"/>
+	<field name="total_facturado" class="java.math.BigDecimal"/>
+	<field name="igv" class="java.math.BigDecimal"/>
+	<field name="fechahoracomprobante" class="java.sql.Timestamp"/>
+	<field name="descripcion_comprobante" class="java.lang.String"/>
+	<group name="Cliente">
+		<groupExpression><![CDATA[$F{nombre_cliente}]]></groupExpression>
+		<groupHeader>
+			<band height="33">
+				<staticText>
+					<reportElement x="119" y="19" width="23" height="14" forecolor="#000000" uuid="00183f90-e4f2-4a7c-8b4a-e8479e98e56f"/>
+					<textElement textAlignment="Center">
+						<font fontName="Century Gothic" size="10" isBold="true" isUnderline="false"/>
+					</textElement>
+					<text><![CDATA[ID]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="235" y="19" width="83" height="14" forecolor="#000000" uuid="0d3f5b7b-7f5b-42de-8acc-7945bbf64038"/>
+					<textElement textAlignment="Center">
+						<font fontName="Century Gothic" size="10" isBold="true" isUnderline="false"/>
+					</textElement>
+					<text><![CDATA[Tipo Habitacion]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="447" y="19" width="65" height="14" forecolor="#000000" uuid="b3c82c87-86cf-4025-9c11-730754203c3f"/>
+					<textElement textAlignment="Center">
+						<font fontName="Century Gothic" size="10" isBold="true" isUnderline="false"/>
+					</textElement>
+					<text><![CDATA[Costo Total]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="0" y="19" width="36" height="14" forecolor="#000000" uuid="afe29ba1-2beb-4c4b-80b1-99c737b10894"/>
+					<textElement textAlignment="Center">
+						<font fontName="Century Gothic" size="10" isBold="true" isUnderline="false"/>
+					</textElement>
+					<text><![CDATA[Fecha]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="347" y="19" width="51" height="14" forecolor="#000000" uuid="9b5b9227-a77a-4c6f-bca4-c89807728b8a"/>
+					<textElement textAlignment="Center">
+						<font fontName="Century Gothic" size="10" isBold="true" isUnderline="false"/>
+					</textElement>
+					<text><![CDATA[Servicios]]></text>
+				</staticText>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="1"/>
+		</groupFooter>
+	</group>
+	<group name="Reservas">
+		<groupExpression><![CDATA[$F{idreserva}]]></groupExpression>
+		<groupHeader>
+			<band height="9"/>
+		</groupHeader>
+		<groupFooter>
+			<band/>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="61" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="20" width="555" height="36" uuid="a70c3b99-a2fd-48f5-868c-2005c55b3868"/>
+				<textElement textAlignment="Center">
+					<font fontName="Century Gothic" size="24" isBold="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[REPORTE DE INGRESOS POR CLIENTE]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="17" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="30" splitType="Stretch">
+			<textField>
+				<reportElement x="100" y="3" width="100" height="20" uuid="4596919d-a91a-46d1-bbc3-6996c2e59e60"/>
+				<textFieldExpression><![CDATA[$F{nombre_cliente}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="0" width="75" height="23" forecolor="#000099" uuid="efbacc5c-198c-4642-9c14-1dca2bcde0c3"/>
+				<textElement textAlignment="Center">
+					<font fontName="Century Gothic" size="14" isBold="true" isUnderline="false"/>
+				</textElement>
+				<text><![CDATA[CLIENTE]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="23" splitType="Stretch">
+			<textField>
+				<reportElement x="235" y="0" width="100" height="20" uuid="43252ede-2963-4396-9ecb-c109158971de"/>
+				<textFieldExpression><![CDATA[$F{nombretipohab}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="119" y="0" width="100" height="20" uuid="af35afa3-1765-4504-bd24-518ccbe1c4bd"/>
+				<textFieldExpression><![CDATA[$F{idhabitacion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="457" y="0" width="100" height="20" uuid="9e216af7-8871-4521-879b-b23cfde7c8b8"/>
+				<textFieldExpression><![CDATA[$F{costototalservicio}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="347" y="0" width="100" height="20" uuid="d13824ec-b899-4118-bf30-8ed8383e6068"/>
+				<textFieldExpression><![CDATA[$F{cantidad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="0" width="100" height="20" uuid="a4df3542-ac90-465a-8c66-3bbc58a8c072"/>
+				<textFieldExpression><![CDATA[$F{fechareserva}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

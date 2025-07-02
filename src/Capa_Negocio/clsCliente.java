@@ -255,4 +255,36 @@ public class clsCliente {
         }
     }
 
+    public ResultSet filtrarClientes2(String filtroNombre, String filtroNroDoc, boolean esNatural) throws Exception {
+        String sql;
+
+        if (esNatural) {
+            sql = "SELECT DISTINCT c.idCliente, c.dni, c.nombreCliente, c.apePaterno, c.apeMaterno, "
+                    + "c.telefono, c.correo, td.nombreTipoDoc AS tipoDocumento "
+                    + "FROM CLIENTE c "
+                    + "JOIN TIPO_DOC td ON c.idTipoDocumento = td.idTipoDocumento "
+                    + "JOIN RESERVA r ON c.idCliente = r.idCliente "
+                    + "WHERE c.dni IS NOT NULL "
+                    + "AND (c.nombreCliente ILIKE '%" + filtroNombre + "%' OR '" + filtroNombre + "' = '') "
+                    + "AND (c.dni ILIKE '%" + filtroNroDoc + "%' OR '" + filtroNroDoc + "' = '') "
+                    + "ORDER BY c.idCliente";
+        } else {
+            sql = "SELECT DISTINCT c.idCliente, c.ruc, c.razonSocial, "
+                    + "c.telefono, c.correo, td.nombreTipoDoc AS tipoDocumento "
+                    + "FROM CLIENTE c "
+                    + "JOIN TIPO_DOC td ON c.idTipoDocumento = td.idTipoDocumento "
+                    + "JOIN RESERVA r ON c.idCliente = r.idCliente "
+                    + "WHERE c.ruc IS NOT NULL "
+                    + "AND (c.razonSocial ILIKE '%" + filtroNombre + "%' OR '" + filtroNombre + "' = '') "
+                    + "AND (c.ruc ILIKE '%" + filtroNroDoc + "%' OR '" + filtroNroDoc + "' = '') "
+                    + "ORDER BY c.idCliente";
+        }
+
+        try {
+            return objConectar.ConsultarBD(sql);
+        } catch (Exception e) {
+            throw new Exception("Error al filtrar clientes: " + e.getMessage());
+        }
+    }
+
 }

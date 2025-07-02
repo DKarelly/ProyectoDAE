@@ -1,23 +1,30 @@
 package Capa_Presentacion;
 
 import Capa_Negocio.clsEmpleado;
+import Capa_Negocio.clsHabitacion;
 import Capa_Negocio.clsReserva;
 import java.awt.BorderLayout;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.sql.ResultSet;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Date;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.SpinnerNumberModel;
 import javax.swing.table.DefaultTableModel;
 
 public class jdTransReserva extends javax.swing.JDialog {
 
     clsEmpleado objEmpleado = new clsEmpleado();
     clsReserva objReserva = new clsReserva();
+    clsHabitacion objHab = new clsHabitacion();
+    SpinnerNumberModel modeloSpinner = new SpinnerNumberModel(12, 0, 23, 1);
 
     public jdTransReserva(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
@@ -31,7 +38,7 @@ public class jdTransReserva extends javax.swing.JDialog {
         setTitle("Menú - Transacción Reserva");
         cargarDatosIniciales();
         actualizarTotalHabitaciones();
-
+        spnHoraReserva.setModel(modeloSpinner);
     }
 
     private void listarReservas() {
@@ -44,8 +51,6 @@ public class jdTransReserva extends javax.swing.JDialog {
         modelo.addColumn("Fecha Reserva");
         modelo.addColumn("Hora Reserva");
         modelo.addColumn("Precio Reserva");
-
-        tblReservas.setModel(modelo); // Asegúrate de tener un JTable llamado tblReservas
 
         try {
             rs = objReserva.listarReservas(); // Método que debe devolver los campos necesarios
@@ -117,22 +122,35 @@ public class jdTransReserva extends javax.swing.JDialog {
         actualizarTotalHabitaciones();
     }
 
-    public void agregarHabitacionATabla(int idHabitacion, String tipo, double precio) {
+    public void agregarHabitacionATabla(int idHabitacion, String tipo, double precio) throws Exception {
         DefaultTableModel modelo = (DefaultTableModel) tblDetalles.getModel();
 
-        // Obtener fecha y hora actuales
-        LocalDate fecha = LocalDate.now();
-        LocalTime hora = LocalTime.now().withSecond(0).withNano(0); // sin segundos ni milisegundos
+        // Obtener fecha desde el JDateChooser
+        Date fechaSeleccionada = jcFecha.getDate();
+        if (fechaSeleccionada == null) {
+            JOptionPane.showMessageDialog(this, "Seleccione una fecha de reserva", "Advertencia", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // Formatear fecha a yyyy-MM-dd
+        SimpleDateFormat formatoFecha = new SimpleDateFormat("yyyy-MM-dd");
+        String fechaReserva = formatoFecha.format(fechaSeleccionada);
+
+        // Obtener hora desde el Spinner (0–23)
+        int horaEntera = (int) spnHoraReserva.getValue();
+        String horaReserva = String.format("%02d:00", horaEntera); // convierte a "HH:00"
 
         Object[] fila = {
             idHabitacion,
             tipo,
-            fecha.toString(),
-            hora.toString(),
+            fechaReserva,
+            horaReserva,
             precio
         };
 
         modelo.addRow(fila);
+        objHab.actualizarEstadoHabitacion(idHabitacion, "R"); // después de modelo.addRow(fila)
+
         actualizarTotalHabitaciones();
     }
 
@@ -153,6 +171,7 @@ public class jdTransReserva extends javax.swing.JDialog {
         lblCodigoEmpleado.setText("");
         lblNombresEmpleado.setText("");
         lblCargoEmpleado.setText("");
+        txtTotalPagar.setText("");
 
         // Limpiar combo medio de reserva (si lo usas)
         if (cboMedioReserva != null) {
@@ -169,7 +188,7 @@ public class jdTransReserva extends javax.swing.JDialog {
         cargarDatosIniciales();
     }
 
-    private void quitarHabitacionSeleccionada() {
+    private void quitarHabitacionSeleccionada() throws Exception {
         int filaSeleccionada = tblDetalles.getSelectedRow();
 
         if (filaSeleccionada == -1) {
@@ -184,6 +203,8 @@ public class jdTransReserva extends javax.swing.JDialog {
 
         if (confirmacion == JOptionPane.YES_OPTION) {
             DefaultTableModel modelo = (DefaultTableModel) tblDetalles.getModel();
+            int idHabitacion = (int) tblDetalles.getValueAt(filaSeleccionada, 0);
+            objHab.actualizarEstadoHabitacion(idHabitacion, "D");
             modelo.removeRow(filaSeleccionada);
         }
         actualizarTotalHabitaciones();
@@ -192,6 +213,16 @@ public class jdTransReserva extends javax.swing.JDialog {
     private void actualizarTotalHabitaciones() {
         int totalFilas = tblDetalles.getRowCount();
         txtTotalHabitaciones.setText(String.valueOf(totalFilas));
+
+        DefaultTableModel modelo = (DefaultTableModel) tblDetalles.getModel();
+        double total = 0;
+
+        for (int i = 0; i < modelo.getRowCount(); i++) {
+            double precio = Double.parseDouble(modelo.getValueAt(i, 4).toString()); // Columna de precio
+            total += precio;
+        }
+
+        txtTotalPagar.setText(String.format("S/ %.2f", total));
     }
 
     @SuppressWarnings("unchecked")
@@ -209,7 +240,8 @@ public class jdTransReserva extends javax.swing.JDialog {
         jLabel6 = new javax.swing.JLabel();
         cboMedioReserva = new javax.swing.JComboBox<>();
         jLabel4 = new javax.swing.JLabel();
-        txtPrecioReserva = new javax.swing.JTextField();
+        spnHoraReserva = new javax.swing.JSpinner();
+        jLabel23 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jLabel10 = new javax.swing.JLabel();
@@ -245,16 +277,8 @@ public class jdTransReserva extends javax.swing.JDialog {
         jLabel19 = new javax.swing.JLabel();
         txtTotalHabitaciones = new javax.swing.JTextField();
         btnSalir = new javax.swing.JButton();
-        jPanel7 = new javax.swing.JPanel();
         jLabel20 = new javax.swing.JLabel();
-        jScrollPane3 = new javax.swing.JScrollPane();
-        tblReservas = new javax.swing.JTable();
-        btnAñadir1 = new javax.swing.JButton();
-        btnQuitar1 = new javax.swing.JButton();
-        jLabel21 = new javax.swing.JLabel();
-        spinnerHora = new javax.swing.JSpinner();
-        jLabel22 = new javax.swing.JLabel();
-        jCalendar = new com.toedter.calendar.JDateChooser();
+        txtTotalPagar = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("RESERVA");
@@ -278,9 +302,10 @@ public class jdTransReserva extends javax.swing.JDialog {
         cboMedioReserva.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Correo", "Telefono", "Presencial" }));
 
         jLabel4.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
-        jLabel4.setText("Precio:");
+        jLabel4.setText("Hora:");
 
-        txtPrecioReserva.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jLabel23.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
+        jLabel23.setText(":00");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -301,10 +326,12 @@ public class jdTransReserva extends javax.swing.JDialog {
                         .addComponent(jLabel3)
                         .addGap(18, 18, 18)
                         .addComponent(jcFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(28, 28, 28)
+                        .addGap(42, 42, 42)
                         .addComponent(jLabel4)
-                        .addGap(18, 18, 18)
-                        .addComponent(txtPrecioReserva, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(spnHoraReserva, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel23)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
@@ -322,11 +349,11 @@ public class jdTransReserva extends javax.swing.JDialog {
                         .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jcFecha, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(txtPrecioReserva, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(cboMedioReserva, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(cboMedioReserva, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(spnHoraReserva, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel23, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(20, 20, 20)
                 .addComponent(jLabel6)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -338,7 +365,7 @@ public class jdTransReserva extends javax.swing.JDialog {
 
         jPanel3.setBackground(new java.awt.Color(241, 245, 247));
 
-        jLabel10.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+        jLabel10.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 24)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(61, 76, 84));
         jLabel10.setText("Cliente");
 
@@ -348,7 +375,7 @@ public class jdTransReserva extends javax.swing.JDialog {
         jLabel15.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         jLabel15.setText("Nombre:");
 
-        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/empleadoICON.png"))); // NOI18N
+        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/kyc.png"))); // NOI18N
 
         jLabel8.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         jLabel8.setText("Tipo doc:");
@@ -474,7 +501,7 @@ public class jdTransReserva extends javax.swing.JDialog {
 
         jPanel4.setBackground(new java.awt.Color(241, 245, 247));
 
-        jLabel11.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+        jLabel11.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 24)); // NOI18N
         jLabel11.setForeground(new java.awt.Color(61, 76, 84));
         jLabel11.setText("Empleado");
 
@@ -545,7 +572,7 @@ public class jdTransReserva extends javax.swing.JDialog {
 
         jPanel5.setBackground(new java.awt.Color(241, 245, 247));
 
-        jLabel18.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
+        jLabel18.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 24)); // NOI18N
         jLabel18.setForeground(new java.awt.Color(61, 76, 84));
         jLabel18.setText("Habitaciones");
 
@@ -639,22 +666,31 @@ public class jdTransReserva extends javax.swing.JDialog {
             }
         });
 
+        jLabel20.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
+        jLabel20.setText("Total a pagar:");
+
+        txtTotalPagar.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
         jPanel6.setLayout(jPanel6Layout);
         jPanel6Layout.setHorizontalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel6Layout.createSequentialGroup()
-                .addGap(25, 25, 25)
-                .addComponent(jLabel19)
-                .addGap(31, 31, 31)
-                .addComponent(txtTotalHabitaciones)
-                .addGap(25, 25, 25))
             .addGroup(jPanel6Layout.createSequentialGroup()
                 .addGap(0, 0, Short.MAX_VALUE)
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(btnSalir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnGuardar, javax.swing.GroupLayout.DEFAULT_SIZE, 141, Short.MAX_VALUE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addGap(25, 25, 25)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jLabel20)
+                    .addComponent(jLabel19))
+                .addGap(31, 31, 31)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtTotalHabitaciones)
+                    .addComponent(txtTotalPagar))
+                .addGap(25, 25, 25))
         );
         jPanel6Layout.setVerticalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -663,111 +699,14 @@ public class jdTransReserva extends javax.swing.JDialog {
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtTotalHabitaciones, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(70, 70, 70)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel20, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtTotalPagar, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(27, 27, 27)
                 .addComponent(btnGuardar)
                 .addGap(35, 35, 35)
                 .addComponent(btnSalir)
-                .addGap(20, 20, 20))
-        );
-
-        jPanel7.setBackground(new java.awt.Color(241, 245, 247));
-
-        jLabel20.setFont(new java.awt.Font("Century Gothic", 1, 24)); // NOI18N
-        jLabel20.setForeground(new java.awt.Color(61, 76, 84));
-        jLabel20.setText("Check In / Check Out");
-
-        tblReservas.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-
-            },
-            new String [] {
-
-            }
-        ));
-        jScrollPane3.setViewportView(tblReservas);
-
-        btnAñadir1.setBackground(new java.awt.Color(161, 193, 210));
-        btnAñadir1.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        btnAñadir1.setForeground(new java.awt.Color(255, 255, 255));
-        btnAñadir1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/add.png"))); // NOI18N
-        btnAñadir1.setText("Check In");
-        btnAñadir1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnAñadir1ActionPerformed(evt);
-            }
-        });
-
-        btnQuitar1.setBackground(new java.awt.Color(161, 193, 210));
-        btnQuitar1.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        btnQuitar1.setForeground(new java.awt.Color(255, 255, 255));
-        btnQuitar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/RECURSOS/darBaja.png"))); // NOI18N
-        btnQuitar1.setText("Check Out");
-        btnQuitar1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnQuitar1ActionPerformed(evt);
-            }
-        });
-
-        jLabel21.setBackground(new java.awt.Color(61, 76, 84));
-        jLabel21.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel21.setForeground(new java.awt.Color(61, 76, 84));
-        jLabel21.setText("Hora:");
-
-        jLabel22.setBackground(new java.awt.Color(61, 76, 84));
-        jLabel22.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        jLabel22.setForeground(new java.awt.Color(61, 76, 84));
-        jLabel22.setText("Fecha Registro:");
-
-        javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
-        jPanel7.setLayout(jPanel7Layout);
-        jPanel7Layout.setHorizontalGroup(
-            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel7Layout.createSequentialGroup()
-                        .addComponent(jLabel20, javax.swing.GroupLayout.PREFERRED_SIZE, 282, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap())
-                    .addGroup(jPanel7Layout.createSequentialGroup()
-                        .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 660, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(38, 38, 38)
-                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel7Layout.createSequentialGroup()
-                                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(jLabel22, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(jLabel21, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                .addGap(20, 20, 20)
-                                .addComponent(spinnerHora, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addGroup(jPanel7Layout.createSequentialGroup()
-                                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jCalendar, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGroup(jPanel7Layout.createSequentialGroup()
-                                        .addComponent(btnAñadir1, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(btnQuitar1)))
-                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))))
-        );
-        jPanel7Layout.setVerticalGroup(
-            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addComponent(jLabel20)
-                .addGap(25, 25, 25)
-                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel7Layout.createSequentialGroup()
-                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel21, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(spinnerHora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel22, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jCalendar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(56, 56, 56)
-                        .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(btnAñadir1)
-                            .addComponent(btnQuitar1)))
-                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 189, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(20, 20, 20))
         );
 
@@ -778,21 +717,19 @@ public class jdTransReserva extends javax.swing.JDialog {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(26, 26, 26)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
-                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addGroup(jPanel1Layout.createSequentialGroup()
-                                    .addGap(20, 20, 20)
-                                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 295, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGroup(jPanel1Layout.createSequentialGroup()
-                                    .addGap(18, 18, 18)
-                                    .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-                        .addComponent(jLabel9, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(20, 20, 20)
+                                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 295, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(18, 18, 18)
+                                .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                    .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap(27, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -810,8 +747,6 @@ public class jdTransReserva extends javax.swing.JDialog {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(20, 20, 20)
-                .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(20, 20, 20))
         );
 
@@ -847,8 +782,12 @@ public class jdTransReserva extends javax.swing.JDialog {
     }//GEN-LAST:event_btnNuevo2ActionPerformed
 
     private void btnQuitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarActionPerformed
-        // TODO add your handling code here:
-        quitarHabitacionSeleccionada();
+        try {
+            // TODO add your handling code here:
+            quitarHabitacionSeleccionada();
+        } catch (Exception ex) {
+            Logger.getLogger(jdTransReserva.class.getName()).log(Level.SEVERE, null, ex);
+        }
     }//GEN-LAST:event_btnQuitarActionPerformed
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
@@ -859,23 +798,42 @@ public class jdTransReserva extends javax.swing.JDialog {
                 return;
             }
 
+            // Validar que se haya seleccionado una fecha
+            if (jcFecha.getDate() == null) {
+                JOptionPane.showMessageDialog(this, "Debe seleccionar una fecha de reserva.");
+                return;
+            }
+
             int idCliente = Integer.parseInt(lblCodigoCliente.getText());
             int idEmpleado = Integer.parseInt(lblCodigoEmpleado.getText());
-            String medioReserva = cboMedioReserva.getSelectedItem().toString(); // Asegúrate de tener un combo
+            String medioReserva = cboMedioReserva.getSelectedItem().toString();
 
-            // 2. Registrar RESERVA
-            objReserva.registrarReserva(idCliente, idEmpleado, medioReserva);
+            // 2. Obtener fecha seleccionada
+            Date fechaSeleccionada = jcFecha.getDate();
+            SimpleDateFormat formatoFecha = new SimpleDateFormat("yyyy-MM-dd");
+            String fecha = formatoFecha.format(fechaSeleccionada);
 
-            // 3. Obtener ID de la reserva recién generada
-            int idReserva = objReserva.obtenerUltimoIdReserva(); // crea este método si no existe aún
+            // 3. Obtener hora seleccionada
+            int horaEntera = (int) spnHoraReserva.getValue();
+            if (horaEntera < 0 || horaEntera > 23) {
+                JOptionPane.showMessageDialog(this, "La hora seleccionada no es válida.");
+                return;
+            }
+            String hora = String.format("%02d:00", horaEntera);  // Ej: "09:00", "18:00"
 
-            // 4. Registrar DETALLE_RESERVA
+            // 4. Registrar RESERVA con fecha y hora seleccionadas
+            objReserva.registrarReserva(idCliente, idEmpleado, medioReserva, fecha, hora);
+
+            // 5. Obtener ID de la reserva recién generada
+            int idReserva = objReserva.obtenerUltimoIdReserva();
+
+            // 6. Registrar DETALLE_RESERVA
             objReserva.registrarDetalleReserva(idReserva, tblDetalles);
 
-            // 5. Éxito
+            // 7. Éxito
             JOptionPane.showMessageDialog(this, "Reserva registrada correctamente.");
-            limpiarTabla();  // si deseas reiniciar tabla
-            limpiarControles(); // si quieres limpiar más
+            limpiarTabla();
+            limpiarControles();
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error al guardar reserva: " + e.getMessage());
@@ -896,112 +854,14 @@ public class jdTransReserva extends javax.swing.JDialog {
         this.dispose();
     }//GEN-LAST:event_btnSalirActionPerformed
 
-    private void btnAñadir1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAñadir1ActionPerformed
-        try {
-            // 1. Validaciones mínimas
-            if (lblCodigoEmpleado.getText().isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Debe ingresar el ID del empleado.");
-                return;
-            }
-
-            if (tblReservas.getSelectedRow() == -1) {
-                JOptionPane.showMessageDialog(this, "Debe seleccionar una reserva de la tabla.");
-                return;
-            }
-
-            // 2. Obtener datos necesarios
-            int idEmpleado = Integer.parseInt(lblCodigoEmpleado.getText());
-            int fila = tblReservas.getSelectedRow();
-            int idReserva = Integer.parseInt(tblReservas.getValueAt(fila, 0).toString());
-
-            // 3. Obtener ID de habitación desde la BD
-            int idHabitacion = objReserva.obtenerIdHabitacionPorReserva(idReserva);
-
-            // 4. Obtener fecha y hora desde los controles
-            Date fechaLlegada = jCalendar.getDate();
-            Date horaLlegada = (Date) spinnerHora.getValue();
-
-            if (fechaLlegada == null || horaLlegada == null) {
-                JOptionPane.showMessageDialog(this, "Debe ingresar la fecha y hora de llegada.");
-                return;
-            }
-
-            // 5. Convertir a tipos SQL
-            java.sql.Date sqlFecha = new java.sql.Date(fechaLlegada.getTime());
-            java.sql.Time sqlHora = new java.sql.Time(horaLlegada.getTime());
-
-            // 6. Registrar el Check-In
-            objReserva.registrarCheckIn(idEmpleado, idHabitacion, idReserva, sqlFecha, sqlHora);
-
-            // 7. Éxito
-            JOptionPane.showMessageDialog(this, "Check-In registrado correctamente.");
-            limpiarControles();
-            listarReservas();
-
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Error al registrar Check-In: " + e.getMessage());
-        }
-    }//GEN-LAST:event_btnAñadir1ActionPerformed
-
-    private void btnQuitar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitar1ActionPerformed
-        try {
-            // Validaciones
-            if (lblCodigoEmpleado.getText().isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Debe ingresar el ID del empleado.");
-                return;
-            }
-
-            int fila = tblReservas.getSelectedRow();
-            if (fila == -1) {
-                JOptionPane.showMessageDialog(this, "Debe seleccionar una reserva.");
-                return;
-            }
-
-            // Obtener idReserva desde la tabla
-            int idReserva = Integer.parseInt(tblReservas.getValueAt(fila, 0).toString());
-
-            // Obtener idCheckIn desde la BD
-            int idCheckIn = objReserva.obtenerIdCheckInPorReserva(idReserva);
-
-            // Obtener idEmpleado manualmente
-            int idEmpleado = Integer.parseInt(lblCodigoEmpleado.getText());
-
-            // Obtener fecha y hora
-            Date fechaSalida = jCalendar.getDate();
-            Date horaSalida = (Date) spinnerHora.getValue();
-
-            if (fechaSalida == null || horaSalida == null) {
-                JOptionPane.showMessageDialog(this, "Debe ingresar la fecha y hora de salida.");
-                return;
-            }
-
-            java.sql.Date sqlFecha = new java.sql.Date(fechaSalida.getTime());
-            java.sql.Time sqlHora = new java.sql.Time(horaSalida.getTime());
-
-            // Registrar Check-Out
-            objReserva.registrarCheckOut(idCheckIn, idEmpleado, sqlFecha, sqlHora);
-
-            JOptionPane.showMessageDialog(this, "Check-Out registrado correctamente.");
-
-            listarReservas(); // si deseas refrescar la tabla
-
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Error al registrar Check-Out: " + e.getMessage());
-        }
-
-    }//GEN-LAST:event_btnQuitar1ActionPerformed
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton bElegir;
     private javax.swing.JButton btnAñadir;
-    private javax.swing.JButton btnAñadir1;
     private javax.swing.JButton btnGuardar;
     private javax.swing.JButton btnNuevo2;
     private javax.swing.JButton btnQuitar;
-    private javax.swing.JButton btnQuitar1;
     private javax.swing.JButton btnSalir;
     private javax.swing.JComboBox<String> cboMedioReserva;
-    private com.toedter.calendar.JDateChooser jCalendar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -1015,8 +875,7 @@ public class jdTransReserva extends javax.swing.JDialog {
     private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
-    private javax.swing.JLabel jLabel21;
-    private javax.swing.JLabel jLabel22;
+    private javax.swing.JLabel jLabel23;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
@@ -1030,10 +889,8 @@ public class jdTransReserva extends javax.swing.JDialog {
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
-    private javax.swing.JPanel jPanel7;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JScrollPane jScrollPane3;
     private com.toedter.calendar.JDateChooser jcFecha;
     private javax.swing.JLabel lblCargoEmpleado;
     private javax.swing.JLabel lblCodigoCliente;
@@ -1043,11 +900,10 @@ public class jdTransReserva extends javax.swing.JDialog {
     private javax.swing.JLabel lblNumeroDocumento;
     private javax.swing.JLabel lblTipoDocumento;
     private javax.swing.JLabel lblTipoPersona;
-    private javax.swing.JSpinner spinnerHora;
+    private javax.swing.JSpinner spnHoraReserva;
     private javax.swing.JTable tblDetalles;
-    private javax.swing.JTable tblReservas;
     private javax.swing.JTextField txtNumReserva;
-    private javax.swing.JTextField txtPrecioReserva;
     private javax.swing.JTextField txtTotalHabitaciones;
+    private javax.swing.JTextField txtTotalPagar;
     // End of variables declaration//GEN-END:variables
 }

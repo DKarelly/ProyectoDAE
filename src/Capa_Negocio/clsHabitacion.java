@@ -127,6 +127,15 @@ public class clsHabitacion {
         }
     }
 
+    public void actualizarEstadoHabitacion(int idHabitacion, String nuevoEstado) throws Exception {
+        strSQL = "UPDATE HABITACION SET estadoHabitacion = '" + nuevoEstado + "' WHERE idHabitacion = " + idHabitacion;
+        try {
+            objConectar.ejecutarBD(strSQL);
+        } catch (Exception e) {
+            throw new Exception("Error al actualizar estado de la habitación: " + e.getMessage());
+        }
+    }
+
 
     /*
     public int eliminar(Integer cod) throws Exception {

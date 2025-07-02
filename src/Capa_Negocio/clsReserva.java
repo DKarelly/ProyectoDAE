@@ -39,20 +39,18 @@ public class clsReserva {
     }
 
     // Insertar la reserva general
-    public void registrarReserva(int idCliente, int idEmpleado, String medioReserva) throws Exception {
+    public void registrarReserva(int idCliente, int idEmpleado, String medioReserva, String fecha, String hora)
+            throws Exception {
         try {
             objConectar.conectar();
             con = objConectar.getCon();
             con.setAutoCommit(false); // Iniciar transacción
             sent = con.createStatement();
 
-            // Obtener fecha y hora actual
-            LocalDate fecha = LocalDate.now();
-            LocalTime hora = LocalTime.now();
-
             // Insertar la reserva
             strSQL = "INSERT INTO RESERVA (idCliente, idEmpleado, estado, fechaRegistro, horaRegistro, medioReserva) "
                     + "VALUES (" + idCliente + ", " + idEmpleado + ", true, '" + fecha + "', '" + hora + "', '" + medioReserva + "')";
+
             sent.executeUpdate(strSQL, Statement.RETURN_GENERATED_KEYS);
 
             // Obtener el idReserva generado (para usar en detalle)
@@ -155,6 +153,27 @@ public class clsReserva {
         }
     }
 
+    public ResultSet listarReservasPorCliente(int idCliente) throws Exception {
+        strSQL = "SELECT "
+                + "r.idReserva, "
+                + "c.nombreCliente || ' ' || c.apePaterno || ' ' || c.apeMaterno AS Cliente, "
+                + "d.fechaReserva, "
+                + "d.horaReserva, "
+                + "d.precioPorReserva "
+                + "FROM DETALLE_RESERVA d "
+                + "JOIN RESERVA r ON d.idReserva = r.idReserva "
+                + "JOIN CLIENTE c ON r.idCliente = c.idCliente "
+                + "WHERE r.idCliente = " + idCliente + " "
+                + "ORDER BY d.fechaReserva, d.horaReserva";
+
+        try {
+            rs = objConectar.ConsultarBD(strSQL);
+            return rs;
+        } catch (Exception e) {
+            throw new Exception("Error al listar reservas por cliente --> " + e.getMessage());
+        }
+    }
+
     public int obtenerIdHabitacionPorReserva(int idReserva) throws Exception {
         strSQL = "SELECT idHabitacion FROM DETALLE_RESERVA WHERE idReserva = " + idReserva;
         rs = objConectar.ConsultarBD(strSQL);
@@ -232,7 +251,9 @@ public class clsReserva {
                 + "JOIN cliente cl ON r.idcliente = cl.idcliente "
                 + "JOIN habitacion ha ON ci.idhabitacion = ha.idhabitacion "
                 + "JOIN tipo_habitacion th ON ha.idtipohabitacion = th.idtipohabitacion "
+                + "LEFT JOIN \"CHECK-OUT\" co ON co.idcheckin = ci.idcheckin "
                 + "WHERE cl.dni ILIKE '%" + dni + "%' "
+                + "AND co.idcheckin IS NULL "
                 + "ORDER BY ci.fechallegada DESC, ci.horallegada DESC";
 
         try {
@@ -241,6 +262,83 @@ public class clsReserva {
         } catch (Exception e) {
             throw new Exception("Error al filtrar checks-in --> " + e.getMessage());
         }
+    }
+
+    public ResultSet listarReservasPorDocumento(String nroDoc) throws Exception {
+        strSQL = "SELECT "
+                + "r.idReserva, "
+                + "c.nombreCliente || ' ' || c.apePaterno || ' ' || c.apeMaterno AS Cliente, "
+                + "d.fechaReserva, "
+                + "d.horaReserva, "
+                + "d.precioPorReserva "
+                + "FROM DETALLE_RESERVA d "
+                + "JOIN RESERVA r ON d.idReserva = r.idReserva "
+                + "JOIN CLIENTE c ON r.idCliente = c.idCliente "
+                + "WHERE c.dni = '" + nroDoc + "' OR c.ruc = '" + nroDoc + "' "
+                + "ORDER BY d.fechaReserva, d.horaReserva";
+
+        try {
+            rs = objConectar.ConsultarBD(strSQL);
+            return rs;
+        } catch (Exception e) {
+            throw new Exception("Error al listar reservas por documento --> " + e.getMessage());
+        }
+    }
+
+    public ResultSet obtenerFechaHoraReserva(int idReserva) throws Exception {
+        String sql = "SELECT fechaReserva, horaReserva FROM DETALLE_RESERVA WHERE idReserva = " + idReserva + " LIMIT 1";
+        try {
+            rs = objConectar.ConsultarBD(sql);
+            return rs;
+        } catch (Exception e) {
+            throw new Exception("Error al obtener fecha y hora de la reserva: " + e.getMessage());
+        }
+    }
+
+    public boolean existeCheckInParaReserva(int idReserva) throws Exception {
+        String sql = "SELECT 1 FROM \"CHECK-IN\" WHERE idReserva = " + idReserva + " LIMIT 1";
+        ResultSet rs = null;
+
+        try {
+            rs = objConectar.ConsultarBD(sql);
+            return rs.next(); // true si existe
+        } catch (Exception e) {
+            throw new Exception("Error al verificar Check-In: " + e.getMessage());
+        }
+    }
+
+    public int obtenerIdHabitacionPorReservita(int idReserva) throws Exception {
+        String sql = "SELECT idHabitacion FROM DETALLE_RESERVA WHERE idReserva = " + idReserva + " LIMIT 1";
+        try {
+            ResultSet rs = objConectar.ConsultarBD(sql);
+            if (rs.next()) {
+                return rs.getInt("idHabitacion");
+            } else {
+                throw new Exception("No se encontró habitación asociada a la reserva");
+            }
+        } catch (Exception e) {
+            throw new Exception("Error al obtener habitación: " + e.getMessage());
+        }
+    }
+
+    public ResultSet obtenerFechaHoraCheckIn(int idReserva) throws Exception {
+        String sql = "SELECT fechaLlegada, horaLlegada FROM \"CHECK-IN\" WHERE idReserva = " + idReserva + " LIMIT 1";
+        try {
+            return objConectar.ConsultarBD(sql);
+        } catch (Exception e) {
+            throw new Exception("Error al obtener fecha/hora del Check-In: " + e.getMessage());
+        }
+    }
+
+    public boolean existeCheckOutParaReserva(int idReserva) throws Exception {
+        String sql = """
+        SELECT 1
+        FROM "CHECK-OUT" co
+        JOIN "CHECK-IN" ci ON ci.idCheckIn = co.idCheckIn
+        WHERE ci.idReserva = """ + idReserva + " LIMIT 1";
+
+        ResultSet rs = objConectar.ConsultarBD(sql);
+        return rs.next();
     }
 
 }

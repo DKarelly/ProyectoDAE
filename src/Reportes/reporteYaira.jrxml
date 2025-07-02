@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reporteYaira" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="707f563a-33f3-4725-97ff-8072c2b3edd0">
+	<property name="ireport.zoom" value="1.1000000000000005"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="parMes" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="parAño" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT 
+  th.nombreTipoHab AS tipo_habitacion,
+  COUNT(*) AS cantidad_usos
+FROM 
+  DETALLE_RESERVA dr
+JOIN HABITACION h ON dr.idHabitacion = h.idHabitacion
+JOIN TIPO_HABITACION th ON h.idTipoHabitacion = th.idTipoHabitacion
+WHERE 
+  EXTRACT(MONTH FROM dr.fechaReserva) =  $P{parMes}
+  AND EXTRACT(YEAR FROM dr.fechaReserva) = $P{parAño}
+GROUP BY 
+  th.nombreTipoHab
+ORDER BY 
+  cantidad_usos DESC;]]>
+	</queryString>
+	<field name="tipo_habitacion" class="java.lang.String"/>
+	<field name="cantidad_usos" class="java.lang.Long"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<staticText>
+				<reportElement x="80" y="15" width="395" height="20" uuid="be6fab20-7141-4c17-a609-8f54cd86b3ab"/>
+				<textElement textAlignment="Center">
+					<font fontName="Berlin Sans FB Demi" size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Reporte de Uso de Habitaciones por Tipo, Mes y Año]]></text>
+			</staticText>
+			<textField pattern="EEEEE dd MMMMM yyyy">
+				<reportElement x="455" y="59" width="100" height="20" uuid="356639de-94f7-4ba3-8e63-89ee29e0bac8"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="40" splitType="Stretch">
+			<staticText>
+				<reportElement x="93" y="2" width="100" height="20" uuid="80471b29-4253-45ad-85eb-82d2eb092aa5"/>
+				<text><![CDATA[Tipo habitación:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="353" y="2" width="100" height="20" uuid="56f4e197-c18a-48a6-86da-2f32f770f62a"/>
+				<text><![CDATA[Cantidad de usos:]]></text>
+			</staticText>
+			<line>
+				<reportElement x="29" y="22" width="496" height="1" uuid="592d1adb-576d-4a77-b028-3a4eef2de95d"/>
+			</line>
+			<line>
+				<reportElement x="29" y="23" width="496" height="1" uuid="c1078cf3-fc45-4f4d-b741-de66b7c98201"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="48" splitType="Stretch">
+			<textField>
+				<reportElement x="93" y="0" width="100" height="20" uuid="636695af-4be4-4dbf-9fc4-db898821b623"/>
+				<textFieldExpression><![CDATA[$F{tipo_habitacion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="353" y="0" width="100" height="20" uuid="81a5485e-2e0a-428b-a019-9168e63fd4b5"/>
+				<textFieldExpression><![CDATA[$F{cantidad_usos}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="29" y="20" width="496" height="1" uuid="c7aadd8b-631c-438c-b110-7a402e8ccc18"/>
+			</line>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="162" splitType="Stretch">
+			<pieChart>
+				<chart>
+					<reportElement x="109" y="13" width="333" height="149" uuid="9009db9d-f0a1-499e-8a23-c171deb821bd"/>
+					<chartTitle/>
+					<chartSubtitle/>
+					<chartLegend/>
+				</chart>
+				<pieDataset>
+					<keyExpression><![CDATA[$F{tipo_habitacion}]]></keyExpression>
+					<valueExpression><![CDATA[$F{cantidad_usos}]]></valueExpression>
+				</pieDataset>
+				<piePlot>
+					<plot/>
+					<itemLabel/>
+				</piePlot>
+			</pieChart>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>
