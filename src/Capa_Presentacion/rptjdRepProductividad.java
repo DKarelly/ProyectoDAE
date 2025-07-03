@@ -34,7 +34,8 @@ public class rptjdRepProductividad extends javax.swing.JDialog {
 
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         this.setSize(screenSize);
-        this.setLocationRelativeTo(null); // Centrar (aunque será pantalla completa)
+        this.setLocationRelativeTo(null);
+        // Centrar (aunque será pantalla completa)
     }
 
     public class FondoPanel extends JPanel {
@@ -44,6 +45,7 @@ public class rptjdRepProductividad extends javax.swing.JDialog {
         public FondoPanel() {
             // Ruta de la imagen (puedes ajustarla según tu directorio)
             imagen = new ImageIcon(getClass().getResource("/RECURSOS/degradadoplomoCCC.png")).getImage();
+            
         }
 
         @Override
@@ -107,7 +109,7 @@ public class rptjdRepProductividad extends javax.swing.JDialog {
         );
         vistaReporteLayout.setVerticalGroup(
             vistaReporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 427, Short.MAX_VALUE)
+            .addGap(0, 480, Short.MAX_VALUE)
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -135,7 +137,7 @@ public class rptjdRepProductividad extends javax.swing.JDialog {
                         .addGap(66, 66, 66)
                         .addComponent(btnVerReporte)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addComponent(vistaReporte, javax.swing.GroupLayout.Alignment.TRAILING)
+            .addComponent(vistaReporte)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -157,7 +159,7 @@ public class rptjdRepProductividad extends javax.swing.JDialog {
                             .addComponent(fechaInicio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(btnVerReporte, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
-                .addComponent(vistaReporte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(vistaReporte))
         );
 
         pack();
