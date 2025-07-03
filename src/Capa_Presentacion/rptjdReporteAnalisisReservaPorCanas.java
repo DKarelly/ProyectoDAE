@@ -71,7 +71,7 @@ public class rptjdReporteAnalisisReservaPorCanas extends javax.swing.JDialog {
         vistaReporte.setLayout(vistaReporteLayout);
         vistaReporteLayout.setHorizontalGroup(
             vistaReporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+            .addGap(0, 932, Short.MAX_VALUE)
         );
         vistaReporteLayout.setVerticalGroup(
             vistaReporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -99,7 +99,7 @@ public class rptjdReporteAnalisisReservaPorCanas extends javax.swing.JDialog {
                         .addGap(66, 66, 66)
                         .addComponent(btnVerReporte)))
                 .addContainerGap(101, Short.MAX_VALUE))
-            .addComponent(vistaReporte)
+            .addComponent(vistaReporte, javax.swing.GroupLayout.Alignment.TRAILING)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

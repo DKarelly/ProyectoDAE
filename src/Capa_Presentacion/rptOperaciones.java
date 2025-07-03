@@ -14,7 +14,7 @@ import net.sf.jasperreports.swing.JRViewer;
 
 /**
  *
- * @author Leonardo Guzmán
+ *
  */
 public class rptOperaciones extends javax.swing.JDialog {
 

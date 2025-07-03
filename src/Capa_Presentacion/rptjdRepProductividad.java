@@ -7,8 +7,10 @@ package Capa_Presentacion;
 import Capa_Negocio.clsReporte;
 import java.awt.BorderLayout;
 import java.awt.Container;
+import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Image;
+import java.awt.Toolkit;
 import java.util.HashMap;
 import java.util.Map;
 import javax.swing.ImageIcon;
@@ -22,14 +24,17 @@ import net.sf.jasperreports.swing.JRViewer;
  */
 public class rptjdRepProductividad extends javax.swing.JDialog {
 
-    /**sssss
-     * Creates new form jdRepProductividad
+    /**
+     * sssss Creates new form jdRepProductividad
      */
     public rptjdRepProductividad(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
         this.vistaReporte.setVisible(false);
 
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        this.setSize(screenSize);
+        this.setLocationRelativeTo(null); // Centrar (aunque será pantalla completa)
     }
 
     public class FondoPanel extends JPanel {
@@ -102,7 +107,7 @@ public class rptjdRepProductividad extends javax.swing.JDialog {
         );
         vistaReporteLayout.setVerticalGroup(
             vistaReporteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 321, Short.MAX_VALUE)
+            .addGap(0, 427, Short.MAX_VALUE)
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -130,7 +135,7 @@ public class rptjdRepProductividad extends javax.swing.JDialog {
                         .addGap(66, 66, 66)
                         .addComponent(btnVerReporte)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addComponent(vistaReporte)
+            .addComponent(vistaReporte, javax.swing.GroupLayout.Alignment.TRAILING)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

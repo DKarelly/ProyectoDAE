@@ -612,9 +612,9 @@ public class jdTransConsumo extends javax.swing.JDialog {
     }//GEN-LAST:event_btnNuevo2ActionPerformed
 
     private void btnAñadirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAñadirActionPerformed
-        jdAñadirServicio obj = new jdAñadirServicio(null, true, this);
+       /* jdAñadirServicio obj = new jdAñadirServicio(null, true, this);
         obj.setLocationRelativeTo(this);
-        obj.setVisible(true);
+        obj.setVisible(true);*/
     }//GEN-LAST:event_btnAñadirActionPerformed
 
     private void btnQuitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarActionPerformed

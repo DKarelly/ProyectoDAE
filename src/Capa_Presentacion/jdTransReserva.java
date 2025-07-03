@@ -768,9 +768,9 @@ public class jdTransReserva extends javax.swing.JDialog {
 
     private void btnAñadirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAñadirActionPerformed
         // TODO add your handling code here:
-        jdAñadirHabitacion ventana = new jdAñadirHabitacion(null, true, this);
+/*        jdAñadirHabitacion ventana = new jdAñadirHabitacion(null, true, this);
         ventana.setLocationRelativeTo(this);
-        ventana.setVisible(true);
+        ventana.setVisible(true);*/
 
     }//GEN-LAST:event_btnAñadirActionPerformed
 
